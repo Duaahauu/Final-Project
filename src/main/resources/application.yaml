@@ -27,3 +27,47 @@ spring:
       hibernate:
         format_sql: true
         dialect: org.hibernate.dialect.MySQL8Dialect
+
+cors:
+  allowed-origins:
+    - ${FRONTEND_URL:http://localhost:5173}
+    - ${FRONTEND_URL_ALT:http://localhost:3000}
+  allowed-methods:
+    - GET
+    - POST
+    - PUT
+    - PATCH
+    - DELETE
+    - OPTIONS
+  allowed-headers:
+    - Authorization
+    - Content-Type
+    - Accept
+    - X-Requested-With
+    - Origin
+  exposed-headers:
+    - Authorization
+    - X-Total-Count
+  allow-credentials: true
+  max-age: 3600
+
+# ==================== JWT ====================
+jwt:
+  # Secret 256-bit (generated). KHÔNG commit key này lên production!
+  secret: "cY6/cMw6/xvUTAet9JeIQw2LvGzdp3pzs3nCpUzXJBY="
+  # Access Token: 1 giờ (ms)
+  access-token-expiration: 3600000
+  # Refresh Token: 7 ngày (ms)
+  refresh-token-expiration: 604800000
+  issuer: forum-viet
+
+# ==================== LOGGING ====================
+logging:
+  level:
+    root: INFO
+    com.rikkei.forum: DEBUG              # log toàn bộ code dự án
+    org.springframework.security: DEBUG  # debug security filter chain
+    org.hibernate.SQL: DEBUG             # log SQL query
+    org.hibernate.orm.jdbc.bind: TRACE   # log giá trị bind vào SQL
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
