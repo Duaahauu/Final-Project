@@ -1,0 +1,312 @@
+### ============================================================
+### FORUM API TEST CASES
+### Base URL: http://localhost:8082/api
+### Sử dụng trong IntelliJ IDEA hoặc VS Code REST Client
+### ============================================================
+
+### ========================
+### 0. DEBUG - Chạy trước tiên!
+### ========================
+
+### 0.1 Kiểm tra DB status (đếm số record)
+GET http://localhost:8082/api/debug/status
+
+### 0.2 Seed dữ liệu mẫu (Category + SubForum + Post)
+### ⚠️ Chạy cái này TRƯỚC nếu DB trống!
+GET http://localhost:8082/api/debug/init
+
+###
+
+### ========================
+### 1. CATEGORY API
+### ========================
+
+### 1.1 Tạo Category - Lập trình
+POST http://localhost:8082/api/categories
+Content-Type: application/json
+
+{
+  "name": "Lập trình",
+  "slug": "lap-trinh",
+  "description": "Thảo luận về các ngôn ngữ lập trình và công nghệ",
+  "iconUrl": "https://example.com/icons/programming.png",
+  "sortOrder": 1,
+  "isActive": true
+}
+
+### 1.2 Tạo Category - Thiết kế
+POST http://localhost:8082/api/categories
+Content-Type: application/json
+
+{
+  "name": "Thiết kế",
+  "slug": "thiet-ke",
+  "description": "Thảo luận về UI/UX và thiết kế đồ họa",
+  "iconUrl": "https://example.com/icons/design.png",
+  "sortOrder": 2,
+  "isActive": true
+}
+
+### 1.3 Tạo Category - Không có description (optional fields)
+POST http://localhost:8082/api/categories
+Content-Type: application/json
+
+{
+  "name": "Khác",
+  "slug": "khac",
+  "sortOrder": 3
+}
+
+### 1.4 Tạo Category - Thiếu name (expect 400 validation error)
+POST http://localhost:8082/api/categories
+Content-Type: application/json
+
+{
+  "slug": "test-no-name",
+  "description": "Thiếu tên"
+}
+
+### 1.5 Tạo Category - Thiếu slug (expect 400 validation error)
+POST http://localhost:8082/api/categories
+Content-Type: application/json
+
+{
+  "name": "Test No Slug",
+  "description": "Thiếu slug"
+}
+
+### 1.6 Xem tất cả Categories
+GET http://localhost:8082/api/categories
+
+### 1.7 Xem Category theo ID (thay id=1 nếu cần)
+GET http://localhost:8082/api/categories/1
+
+### 1.8 Xem Category không tồn tại (expect 404)
+GET http://localhost:8082/api/categories/999
+
+### 1.9 Xóa Category theo ID
+DELETE http://localhost:8082/api/categories/3
+
+### 1.10 Xóa Category không tồn tại (expect 404)
+DELETE http://localhost:8082/api/categories/999
+
+
+### ========================
+### 2. SUB-FORUM API
+### ========================
+
+### 2.1 Tạo Sub-Forum - Java (thuộc category id=1)
+POST http://localhost:8082/api/sub-forums
+Content-Type: application/json
+
+{
+  "categoryId": 1,
+  "name": "Java",
+  "slug": "java",
+  "description": "Thảo luận về ngôn ngữ Java, Spring Boot, và hệ sinh thái JVM",
+  "sortOrder": 1,
+  "isActive": true
+}
+
+### 2.2 Tạo Sub-Forum - JavaScript (thuộc category id=1)
+POST http://localhost:8082/api/sub-forums
+Content-Type: application/json
+
+{
+  "categoryId": 1,
+  "name": "JavaScript",
+  "slug": "javascript",
+  "description": "Thảo luận về JavaScript, Node.js, React, Vue...",
+  "sortOrder": 2,
+  "isActive": true
+}
+
+### 2.3 Tạo Sub-Forum - UI/UX (thuộc category id=2)
+POST http://localhost:8082/api/sub-forums
+Content-Type: application/json
+
+{
+  "categoryId": 2,
+  "name": "UI/UX Design",
+  "slug": "ui-ux-design",
+  "description": "Thảo luận về thiết kế giao diện và trải nghiệm người dùng",
+  "sortOrder": 1,
+  "isActive": true
+}
+
+### 2.4 Tạo Sub-Forum - Category không tồn tại (expect 404)
+POST http://localhost:8082/api/sub-forums
+Content-Type: application/json
+
+{
+  "categoryId": 999,
+  "name": "Test",
+  "slug": "test-invalid-category",
+  "description": "Category không tồn tại"
+}
+
+### 2.5 Tạo Sub-Forum - Thiếu name (expect 400)
+POST http://localhost:8082/api/sub-forums
+Content-Type: application/json
+
+{
+  "categoryId": 1,
+  "slug": "test-no-name"
+}
+
+### 2.6 Tạo Sub-Forum - Thiếu categoryId (expect 400)
+POST http://localhost:8082/api/sub-forums
+Content-Type: application/json
+
+{
+  "name": "Test No Category",
+  "slug": "test-no-category"
+}
+
+### 2.7 Xem tất cả Sub-Forums
+GET http://localhost:8082/api/sub-forums
+
+### 2.8 Xem Sub-Forums theo Category ID
+GET http://localhost:8082/api/sub-forums/category/1
+
+### 2.9 Xem Sub-Forum theo ID
+GET http://localhost:8082/api/sub-forums/1
+
+### 2.10 Xem Sub-Forum không tồn tại (expect 404)
+GET http://localhost:8082/api/sub-forums/999
+
+### 2.11 Xóa Sub-Forum theo ID
+DELETE http://localhost:8082/api/sub-forums/3
+
+### 2.12 Xóa Sub-Forum không tồn tại (expect 404)
+DELETE http://localhost:8082/api/sub-forums/999
+
+
+### ========================
+### 3. POST API
+### ========================
+
+### 3.1 Tạo Post - Bài viết về Spring Boot (sub-forum id=1)
+POST http://localhost:8082/api/posts
+Content-Type: application/json
+
+{
+  "subForumId": 1,
+  "authorId": 1,
+  "title": "Hướng dẫn Spring Boot cho người mới bắt đầu",
+  "content": "Spring Boot là một framework Java giúp đơn giản hóa việc phát triển ứng dụng web. Trong bài viết này, chúng ta sẽ tìm hiểu cách tạo một REST API đơn giản...",
+  "status": "APPROVED"
+}
+
+### 3.2 Tạo Post - Bài viết về React (sub-forum id=2)
+POST http://localhost:8082/api/posts
+Content-Type: application/json
+
+{
+  "subForumId": 2,
+  "authorId": 2,
+  "title": "React Hooks: useState và useEffect",
+  "content": "React Hooks là một tính năng mạnh mẽ cho phép bạn sử dụng state và các tính năng khác của React mà không cần viết class component...",
+  "status": "APPROVED"
+}
+
+### 3.3 Tạo Post - Trạng thái mặc định PENDING
+POST http://localhost:8082/api/posts
+Content-Type: application/json
+
+{
+  "subForumId": 1,
+  "authorId": 3,
+  "title": "JPA vs MyBatis - So sánh chi tiết",
+  "content": "Khi làm việc với database trong Java, hai lựa chọn phổ biến nhất là JPA (Hibernate) và MyBatis. Hãy cùng so sánh..."
+}
+
+### 3.4 Tạo Post - Status REJECTED
+POST http://localhost:8082/api/posts
+Content-Type: application/json
+
+{
+  "subForumId": 1,
+  "authorId": 1,
+  "title": "Bài viết bị từ chối",
+  "content": "Nội dung vi phạm quy tắc cộng đồng",
+  "status": "REJECTED"
+}
+
+### 3.5 Tạo Post - Sub-forum không tồn tại (expect 404)
+POST http://localhost:8082/api/posts
+Content-Type: application/json
+
+{
+  "subForumId": 999,
+  "authorId": 1,
+  "title": "Test invalid sub-forum",
+  "content": "Sub-forum không tồn tại"
+}
+
+### 3.6 Tạo Post - Thiếu title (expect 400)
+POST http://localhost:8082/api/posts
+Content-Type: application/json
+
+{
+  "subForumId": 1,
+  "authorId": 1,
+  "content": "Bài viết không có tiêu đề"
+}
+
+### 3.7 Tạo Post - Thiếu authorId (expect 400)
+POST http://localhost:8082/api/posts
+Content-Type: application/json
+
+{
+  "subForumId": 1,
+  "title": "Bài viết thiếu author",
+  "content": "Không có author id"
+}
+
+### 3.8 Tạo Post - Status không hợp lệ (expect 400)
+POST http://localhost:8082/api/posts
+Content-Type: application/json
+
+{
+  "subForumId": 1,
+  "authorId": 1,
+  "title": "Test invalid status",
+  "content": "Status sai",
+  "status": "INVALID_STATUS"
+}
+
+### 3.9 Xem tất cả Posts
+GET http://localhost:8082/api/posts
+
+### 3.10 Xem Posts theo Sub-Forum ID
+GET http://localhost:8082/api/posts/sub-forum/1
+
+### 3.11 Xem Post theo ID
+GET http://localhost:8082/api/posts/1
+
+### 3.12 Xem Post không tồn tại (expect 404)
+GET http://localhost:8082/api/posts/999
+
+### 3.13 Xóa Post (soft delete) theo ID
+DELETE http://localhost:8082/api/posts/4
+
+### 3.14 Xóa Post không tồn tại (expect 404)
+DELETE http://localhost:8082/api/posts/999
+
+### 3.15 Xem Post đã bị soft delete (expect 404 - đã bị xóa)
+GET http://localhost:8082/api/posts/4
+
+
+### ========================
+### 4. FLOW TEST - Kịch bản đầy đủ
+### ========================
+### Chạy theo thứ tự:
+### 1) Tạo Category (1.1)
+### 2) Tạo Sub-Forum thuộc Category đó (2.1)
+### 3) Tạo Post thuộc Sub-Forum đó (3.1)
+### 4) Xem tất cả (1.6, 2.7, 3.9)
+### 5) Xóa Post (3.13)
+### 6) Verify Post đã bị soft delete (3.15)
+### 7) Xóa Sub-Forum (2.11)
+### 8) Xóa Category (1.9)
