@@ -1,0 +1,28 @@
+package com.rikkei.forum.modules.auth.dto.response;
+
+import com.rikkei.forum.modules.auth.entity.User;
+import lombok.Getter;
+
+import java.time.LocalDateTime;
+
+@Getter
+public class UserResponse {
+
+    private final Long id;
+    private final String username;
+    private final String email;
+    private final String fullName;
+    private final String status;
+    private final Boolean isVerified;
+    private final LocalDateTime createdAt;
+
+    public UserResponse(User user) {
+        this.id = user.getId();
+        this.username = user.getUsername();
+        this.email = user.getEmail();
+        this.fullName = user.getFullName();
+        this.status = user.getStatus();
+        this.isVerified = user.getIsVerified();
+        this.createdAt = user.getCreatedAt();
+    }
+}

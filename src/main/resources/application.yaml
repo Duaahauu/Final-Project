@@ -1,3 +1,8 @@
+app:
+  jwt:
+    secret: d2b5b9f6a3e1c7d4e8f2a6b0c9d3e7f1a4b8c2d6e0f4a8b2c6d0e4f8a2b6c0d4
+    expiration: 86400000 # 1 ngày (ms)
+
 server:
   port: 8082
   servlet:
@@ -9,7 +14,7 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/forum_db # mọi người đặt tên db là forum_db để thống nhất luôn nhé
     username: root
-    password: Pubgmobilebc123@ # mật khẩu này tùy thuộc vào DB của mọi người nhé
+    password:  # mật khẩu này tùy thuộc vào DB của mọi người nhé
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
