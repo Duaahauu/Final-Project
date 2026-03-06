@@ -63,11 +63,11 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public LoginResponse login(LoginRequest request) {
         User user = userRepository
-                .findByUsernameOrEmail(request.getUsernameOrEmail(), request.getUsernameOrEmail())
-                .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Sai tên đăng nhập hoặc mật khẩu"));
+                .findByEmail(request.getEmail())
+                .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Sai email hoặc mật khẩu"));
 
         if (!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
-            throw new ApiException(HttpStatus.UNAUTHORIZED, "Sai tên đăng nhập hoặc mật khẩu");
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "Sai email hoặc mật khẩu");
         }
 
         String token = jwtUtil.generateToken(user.getUsername());
