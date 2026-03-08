@@ -24,12 +24,12 @@ public interface JwtService {
      * Tạo Access Token.
      * Payload gồm: sub (username), roles, type=access, iat, exp, iss
      */
-    String generateAccessToken(UserDetails userDetails);
+    String generateAccessToken(Long userId, List<String> roles);
     /**
      * Tạo Refresh Token.
      * Payload tối giản: chỉ có sub, type=refresh, iat, exp, iss
      */
-    String generateRefreshToken(UserDetails userDetails);
+    String generateRefreshToken(Long userId);
     // =========================================================================
     // EXTRACT — lấy thông tin từ token
     // =========================================================================

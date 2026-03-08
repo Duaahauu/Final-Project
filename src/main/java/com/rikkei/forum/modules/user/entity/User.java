@@ -1,4 +1,4 @@
-package com.rikkei.forum.modules.auth.entity;
+package com.rikkei.forum.modules.user.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -73,6 +73,5 @@ public class User {
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "role_id")
     )
-    @Builder.Default
-    private Set<Role> roles = new HashSet<>();
+    private Set<Role> roles;
 }

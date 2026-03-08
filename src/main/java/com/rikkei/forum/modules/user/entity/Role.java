@@ -1,4 +1,4 @@
-package com.rikkei.forum.modules.auth.entity;
+package com.rikkei.forum.modules.user.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
