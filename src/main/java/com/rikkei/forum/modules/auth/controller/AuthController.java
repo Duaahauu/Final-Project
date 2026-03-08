@@ -36,10 +36,8 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<Void> logout(@RequestHeader(value = "Authorization", required = false) String authHeader) {
-        String token = (authHeader != null && authHeader.startsWith("Bearer "))
-                ? authHeader.substring(7) : null;
-        authService.logout(token);
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<?> logout() {
+        authService.logout();
+        return ResponseEntity.ok("Đăng xuất thành công");
     }
 }

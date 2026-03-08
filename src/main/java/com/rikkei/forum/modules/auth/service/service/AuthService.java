@@ -14,5 +14,5 @@ public interface AuthService {
 
     UserResponse getMe(String username);
 
-    void logout(String token);
+    void logout();
 }

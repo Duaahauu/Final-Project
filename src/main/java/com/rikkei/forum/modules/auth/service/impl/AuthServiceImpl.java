@@ -82,14 +82,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public void logout(String token) {
-        if (token == null || token.isBlank()) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "Token không hợp lệ");
-        }
-        if (!jwtUtil.isValid(token)) {
-            throw new ApiException(HttpStatus.UNAUTHORIZED, "Token đã hết hạn hoặc không hợp lệ");
-        }
-        jwtUtil.blacklistToken(token);
+    public void logout() {
     }
 
     private String buildFullName(String lastName, String firstName) {
