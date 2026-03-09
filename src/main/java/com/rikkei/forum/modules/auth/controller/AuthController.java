@@ -1,5 +1,6 @@
 package com.rikkei.forum.modules.auth.controller;
 
+import com.rikkei.forum.exception.ApiException;
 import com.rikkei.forum.modules.auth.dto.request.LoginRequest;
 import com.rikkei.forum.modules.auth.dto.request.RegisterRequest;
 import com.rikkei.forum.modules.auth.dto.response.LoginResponse;
@@ -30,8 +31,9 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<Void> login(@Valid @RequestBody LoginRequest request, HttpServletResponse response) {
-        String token = authService.login(request).accessToken();
-        authService.createCookie(token, response);
+        LoginResponse tokens = authService.login(request);
+        authService.createCookie(tokens.accessToken(), response);
+        authService.createRefreshCookie(tokens.refreshToken(), response);
         return ResponseEntity.ok().build();
     }
 
@@ -41,8 +43,27 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<?> logout(@CookieValue(name = "accessToken", required = false) String token, HttpServletResponse response) {
-        authService.deleteCookie(token, response);
+    public ResponseEntity<?> logout(HttpServletResponse response) {
+        authService.deleteCookie(null, response);
+        authService.deleteRefreshCookie(response);
         return ResponseEntity.ok().build();
     }
+
+    @PostMapping("/refresh")
+    public ResponseEntity<Void> refresh(
+            @CookieValue(name = "refreshToken", required = false) String refreshToken,
+            HttpServletResponse response) {
+        if (refreshToken == null) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "Refresh token không tồn tại");
+        }
+        String newAccessToken = authService.refreshAccessToken(refreshToken);
+        authService.createCookie(newAccessToken, response);
+        return ResponseEntity.ok().build();
+    }
+
+
+
+
+
+
 }
