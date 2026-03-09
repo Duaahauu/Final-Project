@@ -1,12 +1,13 @@
-package com.rikkei.forum.modules.forum.service;
+package com.rikkei.forum.modules.forum.service.impl;
 
 import com.rikkei.forum.common.enums.PostStatus;
-import com.rikkei.forum.modules.forum.Entity.Post;
-import com.rikkei.forum.modules.forum.Entity.SubForum;
 import com.rikkei.forum.modules.forum.dto.request.PostRequest;
 import com.rikkei.forum.modules.forum.dto.response.PostResponse;
+import com.rikkei.forum.modules.forum.model.entity.Post;
+import com.rikkei.forum.modules.forum.model.entity.SubForum;
 import com.rikkei.forum.modules.forum.repository.PostRepository;
 import com.rikkei.forum.modules.forum.repository.SubForumRepository;
+import com.rikkei.forum.modules.forum.service.IPostService;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -20,11 +21,12 @@ import java.util.stream.Collectors;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class PostService {
+public class PostServiceImpl implements IPostService {
 
     private final PostRepository postRepository;
     private final SubForumRepository subForumRepository;
 
+    @Override
     @Transactional(readOnly = true)
     public List<PostResponse> getAllPosts() {
         List<Post> posts = postRepository.findAllActivePosts();
@@ -34,6 +36,7 @@ public class PostService {
                 .collect(Collectors.toList());
     }
 
+    @Override
     @Transactional(readOnly = true)
     public List<PostResponse> getPostsBySubForumId(Integer subForumId) {
         return postRepository.findActivePostsBySubForumId(subForumId)
@@ -42,6 +45,7 @@ public class PostService {
                 .collect(Collectors.toList());
     }
 
+    @Override
     @Transactional(readOnly = true)
     public PostResponse getPostById(Long id) {
         Post post = postRepository.findByIdWithSubForum(id)
@@ -52,6 +56,7 @@ public class PostService {
         return toResponse(post);
     }
 
+    @Override
     @Transactional
     public PostResponse createPost(PostRequest request) {
         log.info("=== createPost START === subForumId={}, authorId={}, title={}",
@@ -82,15 +87,14 @@ public class PostService {
                 .status(status)
                 .build();
 
-        log.info("=== Before save: post title={} ===", post.getTitle());
+        log.info("=== Before save ===");
         post = postRepository.save(post);
         log.info("=== After save: post id={} ===", post.getId());
 
-        PostResponse response = toResponse(post);
-        log.info("=== createPost END === postId={}", response.getId());
-        return response;
+        return toResponse(post);
     }
 
+    @Override
     @Transactional
     public void deletePost(Long id) {
         Post post = postRepository.findById(id)

@@ -1,9 +1,10 @@
-package com.rikkei.forum.modules.forum.service;
+package com.rikkei.forum.modules.forum.service.impl;
 
-import com.rikkei.forum.modules.forum.Entity.Category;
 import com.rikkei.forum.modules.forum.dto.request.CategoryRequest;
 import com.rikkei.forum.modules.forum.dto.response.CategoryResponse;
+import com.rikkei.forum.modules.forum.model.entity.Category;
 import com.rikkei.forum.modules.forum.repository.CategoryRepository;
+import com.rikkei.forum.modules.forum.service.ICategoryService;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -14,10 +15,11 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
-public class CategoryService {
+public class CategoryServiceImpl implements ICategoryService {
 
     private final CategoryRepository categoryRepository;
 
+    @Override
     @Transactional(readOnly = true)
     public List<CategoryResponse> getAllCategories() {
         return categoryRepository.findAllByOrderBySortOrderAsc()
@@ -26,6 +28,7 @@ public class CategoryService {
                 .collect(Collectors.toList());
     }
 
+    @Override
     @Transactional(readOnly = true)
     public CategoryResponse getCategoryById(Integer id) {
         Category category = categoryRepository.findById(id)
@@ -33,6 +36,7 @@ public class CategoryService {
         return toResponse(category);
     }
 
+    @Override
     @Transactional
     public CategoryResponse createCategory(CategoryRequest request) {
         if (categoryRepository.existsBySlug(request.getSlug())) {
@@ -52,6 +56,7 @@ public class CategoryService {
         return toResponse(category);
     }
 
+    @Override
     @Transactional
     public void deleteCategory(Integer id) {
         if (!categoryRepository.existsById(id)) {

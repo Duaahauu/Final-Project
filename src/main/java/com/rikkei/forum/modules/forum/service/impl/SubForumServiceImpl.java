@@ -1,11 +1,12 @@
-package com.rikkei.forum.modules.forum.service;
+package com.rikkei.forum.modules.forum.service.impl;
 
-import com.rikkei.forum.modules.forum.Entity.Category;
-import com.rikkei.forum.modules.forum.Entity.SubForum;
 import com.rikkei.forum.modules.forum.dto.request.SubForumRequest;
 import com.rikkei.forum.modules.forum.dto.response.SubForumResponse;
+import com.rikkei.forum.modules.forum.model.entity.Category;
+import com.rikkei.forum.modules.forum.model.entity.SubForum;
 import com.rikkei.forum.modules.forum.repository.CategoryRepository;
 import com.rikkei.forum.modules.forum.repository.SubForumRepository;
+import com.rikkei.forum.modules.forum.service.ISubForumService;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -16,11 +17,12 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
-public class SubForumService {
+public class SubForumServiceImpl implements ISubForumService {
 
     private final SubForumRepository subForumRepository;
     private final CategoryRepository categoryRepository;
 
+    @Override
     @Transactional(readOnly = true)
     public List<SubForumResponse> getAllSubForums() {
         return subForumRepository.findAllWithCategory()
@@ -29,6 +31,7 @@ public class SubForumService {
                 .collect(Collectors.toList());
     }
 
+    @Override
     @Transactional(readOnly = true)
     public List<SubForumResponse> getSubForumsByCategoryId(Integer categoryId) {
         return subForumRepository.findByCategoryIdOrderBySortOrderAsc(categoryId)
@@ -37,6 +40,7 @@ public class SubForumService {
                 .collect(Collectors.toList());
     }
 
+    @Override
     @Transactional(readOnly = true)
     public SubForumResponse getSubForumById(Integer id) {
         SubForum subForum = subForumRepository.findByIdWithCategory(id)
@@ -44,6 +48,7 @@ public class SubForumService {
         return toResponse(subForum);
     }
 
+    @Override
     @Transactional
     public SubForumResponse createSubForum(SubForumRequest request) {
         Category category = categoryRepository.findById(request.getCategoryId())
@@ -66,6 +71,7 @@ public class SubForumService {
         return toResponse(subForum);
     }
 
+    @Override
     @Transactional
     public void deleteSubForum(Integer id) {
         if (!subForumRepository.existsById(id)) {

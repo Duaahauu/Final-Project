@@ -1,6 +1,6 @@
 package com.rikkei.forum.modules.forum.repository;
 
-import com.rikkei.forum.modules.forum.Entity.Post;
+import com.rikkei.forum.modules.forum.model.entity.Post;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

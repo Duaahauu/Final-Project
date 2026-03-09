@@ -1,4 +1,4 @@
-package com.rikkei.forum.modules.forum.Entity;
+package com.rikkei.forum.modules.forum.model.entity;
 
 import com.rikkei.forum.common.enums.PostStatus;
 import jakarta.persistence.*;

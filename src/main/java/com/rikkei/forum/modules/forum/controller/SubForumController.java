@@ -1,9 +1,8 @@
 package com.rikkei.forum.modules.forum.controller;
 
 import com.rikkei.forum.modules.forum.dto.request.SubForumRequest;
-import com.rikkei.forum.modules.forum.dto.response.ApiResponse;
 import com.rikkei.forum.modules.forum.dto.response.SubForumResponse;
-import com.rikkei.forum.modules.forum.service.SubForumService;
+import com.rikkei.forum.modules.forum.service.ISubForumService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -17,35 +16,31 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SubForumController {
 
-    private final SubForumService subForumService;
+    private final ISubForumService subForumService;
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<SubForumResponse>>> getAllSubForums() {
-        List<SubForumResponse> subForums = subForumService.getAllSubForums();
-        return ResponseEntity.ok(ApiResponse.success(subForums));
+    public ResponseEntity<List<SubForumResponse>> getAllSubForums() {
+        return ResponseEntity.ok(subForumService.getAllSubForums());
     }
 
     @GetMapping("/category/{categoryId}")
-    public ResponseEntity<ApiResponse<List<SubForumResponse>>> getSubForumsByCategoryId(@PathVariable Integer categoryId) {
-        List<SubForumResponse> subForums = subForumService.getSubForumsByCategoryId(categoryId);
-        return ResponseEntity.ok(ApiResponse.success(subForums));
+    public ResponseEntity<List<SubForumResponse>> getSubForumsByCategoryId(@PathVariable Integer categoryId) {
+        return ResponseEntity.ok(subForumService.getSubForumsByCategoryId(categoryId));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<SubForumResponse>> getSubForumById(@PathVariable Integer id) {
-        SubForumResponse subForum = subForumService.getSubForumById(id);
-        return ResponseEntity.ok(ApiResponse.success(subForum));
+    public ResponseEntity<SubForumResponse> getSubForumById(@PathVariable Integer id) {
+        return ResponseEntity.ok(subForumService.getSubForumById(id));
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<SubForumResponse>> createSubForum(@Valid @RequestBody SubForumRequest request) {
-        SubForumResponse subForum = subForumService.createSubForum(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.created(subForum));
+    public ResponseEntity<SubForumResponse> createSubForum(@Valid @RequestBody SubForumRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(subForumService.createSubForum(request));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> deleteSubForum(@PathVariable Integer id) {
+    public ResponseEntity<Void> deleteSubForum(@PathVariable Integer id) {
         subForumService.deleteSubForum(id);
-        return ResponseEntity.ok(ApiResponse.success("Xóa sub-forum thành công", null));
+        return ResponseEntity.noContent().build();
     }
 }

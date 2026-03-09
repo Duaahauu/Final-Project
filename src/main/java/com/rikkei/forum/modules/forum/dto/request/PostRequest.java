@@ -22,6 +22,7 @@ public class PostRequest {
     @Size(max = 100, message = "Tiêu đề tối đa 100 ký tự")
     private String title;
 
+    @NotBlank(message = "Nội dung không được để trống")
     private String content;
 
     private String status;
