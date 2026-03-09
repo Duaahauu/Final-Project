@@ -1,29 +1,65 @@
 package com.rikkei.forum.exception;
 
+import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
+import org.springframework.context.MessageSource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.Map;
 
 @RestControllerAdvice
+@RequiredArgsConstructor
 public class GlobalExceptionHandler {
 
+    private final MessageSource messageSource;
+
     @ExceptionHandler(ApiException.class)
-    public ResponseEntity<Map<String, String>> handleApiException(ApiException ex) {
-        return ResponseEntity.status(ex.getStatus())
-                .body(Map.of("message", ex.getMessage()));
+    ResponseEntity<ErrorResponse> handleGeneralException(ApiException ex, HttpServletRequest request) {
+        ErrorCode code = ex.getErrorCode();
+
+        String message = messageSource.getMessage(
+                code.getMessage(),
+                null,
+                null
+        );
+
+        ErrorResponse error = new ErrorResponse(
+                LocalDateTime.now().toString(),
+                code.getStatus().value(),
+                message,
+                request.getRequestURI(),
+                null
+        );
+
+        return ResponseEntity.status(code.getStatus()).body(error);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<Map<String, String>> handleValidation(MethodArgumentNotValidException ex) {
-        String message = ex.getBindingResult().getFieldErrors().stream()
-                .map(e -> e.getField() + ": " + e.getDefaultMessage())
-                .findFirst()
-                .orElse("Validation error");
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(Map.of("message", message));
+    public ResponseEntity<ErrorResponse> handleValidation(MethodArgumentNotValidException ex, HttpServletRequest request) {
+        Map<String, String> fieldErrors = new HashMap<>();
+
+        ex.getBindingResult()
+                .getFieldErrors()
+                .forEach(err ->
+                        fieldErrors.put(err.getField(), err.getDefaultMessage())
+                );
+
+        String validation_title = messageSource.getMessage("message.validation_failed", null, null);
+
+        ErrorResponse error = new ErrorResponse(
+                LocalDateTime.now().toString(),
+                HttpStatus.BAD_REQUEST.value(),
+                validation_title,
+                request.getRequestURI(),
+                fieldErrors
+        );
+
+        return ResponseEntity.badRequest().body(error);
     }
 }

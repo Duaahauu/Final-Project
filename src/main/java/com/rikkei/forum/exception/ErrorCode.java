@@ -1,4 +1,55 @@
 package com.rikkei.forum.exception;
 
+import lombok.Getter;
+import lombok.Setter;
+import org.springframework.http.HttpStatus;
+
+@Getter
 public enum ErrorCode {
+
+    // ===================== AUTHENTICATION =======================
+
+    PASSWORD_NOT_MATCH(
+            HttpStatus.BAD_REQUEST,
+            "auth.password.not_match"
+    ),
+    PASSWORD_TOO_WEAK(
+            HttpStatus.BAD_REQUEST,
+            "auth.password.too_weak"
+    ),
+    USERNAME_ALREADY_EXISTS(
+            HttpStatus.CONFLICT,
+            "auth.username.existed"
+    ),
+    EMAIL_ALREADY_EXISTS(
+            HttpStatus.CONFLICT,
+            "auth.email.existed"
+    ),
+    INVALID_CREDENTIALS(
+            HttpStatus.UNAUTHORIZED,
+            "auth.invalid_credentials"
+    ),
+    USER_NOT_FOUND(
+            HttpStatus.NOT_FOUND,
+            "auth.user.user_not_found"
+    ),
+
+    // ===================== ROLES =======================
+    ROLE_NOT_FOUND(
+      HttpStatus.NOT_FOUND,
+      "Vai trò không tồn tại"
+    ),
+
+    // TODO: Placeholder code nếu chưa biết xử lí exception
+    INVALID_REQUEST(HttpStatus.BAD_REQUEST, "Invalid request data"),
+    INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "Unexpected error");
+
+    private final HttpStatus status;
+    @Setter
+    private String message;
+
+    ErrorCode(HttpStatus status, String message) {
+        this.status = status;
+        this.message = message;
+    }
 }
