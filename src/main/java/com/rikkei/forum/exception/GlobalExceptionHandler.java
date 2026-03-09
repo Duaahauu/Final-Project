@@ -1,6 +1,8 @@
 package com.rikkei.forum.exception;
 
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
+import org.springframework.context.MessageSource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -12,16 +14,25 @@ import java.util.HashMap;
 import java.util.Map;
 
 @RestControllerAdvice
+@RequiredArgsConstructor
 public class GlobalExceptionHandler {
+
+    private final MessageSource messageSource;
 
     @ExceptionHandler(ApiException.class)
     ResponseEntity<ErrorResponse> handleGeneralException(ApiException ex, HttpServletRequest request) {
         ErrorCode code = ex.getErrorCode();
 
+        String message = messageSource.getMessage(
+                code.getMessage(),
+                null,
+                null
+        );
+
         ErrorResponse error = new ErrorResponse(
                 LocalDateTime.now().toString(),
                 code.getStatus().value(),
-                code.getMessage(),
+                message,
                 request.getRequestURI(),
                 null
         );
@@ -39,10 +50,12 @@ public class GlobalExceptionHandler {
                         fieldErrors.put(err.getField(), err.getDefaultMessage())
                 );
 
+        String validation_title = messageSource.getMessage("message.validation_failed", null, null);
+
         ErrorResponse error = new ErrorResponse(
                 LocalDateTime.now().toString(),
                 HttpStatus.BAD_REQUEST.value(),
-                "Validation failed",
+                validation_title,
                 request.getRequestURI(),
                 fieldErrors
         );

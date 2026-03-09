@@ -11,27 +11,33 @@ public enum ErrorCode {
 
     PASSWORD_NOT_MATCH(
             HttpStatus.BAD_REQUEST,
-            "Mật khẩu xác nhận không khớp"
+            "auth.password.not_match"
     ),
     PASSWORD_TOO_WEAK(
             HttpStatus.BAD_REQUEST,
-            "Mật khẩu quá yếu. Cần có ít nhất 1 trong: chữ hoa, số, ký tự đặc biệt"
+            "auth.password.too_weak"
     ),
     USERNAME_ALREADY_EXISTS(
             HttpStatus.CONFLICT,
-            "Username đã tồn tại"
+            "auth.username.existed"
     ),
     EMAIL_ALREADY_EXISTS(
             HttpStatus.CONFLICT,
-            "Email đã tồn tại"
+            "auth.email.existed"
     ),
-    INVALID_EMAIL_OR_PASSWORD(
+    INVALID_CREDENTIALS(
             HttpStatus.UNAUTHORIZED,
-            "Sai email hoặc mật khẩu"
+            "auth.invalid_credentials"
     ),
     USER_NOT_FOUND(
             HttpStatus.NOT_FOUND,
-            "User không tồn tại"
+            "auth.user.user_not_found"
+    ),
+
+    // ===================== ROLES =======================
+    ROLE_NOT_FOUND(
+      HttpStatus.NOT_FOUND,
+      "Vai trò không tồn tại"
     ),
 
     // TODO: Placeholder code nếu chưa biết xử lí exception
