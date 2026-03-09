@@ -11,6 +11,10 @@ server:
 spring:
   application:
     name: forum
+  messages:
+    basename: messages
+    encoding: UTF-8
+
   datasource:
     url: jdbc:mysql://localhost:3306/forum_db # mọi người đặt tên db là forum_db để thống nhất luôn nhé
     username: root

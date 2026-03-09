@@ -36,9 +36,27 @@ public enum ErrorCode {
 
     // ===================== ROLES =======================
     ROLE_NOT_FOUND(
-      HttpStatus.NOT_FOUND,
-      "Vai trò không tồn tại"
+            HttpStatus.NOT_FOUND,
+            "role.not_found"
     ),
+
+    // ===================== TOKEN =======================
+    ACCESS_TOKEN_NOT_EXSITED(
+            HttpStatus.UNAUTHORIZED,
+            "auth.token.invalid_refresh"
+    ),
+
+    INVALID_ACCESS_TOKEN(
+            HttpStatus.UNAUTHORIZED,
+            "auth.token.invalid_access"
+    ),
+
+    EXPIRED_REFRESH_TOKEN(
+            HttpStatus.UNAUTHORIZED,
+            "auth.token.expired"
+    ),
+
+
 
     // TODO: Placeholder code nếu chưa biết xử lí exception
     INVALID_REQUEST(HttpStatus.BAD_REQUEST, "Invalid request data"),

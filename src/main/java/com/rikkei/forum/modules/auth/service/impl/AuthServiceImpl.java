@@ -140,17 +140,17 @@ public class AuthServiceImpl implements AuthService {
     @Transactional(readOnly = true)
     public String refreshAccessToken(String refreshToken) {
         if (!jwtService.verifySignature(refreshToken)) {
-            throw new ApiException(HttpStatus.UNAUTHORIZED, "Refresh token không hợp lệ");
+            throw new ApiException(ErrorCode.ACCESS_TOKEN_NOT_EXSITED);
         }
         if (!jwtService.isRefreshToken(refreshToken)) {
-            throw new ApiException(HttpStatus.UNAUTHORIZED, "Token không phải refresh token");
+            throw new ApiException(ErrorCode.INVALID_ACCESS_TOKEN);
         }
         Long userId = jwtService.extractUserId(refreshToken);
         if (!jwtService.verifyToken(refreshToken, userId)) {
-            throw new ApiException(HttpStatus.UNAUTHORIZED, "Refresh token đã hết hạn");
+            throw new ApiException(ErrorCode.EXPIRED_REFRESH_TOKEN);
         }
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "User không tồn tại"));
+                .orElseThrow(() -> new ApiException(ErrorCode.USER_NOT_FOUND));
         List<String> roles = user.getRoles().stream().map(Role::getName).toList();
         return jwtService.generateAccessToken(userId, roles);
     }

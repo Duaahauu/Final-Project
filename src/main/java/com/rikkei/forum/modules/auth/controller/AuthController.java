@@ -1,6 +1,7 @@
 package com.rikkei.forum.modules.auth.controller;
 
 import com.rikkei.forum.exception.ApiException;
+import com.rikkei.forum.exception.ErrorCode;
 import com.rikkei.forum.modules.auth.dto.request.LoginRequest;
 import com.rikkei.forum.modules.auth.dto.request.RegisterRequest;
 import com.rikkei.forum.modules.auth.dto.response.LoginResponse;
@@ -54,7 +55,7 @@ public class AuthController {
             @CookieValue(name = "refreshToken", required = false) String refreshToken,
             HttpServletResponse response) {
         if (refreshToken == null) {
-            throw new ApiException(HttpStatus.UNAUTHORIZED, "Refresh token không tồn tại");
+            throw new ApiException(ErrorCode.ACCESS_TOKEN_NOT_EXSITED);
         }
         String newAccessToken = authService.refreshAccessToken(refreshToken);
         authService.createCookie(newAccessToken, response);
