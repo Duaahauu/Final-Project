@@ -1,6 +1,6 @@
 package com.rikkei.forum.modules.auth.dto.response;
 
-import com.rikkei.forum.modules.auth.entity.User;
+import com.rikkei.forum.modules.user.entity.User;
 import lombok.Getter;
 
 import java.time.LocalDateTime;

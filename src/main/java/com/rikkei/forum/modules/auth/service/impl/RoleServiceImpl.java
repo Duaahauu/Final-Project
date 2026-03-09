@@ -1,8 +1,8 @@
 package com.rikkei.forum.modules.auth.service.impl;
 
 import com.rikkei.forum.exception.ApiException;
-import com.rikkei.forum.modules.auth.entity.Role;
-import com.rikkei.forum.modules.auth.repository.RoleRepository;
+import com.rikkei.forum.modules.user.entity.Role;
+import com.rikkei.forum.modules.user.repository.RoleRepository;
 import com.rikkei.forum.modules.auth.service.service.RoleService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

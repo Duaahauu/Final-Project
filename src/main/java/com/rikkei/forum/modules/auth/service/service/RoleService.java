@@ -1,6 +1,6 @@
 package com.rikkei.forum.modules.auth.service.service;
 
-import com.rikkei.forum.modules.auth.entity.Role;
+import com.rikkei.forum.modules.user.entity.Role;
 
 public interface RoleService {
 

@@ -4,19 +4,22 @@ import com.rikkei.forum.exception.ApiException;
 import com.rikkei.forum.modules.auth.dto.request.LoginRequest;
 import com.rikkei.forum.modules.auth.dto.request.RegisterRequest;
 import com.rikkei.forum.modules.auth.dto.response.LoginResponse;
+import com.rikkei.forum.modules.auth.dto.response.RegisterResponse;
 import com.rikkei.forum.modules.auth.dto.response.UserResponse;
-import com.rikkei.forum.modules.auth.entity.Role;
-import com.rikkei.forum.modules.auth.entity.User;
-import com.rikkei.forum.modules.auth.repository.UserRepository;
+import com.rikkei.forum.modules.user.entity.Role;
+import com.rikkei.forum.modules.user.entity.User;
 import com.rikkei.forum.modules.auth.service.service.AuthService;
 import com.rikkei.forum.modules.auth.service.service.RoleService;
 import com.rikkei.forum.modules.auth.util.PasswordStrength;
-import com.rikkei.forum.security.JwtUtil;
+import com.rikkei.forum.modules.user.repository.UserRepository;
+import com.rikkei.forum.security.service.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Set;
 
 @Service
@@ -26,10 +29,11 @@ public class AuthServiceImpl implements AuthService {
     private final UserRepository userRepository;
     private final RoleService roleService;
     private final BCryptPasswordEncoder passwordEncoder;
-    private final JwtUtil jwtUtil;
+    private final JwtService jwtService;
 
     @Override
-    public User register(RegisterRequest request) {
+    @Transactional
+    public RegisterResponse register(RegisterRequest request) {
         if (!request.getPassword().equals(request.getConfirmPassword())) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "Mật khẩu xác nhận không khớp");
         }
@@ -54,13 +58,18 @@ public class AuthServiceImpl implements AuthService {
                 .email(request.getEmail())
                 .passwordHash(hashedPassword)
                 .fullName(fullName)
-                .roles(new java.util.HashSet<>(Set.of(userRole)))
+                .roles(Set.of(userRole))
                 .build();
 
-        return userRepository.save(user);
+        userRepository.save(user);
+
+        return new RegisterResponse(
+                "Đăng ký thành công. Hãy xác thực email của bạn."
+        );
     }
 
     @Override
+    @Transactional(readOnly = true)
     public LoginResponse login(LoginRequest request) {
         User user = userRepository
                 .findByEmail(request.getEmail())
@@ -70,13 +79,18 @@ public class AuthServiceImpl implements AuthService {
             throw new ApiException(HttpStatus.UNAUTHORIZED, "Sai email hoặc mật khẩu");
         }
 
-        String token = jwtUtil.generateToken(user.getUsername());
-        return new LoginResponse(token, new UserResponse(user));
+        List<String> roles = user.getRoles()
+                .stream()
+                .map(Role::getName)
+                .toList();
+
+        String token = jwtService.generateAccessToken(user.getId(), roles);
+        return new LoginResponse(token);
     }
 
     @Override
-    public UserResponse getMe(String username) {
-        User user = userRepository.findByUsername(username)
+    public UserResponse getMe(Long userId) {
+        User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "User không tồn tại"));
         return new UserResponse(user);
     }

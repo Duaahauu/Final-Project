@@ -8,8 +8,6 @@ import io.jsonwebtoken.security.Keys;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
@@ -42,23 +40,18 @@ public class JwtServiceImpl implements JwtService {
     }
 
     @Override
-    public String generateAccessToken(UserDetails userDetails) {
-        List<String> roles = userDetails.getAuthorities()
-                .stream()
-                .map(GrantedAuthority::getAuthority)
-                .toList();
-
+    public String generateAccessToken(Long userId, List<String> roles) {
         return buildToken(
-                userDetails.getUsername(),
+                String.valueOf(userId),
                 Map.of("roles", roles, "type", "access"),
                 accessTokenExpiration
         );
     }
 
     @Override
-    public String generateRefreshToken(UserDetails userDetails) {
+    public String generateRefreshToken(Long userId) {
         return buildToken(
-                userDetails.getUsername(),
+                String.valueOf(userId),
                 Map.of("type", "refresh"),
                 refreshTokenExpiration
         );

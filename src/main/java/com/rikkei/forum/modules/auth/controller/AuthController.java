@@ -3,6 +3,7 @@ package com.rikkei.forum.modules.auth.controller;
 import com.rikkei.forum.modules.auth.dto.request.LoginRequest;
 import com.rikkei.forum.modules.auth.dto.request.RegisterRequest;
 import com.rikkei.forum.modules.auth.dto.response.LoginResponse;
+import com.rikkei.forum.modules.auth.dto.response.RegisterResponse;
 import com.rikkei.forum.modules.auth.dto.response.UserResponse;
 import com.rikkei.forum.modules.auth.service.service.AuthService;
 import jakarta.validation.Valid;
@@ -21,8 +22,8 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/register")
-    public ResponseEntity<UserResponse> register(@Valid @RequestBody RegisterRequest request) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(new UserResponse(authService.register(request)));
+    public ResponseEntity<RegisterResponse> register(@Valid @RequestBody RegisterRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(authService.register(request));
     }
 
     @PostMapping("/login")
@@ -31,8 +32,8 @@ public class AuthController {
     }
 
     @GetMapping("/me")
-    public ResponseEntity<UserResponse> me(@AuthenticationPrincipal UserDetails userDetails) {
-        return ResponseEntity.ok(authService.getMe(userDetails.getUsername()));
+    public ResponseEntity<UserResponse> me(@AuthenticationPrincipal Long userId) {
+        return ResponseEntity.ok(authService.getMe(userId));
     }
 
     @PostMapping("/logout")
