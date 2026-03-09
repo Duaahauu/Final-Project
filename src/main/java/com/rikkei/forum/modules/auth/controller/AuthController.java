@@ -41,7 +41,7 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<?> logout(@CookieValue(name = "accessToken") String token,HttpServletResponse response) {
+    public ResponseEntity<?> logout(@CookieValue(name = "accessToken", required = false) String token, HttpServletResponse response) {
         authService.deleteCookie(token, response);
         return ResponseEntity.ok().build();
     }

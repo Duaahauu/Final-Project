@@ -26,6 +26,10 @@ public class SecurityConfig {
             // Auth
             "/auth/register",
             "/auth/login",
+            // Swagger / OpenAPI
+            "/swagger-ui/**",
+            "/swagger-ui.html",
+            "/v3/api-docs/**",
     };
 
     private final JwtAuthenticationFilter jwtAuthFilter;
