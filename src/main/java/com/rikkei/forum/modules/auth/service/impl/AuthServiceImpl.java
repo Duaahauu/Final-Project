@@ -85,8 +85,19 @@ public class AuthServiceImpl implements AuthService {
                 .map(Role::getName)
                 .toList();
 
-        String token = jwtService.generateAccessToken(user.getId(), roles);
-        return new LoginResponse(token);
+        String accessToken = jwtService.generateAccessToken(user.getId(), roles);
+        String refreshToken = jwtService.generateRefreshToken(user.getId());
+        return new LoginResponse(accessToken, refreshToken);
+    }
+
+    @Override
+    public void createRefreshCookie(String token, HttpServletResponse response) {
+        Cookie cookie = new Cookie("refreshToken", token);
+        cookie.setHttpOnly(true);
+        cookie.setSecure(false);
+        cookie.setPath("/");
+        cookie.setMaxAge(30 * 24 * 60 * 60);
+        response.addCookie(cookie);
     }
 
     @Override
@@ -103,7 +114,7 @@ public class AuthServiceImpl implements AuthService {
         if (firstName == null) return lastName.trim();
         return (lastName.trim() + " " + firstName.trim()).trim();
     }
-
+    // Tạo refreshToken cookie
     @Override
     public void createCookie(String token, HttpServletResponse response) {
 
@@ -114,6 +125,38 @@ public class AuthServiceImpl implements AuthService {
         cookie.setMaxAge(7 * 24 * 60 * 60);
         response.addCookie(cookie);
     }
+
+    // Xóa refreshToken cookie
+    @Override
+    public void deleteRefreshCookie(HttpServletResponse response) {
+        Cookie cookie = new Cookie("refreshToken", "");
+        cookie.setHttpOnly(true);
+        cookie.setPath("/");
+        cookie.setMaxAge(0);
+        response.addCookie(cookie);
+    }
+    // Validate refresh token -> trả về access token mới
+    @Override
+    @Transactional(readOnly = true)
+    public String refreshAccessToken(String refreshToken) {
+        if (!jwtService.verifySignature(refreshToken)) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "Refresh token không hợp lệ");
+        }
+        if (!jwtService.isRefreshToken(refreshToken)) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "Token không phải refresh token");
+        }
+        Long userId = jwtService.extractUserId(refreshToken);
+        if (!jwtService.verifyToken(refreshToken, userId)) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "Refresh token đã hết hạn");
+        }
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "User không tồn tại"));
+        List<String> roles = user.getRoles().stream().map(Role::getName).toList();
+        return jwtService.generateAccessToken(userId, roles);
+    }
+
+
+
 
     @Override
     public void deleteCookie(String token, HttpServletResponse response) {
