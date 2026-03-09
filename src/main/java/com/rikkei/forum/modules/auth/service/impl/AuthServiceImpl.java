@@ -13,6 +13,8 @@ import com.rikkei.forum.modules.auth.service.service.RoleService;
 import com.rikkei.forum.modules.auth.util.PasswordStrength;
 import com.rikkei.forum.modules.user.repository.UserRepository;
 import com.rikkei.forum.security.service.JwtService;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -95,14 +97,32 @@ public class AuthServiceImpl implements AuthService {
         return new UserResponse(user);
     }
 
-    @Override
-    public void logout() {
-    }
 
     private String buildFullName(String lastName, String firstName) {
         if (lastName == null && firstName == null) return null;
         if (lastName == null) return firstName.trim();
         if (firstName == null) return lastName.trim();
         return (lastName.trim() + " " + firstName.trim()).trim();
+    }
+
+    @Override
+    public void createCookie(String token, HttpServletResponse response) {
+
+        Cookie cookie = new Cookie("accessToken", token);
+        cookie.setHttpOnly(true);
+        cookie.setSecure(false);
+        cookie.setPath("/");
+        cookie.setMaxAge(7 * 24 * 60 * 60);
+        response.addCookie(cookie);
+    }
+
+    @Override
+    public void deleteCookie(String token, HttpServletResponse respone) {
+
+        Cookie cookie = new Cookie("accessToken", "");
+        cookie.setHttpOnly(true);
+        cookie.setPath("/");
+        cookie.setMaxAge(0);
+        respone.addCookie(cookie);
     }
 }

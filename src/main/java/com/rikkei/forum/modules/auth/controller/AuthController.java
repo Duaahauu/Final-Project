@@ -6,6 +6,8 @@ import com.rikkei.forum.modules.auth.dto.response.LoginResponse;
 import com.rikkei.forum.modules.auth.dto.response.RegisterResponse;
 import com.rikkei.forum.modules.auth.dto.response.UserResponse;
 import com.rikkei.forum.modules.auth.service.service.AuthService;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -27,8 +29,10 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request) {
-        return ResponseEntity.ok(authService.login(request));
+    public ResponseEntity<Void> login(@Valid @RequestBody LoginRequest request, HttpServletResponse response) {
+        String token = authService.login(request).accessToken();
+        authService.createCookie(token, response);
+        return ResponseEntity.ok().build();
     }
 
     @GetMapping("/me")
@@ -37,8 +41,8 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<?> logout() {
-        authService.logout();
-        return ResponseEntity.ok("Đăng xuất thành công");
+    public ResponseEntity<?> logout(@CookieValue(name = "accessToken") String token,HttpServletResponse response) {
+        authService.deleteCookie(token, response);
+        return ResponseEntity.ok().build();
     }
 }

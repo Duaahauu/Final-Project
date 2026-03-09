@@ -23,7 +23,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
-    private static final String AUTH_HEADER   = "Authorization";
+    private static final String AUTH_HEADER = "Authorization";
     private static final String BEARER_PREFIX = "Bearer ";
 
     private final JwtService jwtService;
@@ -33,7 +33,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             HttpServletRequest request,
             HttpServletResponse response,
             FilterChain filterChain) throws ServletException, IOException {
-        String token = extractBearerToken(request);
+        String token = extractCookie(request);
 
         if (token == null) {
             filterChain.doFilter(request, response);
@@ -54,7 +54,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         Long userId = jwtService.extractUserId(token);
         if (userId != null && SecurityContextHolder.getContext().getAuthentication() == null && jwtService.verifyToken(token, userId)) {
-            List<String> roles =jwtService.extractRoles(token);
+            List<String> roles = jwtService.extractRoles(token);
 
             List<GrantedAuthority> authorities =
                     roles
@@ -79,11 +79,20 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     // Helper methods
 
-    private String extractBearerToken(HttpServletRequest request) {
+    private String extractCookie(HttpServletRequest request) {
         String header = request.getHeader(AUTH_HEADER);
         if (StringUtils.hasText(header) && header.startsWith(BEARER_PREFIX)) {
             return header.substring(BEARER_PREFIX.length()).trim();
         }
+        if (request.getCookies() != null) {
+            for (jakarta.servlet.http.Cookie cookie : request.getCookies()) {
+                if ("accessToken".equals(cookie.getName())) {
+                    return cookie.getValue();
+                }
+            }
+        }
         return null;
     }
 }
+
+
