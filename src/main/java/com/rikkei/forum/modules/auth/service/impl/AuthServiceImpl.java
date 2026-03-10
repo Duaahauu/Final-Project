@@ -83,7 +83,10 @@ public class AuthServiceImpl implements AuthService {
         log.info("Người dùng đang đăng nhập: {}", request.getEmail());
         User user = userRepository
                 .findByEmail(request.getEmail())
-                .orElseThrow(() -> new ApiException(ErrorCode.INVALID_CREDENTIALS));
+                .orElseThrow(() -> {
+                    log.warn("Người dùng: {} đăng nhập sai email", request.getEmail());
+                    return new ApiException(ErrorCode.INVALID_CREDENTIALS);
+                });
 
         if (!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
             log.warn("Người dùng: {} đăng nhập sai mật khẩu", request.getEmail());

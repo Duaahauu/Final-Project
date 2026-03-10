@@ -5,8 +5,9 @@
     <property name="LOG_PATH" value="logs"/>
 
     <!-- Log format -->
+    <!--  Cập nhật format để trace request  -->
     <property name="LOG_PATTERN"
-              value="%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"/>
+              value="%d{yyyy-MM-dd HH:mm:ss} [%thread] [%X{requestId}] %-5level %logger - %msg%n"/>
 
     <!-- Console log -->
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
@@ -43,6 +44,29 @@
 
     </appender>
 
+    <!--  Audit Logging  -->
+    <appender name="AUDIT_FILE"
+              class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+        <file>logs/audit.log</file>
+
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+
+        <rollingPolicy
+                class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+
+            <fileNamePattern>
+                logs/audit-%d{yyyy-MM-dd}.log
+            </fileNamePattern>
+
+            <maxHistory>90</maxHistory>
+
+        </rollingPolicy>
+
+    </appender>
+
     <!-- giảm log của framework -->
     <logger name="org.springframework" level="WARN"/>
     <logger name="org.hibernate" level="WARN"/>
@@ -62,5 +86,14 @@
     <root level="ERROR">
         <appender-ref ref="CONSOLE"/>
     </root>
+
+    <!--  audit logger  -->
+    <logger name="AUDIT"
+            level="INFO"
+            additivity="false">
+
+        <appender-ref ref="AUDIT_FILE"/>
+
+    </logger>
 
 </configuration>

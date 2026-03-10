@@ -11,3 +11,24 @@
 2026-03-10 14:35:55 [http-nio-8082-exec-2] INFO  c.r.f.m.a.s.impl.AuthServiceImpl - Người dùng đang đăng kí: name@gmail1.com
 2026-03-10 14:35:55 [http-nio-8082-exec-2] INFO  c.r.f.m.a.s.impl.RoleServiceImpl - Đang tìm kiếm Vai trò: ROLE_USER
 2026-03-10 14:35:55 [http-nio-8082-exec-2] INFO  c.r.f.m.a.s.impl.AuthServiceImpl - Người dùng: name@gmail1.com đã đăng ký thành công. Đang yêu cầu xác thực email.
+2026-03-10 15:29:35 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 28028 (G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT\build\classes\java\main started by AD in G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT)
+2026-03-10 15:29:35 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-10 15:29:36 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-10 15:29:38 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 3.792 seconds (process running for 4.238)
+2026-03-10 15:29:45 [http-nio-8082-exec-1] [a3eb423a-e9d5-4a25-ae66-a7d2016327ec] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.html status=200 time=28ms
+2026-03-10 15:29:45 [http-nio-8082-exec-7] [c1e55d01-048b-4537-80f2-c278e13dba19] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.css status=200 time=3ms
+2026-03-10 15:29:45 [http-nio-8082-exec-2] [9a000654-5fd3-492c-9a60-2e7e3fd454aa] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui.css status=200 time=22ms
+2026-03-10 15:29:45 [http-nio-8082-exec-3] [9b64afe6-8e76-4729-b64d-81c9541d6049] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-standalone-preset.js status=200 time=38ms
+2026-03-10 15:29:45 [http-nio-8082-exec-7] [50f663bb-751a-48f9-8581-f8404a4ab215] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-bundle.js status=200 time=59ms
+2026-03-10 15:29:45 [http-nio-8082-exec-8] [4d8facf0-98fc-4243-befc-db71b3df1b46] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-initializer.js status=200 time=54ms
+2026-03-10 15:29:46 [http-nio-8082-exec-4] [34fc163b-ec37-47aa-a195-ef0e93aeffce] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs/swagger-config status=200 time=107ms
+2026-03-10 15:29:46 [http-nio-8082-exec-5] [53abb543-5c7b-416e-a823-9d1ecba16dd7] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs status=200 time=596ms
+2026-03-10 15:30:30 [http-nio-8082-exec-9] [fe7e2ae9-79f2-4d88-8368-d5c4d6d300ed] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng đang đăng nhập: lll@gami.com
+2026-03-10 15:30:30 [http-nio-8082-exec-9] [fe7e2ae9-79f2-4d88-8368-d5c4d6d300ed] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/login status=401 time=226ms
+2026-03-10 15:42:35 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 4136 (G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT\build\classes\java\main started by AD in G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT)
+2026-03-10 15:42:35 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-10 15:42:36 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-10 15:42:37 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 3.163 seconds (process running for 3.542)
+2026-03-10 15:42:43 [http-nio-8082-exec-1] [ce339a6a-af94-4fe7-9c33-905cda86f9e0] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng đang đăng nhập: lll@gami.com
+2026-03-10 15:42:43 [http-nio-8082-exec-1] [ce339a6a-af94-4fe7-9c33-905cda86f9e0] WARN  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng: lll@gami.com đăng nhập sai email
+2026-03-10 15:42:43 [http-nio-8082-exec-1] [ce339a6a-af94-4fe7-9c33-905cda86f9e0] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/login status=401 time=216ms
