@@ -56,6 +56,11 @@ public enum ErrorCode {
             "auth.token.expired"
     ),
 
+    TOKEN_REVOKED(
+            HttpStatus.UNAUTHORIZED,
+            "auth.token.revoked"
+    ),
+
 
 
     // TODO: Placeholder code nếu chưa biết xử lí exception

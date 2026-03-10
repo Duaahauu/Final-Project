@@ -1,5 +1,6 @@
 package com.rikkei.forum.security.filter;
 
+import com.rikkei.forum.security.service.InvalidTokenService;
 import com.rikkei.forum.security.service.JwtService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -27,6 +28,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private static final String BEARER_PREFIX = "Bearer ";
 
     private final JwtService jwtService;
+    private final InvalidTokenService invalidTokenService;
 
     @Override
     protected void doFilterInternal(
@@ -41,6 +43,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         if (!jwtService.verifySignature(token)) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        if (invalidTokenService.isInvalid(token)) {
+            log.warn("[JWT Filter] Token đã bị vô hiệu hóa | path: {}", request.getRequestURI());
             filterChain.doFilter(request, response);
             return;
         }

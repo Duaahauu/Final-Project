@@ -10,9 +10,12 @@ import com.rikkei.forum.modules.auth.dto.response.UserResponse;
 import com.rikkei.forum.modules.user.entity.Role;
 import com.rikkei.forum.modules.user.entity.User;
 import com.rikkei.forum.modules.auth.service.service.AuthService;
+import com.rikkei.forum.modules.auth.service.service.RefreshTokenService;
 import com.rikkei.forum.modules.auth.service.service.RoleService;
+
 import com.rikkei.forum.modules.auth.util.PasswordStrength;
 import com.rikkei.forum.modules.user.repository.UserRepository;
+import com.rikkei.forum.security.service.InvalidTokenService;
 import com.rikkei.forum.security.service.JwtService;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
@@ -24,6 +27,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 
 @Slf4j
 @Service
@@ -34,6 +38,8 @@ public class AuthServiceImpl implements AuthService {
     private final RoleService roleService;
     private final BCryptPasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final InvalidTokenService invalidTokenService;
+    private final RefreshTokenService refreshTokenService;
 
     @Override
     @Transactional
@@ -78,9 +84,8 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    @Transactional(readOnly = true)
-    public LoginResponse login(LoginRequest request) {
-        log.info("Người dùng đang đăng nhập: {}", request.getEmail());
+    @Transactional
+    public LoginResponse login(LoginRequest request, String ipAddress, String deviceInfo) {
         User user = userRepository
                 .findByEmail(request.getEmail())
                 .orElseThrow(() -> {
@@ -100,9 +105,10 @@ public class AuthServiceImpl implements AuthService {
 
         log.info("Đang khởi tạo access token và refresh token cho người dùng: {}", request.getEmail());
         String accessToken = jwtService.generateAccessToken(user.getId(), roles);
-        String refreshToken = jwtService.generateRefreshToken(user.getId());
-        log.info("Đã khởi tạo access token và refresh token cho người dùng: {}", request.getEmail());
-        log.info("Người dùng đã đăng nhập thành công");
+        String refreshToken = UUID.randomUUID().toString();
+
+        refreshTokenService.save(user, refreshToken, ipAddress, deviceInfo);
+
         return new LoginResponse(accessToken, refreshToken);
     }
 
@@ -160,24 +166,10 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional(readOnly = true)
     public String refreshAccessToken(String refreshToken) {
-        if (!jwtService.verifySignature(refreshToken)) {
-            throw new ApiException(ErrorCode.ACCESS_TOKEN_NOT_EXSITED);
-        }
-        if (!jwtService.isRefreshToken(refreshToken)) {
-            throw new ApiException(ErrorCode.INVALID_ACCESS_TOKEN);
-        }
-        Long userId = jwtService.extractUserId(refreshToken);
-        if (!jwtService.verifyToken(refreshToken, userId)) {
-            throw new ApiException(ErrorCode.EXPIRED_REFRESH_TOKEN);
-        }
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new ApiException(ErrorCode.USER_NOT_FOUND));
+        User user = refreshTokenService.validateAndGetUser(refreshToken);
         List<String> roles = user.getRoles().stream().map(Role::getName).toList();
-        return jwtService.generateAccessToken(userId, roles);
+        return jwtService.generateAccessToken(user.getId(), roles);
     }
-
-
-
 
     @Override
     public void deleteCookie(String token, HttpServletResponse response) {
@@ -186,5 +178,24 @@ public class AuthServiceImpl implements AuthService {
         cookie.setPath("/");
         cookie.setMaxAge(0);
         response.addCookie(cookie);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public void checkRefreshToken(String refreshToken) {
+        refreshTokenService.validateAndGetUser(refreshToken);
+    }
+
+    @Override
+    @Transactional
+    public void logout(String accessToken, String refreshToken, HttpServletResponse response) {
+        if (accessToken != null) {
+            invalidTokenService.invalidate(accessToken);
+            deleteCookie(accessToken, response);
+        }
+        if (refreshToken != null) {
+            refreshTokenService.revoke(refreshToken);
+            deleteRefreshCookie(response);
+        }
     }
 }
