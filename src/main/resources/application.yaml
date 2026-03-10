@@ -15,11 +15,6 @@ spring:
     basename: messages
     encoding: UTF-8
 
-  data:
-    redis:
-      host: ${REDIS_HOST:localhost}
-      port: ${REDIS_PORT:6379}
-
   datasource:
     url: jdbc:mysql://localhost:3306/forum_db # mọi người đặt tên db là forum_db để thống nhất luôn nhé
     username: root
@@ -66,8 +61,8 @@ jwt:
   secret: "cY6/cMw6/xvUTAet9JeIQw2LvGzdp3pzs3nCpUzXJBY="
   # Access Token: 1 giờ (ms)
   access-token-expiration: 3600000
-  # Refresh Token: 7 ngày (ms)
-  refresh-token-expiration: 604800000
+  # Refresh Token: 30 ngày (ms)
+  refresh-token-expiration: 2592000000
   issuer: forum-viet
 
 # ==================== LOGGING ====================

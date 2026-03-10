@@ -11,7 +11,7 @@ public interface AuthService {
 
     RegisterResponse register(RegisterRequest request);
 
-    LoginResponse login(LoginRequest request);
+    LoginResponse login(LoginRequest request, String ipAddress, String deviceInfo);
 
     UserResponse getMe(Long userId);
 
@@ -24,6 +24,8 @@ public interface AuthService {
     void deleteRefreshCookie(HttpServletResponse response);
 
     String refreshAccessToken(String refreshToken);
+
+    void checkRefreshToken(String refreshToken);
 
     void logout(String accessToken, String refreshToken, HttpServletResponse response);
 }
