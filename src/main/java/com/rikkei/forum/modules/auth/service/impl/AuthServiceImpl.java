@@ -13,6 +13,7 @@ import com.rikkei.forum.modules.auth.service.service.AuthService;
 import com.rikkei.forum.modules.auth.service.service.RoleService;
 import com.rikkei.forum.modules.auth.util.PasswordStrength;
 import com.rikkei.forum.modules.user.repository.UserRepository;
+import com.rikkei.forum.security.service.InvalidTokenService;
 import com.rikkei.forum.security.service.JwtService;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
@@ -32,6 +33,7 @@ public class AuthServiceImpl implements AuthService {
     private final RoleService roleService;
     private final BCryptPasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final InvalidTokenService invalidTokenService;
 
     @Override
     @Transactional
@@ -145,6 +147,9 @@ public class AuthServiceImpl implements AuthService {
         if (!jwtService.isRefreshToken(refreshToken)) {
             throw new ApiException(ErrorCode.INVALID_ACCESS_TOKEN);
         }
+        if (invalidTokenService.isInvalid(refreshToken)) {
+            throw new ApiException(ErrorCode.TOKEN_REVOKED);
+        }
         Long userId = jwtService.extractUserId(refreshToken);
         if (!jwtService.verifyToken(refreshToken, userId)) {
             throw new ApiException(ErrorCode.EXPIRED_REFRESH_TOKEN);
@@ -165,5 +170,13 @@ public class AuthServiceImpl implements AuthService {
         cookie.setPath("/");
         cookie.setMaxAge(0);
         response.addCookie(cookie);
+    }
+
+    @Override
+    public void logout(String accessToken, String refreshToken, HttpServletResponse response) {
+        invalidTokenService.invalidate(accessToken);
+        invalidTokenService.invalidate(refreshToken);
+        deleteCookie(accessToken, response);
+        deleteRefreshCookie(response);
     }
 }

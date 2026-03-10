@@ -15,6 +15,11 @@ spring:
     basename: messages
     encoding: UTF-8
 
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
   datasource:
     url: jdbc:mysql://localhost:3306/forum_db # mọi người đặt tên db là forum_db để thống nhất luôn nhé
     username: root

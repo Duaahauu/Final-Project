@@ -24,4 +24,6 @@ public interface AuthService {
     void deleteRefreshCookie(HttpServletResponse response);
 
     String refreshAccessToken(String refreshToken);
+
+    void logout(String accessToken, String refreshToken, HttpServletResponse response);
 }
