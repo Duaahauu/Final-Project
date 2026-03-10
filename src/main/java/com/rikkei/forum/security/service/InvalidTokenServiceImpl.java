@@ -1,11 +1,13 @@
 package com.rikkei.forum.security.service;
 
+import com.rikkei.forum.modules.auth.entity.BlacklistedToken;
+import com.rikkei.forum.modules.auth.repository.BlacklistedTokenRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
-import java.time.Duration;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Date;
 
 @Slf4j
@@ -13,9 +15,7 @@ import java.util.Date;
 @RequiredArgsConstructor
 public class InvalidTokenServiceImpl implements InvalidTokenService {
 
-    private static final String BLACKLIST_PREFIX = "blacklist:";
-
-    private final StringRedisTemplate redisTemplate;
+    private final BlacklistedTokenRepository blacklistedTokenRepository;
     private final JwtService jwtService;
 
     @Override
@@ -23,16 +23,20 @@ public class InvalidTokenServiceImpl implements InvalidTokenService {
         if (token == null || token.isBlank()) return;
         try {
             Date expiration = jwtService.extractExpiration(token);
-            long ttlMillis = expiration.getTime() - System.currentTimeMillis();
-            if (ttlMillis > 0) {
-                redisTemplate.opsForValue().set(
-                        BLACKLIST_PREFIX + token,
-                        "1",
-                        Duration.ofMillis(ttlMillis)
+            LocalDateTime expiresAt = expiration.toInstant()
+                    .atZone(ZoneId.systemDefault())
+                    .toLocalDateTime();
+
+            if (expiresAt.isAfter(LocalDateTime.now())) {
+                blacklistedTokenRepository.save(
+                        BlacklistedToken.builder()
+                                .token(token)
+                                .expiresAt(expiresAt)
+                                .build()
                 );
-                log.debug("[InvalidToken] Token bị vô hiệu hóa, TTL={}ms", ttlMillis);
+                log.debug("[InvalidToken] Token bị vô hiệu hóa, hết hạn lúc: {}", expiresAt);
             }
-            // ttlMillis <= 0 nghĩa là token đã hết hạn → không cần blacklist
+            // Token đã hết hạn → không cần lưu
         } catch (Exception e) {
             log.warn("[InvalidToken] Không thể vô hiệu hóa token: {}", e.getMessage());
         }
@@ -41,11 +45,6 @@ public class InvalidTokenServiceImpl implements InvalidTokenService {
     @Override
     public boolean isInvalid(String token) {
         if (token == null || token.isBlank()) return false;
-        try {
-            return Boolean.TRUE.equals(redisTemplate.hasKey(BLACKLIST_PREFIX + token));
-        } catch (Exception e) {
-            log.warn("[InvalidToken] Không thể kết nối Redis, bỏ qua kiểm tra blacklist: {}", e.getMessage());
-            return false;
-        }
+        return blacklistedTokenRepository.existsByToken(token);
     }
 }

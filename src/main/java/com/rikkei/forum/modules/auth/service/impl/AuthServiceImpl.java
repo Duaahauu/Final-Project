@@ -175,7 +175,6 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public void logout(String accessToken, String refreshToken, HttpServletResponse response) {
         invalidTokenService.invalidate(accessToken);
-        invalidTokenService.invalidate(refreshToken);
         deleteCookie(accessToken, response);
         deleteRefreshCookie(response);
     }
