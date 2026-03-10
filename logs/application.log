@@ -1,0 +1,13 @@
+2026-03-10 14:05:59 [main] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 15928 (G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT\build\classes\java\main started by AD in G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT)
+2026-03-10 14:05:59 [main] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-10 14:06:00 [main] INFO  c.r.f.s.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-10 14:06:02 [main] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 3.206 seconds (process running for 3.56)
+2026-03-10 14:28:47 [main] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 30576 (G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT\build\classes\java\main started by AD in G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT)
+2026-03-10 14:28:47 [main] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-10 14:28:48 [main] INFO  c.r.f.s.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-10 14:28:50 [main] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 3.588 seconds (process running for 3.934)
+2026-03-10 14:35:06 [http-nio-8082-exec-1] INFO  c.r.f.m.a.s.impl.AuthServiceImpl - Người dùng đang đăng kí: name@gmail.com
+2026-03-10 14:35:06 [http-nio-8082-exec-1] WARN  c.r.f.m.a.s.impl.AuthServiceImpl - Người dùng: name@gmail.com nhập mật khẩu không khớp với xác nhận mật khẩu
+2026-03-10 14:35:55 [http-nio-8082-exec-2] INFO  c.r.f.m.a.s.impl.AuthServiceImpl - Người dùng đang đăng kí: name@gmail1.com
+2026-03-10 14:35:55 [http-nio-8082-exec-2] INFO  c.r.f.m.a.s.impl.RoleServiceImpl - Đang tìm kiếm Vai trò: ROLE_USER
+2026-03-10 14:35:55 [http-nio-8082-exec-2] INFO  c.r.f.m.a.s.impl.AuthServiceImpl - Người dùng: name@gmail1.com đã đăng ký thành công. Đang yêu cầu xác thực email.

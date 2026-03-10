@@ -17,6 +17,7 @@ import com.rikkei.forum.security.service.JwtService;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,6 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Set;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
@@ -36,16 +38,21 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional
     public RegisterResponse register(RegisterRequest request) {
+        log.info("Người dùng đang đăng kí: {}", request.getEmail());
         if (!request.getPassword().equals(request.getConfirmPassword())) {
+            log.warn("Người dùng: {} nhập mật khẩu không khớp với xác nhận mật khẩu", request.getEmail());
             throw new ApiException(ErrorCode.PASSWORD_NOT_MATCH);
         }
         if (PasswordStrength.evaluate(request.getPassword()) == PasswordStrength.WEAK) {
+            log.warn("Người dùng: {} nhập mật khẩu rất yếu", request.getEmail());
             throw new ApiException(ErrorCode.PASSWORD_TOO_WEAK);
         }
         if (userRepository.existsByUsername(request.getUsername())) {
+            log.warn("Người dùng: {} nhập username đã tồn tại", request.getEmail());
             throw new ApiException(ErrorCode.USERNAME_ALREADY_EXISTS);
         }
         if (userRepository.existsByEmail(request.getEmail())) {
+            log.warn("Người dùng: {} nhập email đã tồn tại", request.getEmail());
             throw new ApiException(ErrorCode.EMAIL_ALREADY_EXISTS);
         }
 
@@ -63,6 +70,7 @@ public class AuthServiceImpl implements AuthService {
                 .build();
 
         userRepository.save(user);
+        log.info("Người dùng: {} đã đăng ký thành công. Đang yêu cầu xác thực email.", request.getEmail());
 
         return new RegisterResponse(
                 "Đăng ký thành công. Hãy xác thực email của bạn."
@@ -72,11 +80,13 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional(readOnly = true)
     public LoginResponse login(LoginRequest request) {
+        log.info("Người dùng đang đăng nhập: {}", request.getEmail());
         User user = userRepository
                 .findByEmail(request.getEmail())
                 .orElseThrow(() -> new ApiException(ErrorCode.INVALID_CREDENTIALS));
 
         if (!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
+            log.warn("Người dùng: {} đăng nhập sai mật khẩu", request.getEmail());
             throw new ApiException(ErrorCode.INVALID_CREDENTIALS);
         }
 
@@ -85,8 +95,11 @@ public class AuthServiceImpl implements AuthService {
                 .map(Role::getName)
                 .toList();
 
+        log.info("Đang khởi tạo access token và refresh token cho người dùng: {}", request.getEmail());
         String accessToken = jwtService.generateAccessToken(user.getId(), roles);
         String refreshToken = jwtService.generateRefreshToken(user.getId());
+        log.info("Đã khởi tạo access token và refresh token cho người dùng: {}", request.getEmail());
+        log.info("Người dùng đã đăng nhập thành công");
         return new LoginResponse(accessToken, refreshToken);
     }
 
@@ -102,8 +115,13 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public UserResponse getMe(Long userId) {
+        log.info("Đang lấy thông tin người dùng theo ID: {}", userId);
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new ApiException(ErrorCode.USER_NOT_FOUND));
+                .orElseThrow(() -> {
+                    log.error("Không tìm thấy người dùng theo ID: {}", userId);
+                    return new ApiException(ErrorCode.USER_NOT_FOUND);
+                });
+        log.info("Đã lấy thông tin người dùng theo ID: {}", userId);
         return new UserResponse(user);
     }
 

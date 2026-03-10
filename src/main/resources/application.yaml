@@ -18,7 +18,7 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/forum_db # mọi người đặt tên db là forum_db để thống nhất luôn nhé
     username: root
-    password:
+    password: Pubgmobilebc123@
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
@@ -30,7 +30,7 @@ spring:
     properties:
       hibernate:
         format_sql: true
-        dialect: org.hibernate.dialect.MySQL8Dialect
+        dialect: org.hibernate.dialect.MySQLDialect
 
 cors:
   allowed-origins:
@@ -64,14 +64,3 @@ jwt:
   # Refresh Token: 7 ngày (ms)
   refresh-token-expiration: 604800000
   issuer: forum-viet
-
-# ==================== LOGGING ====================
-logging:
-  level:
-    root: INFO
-    com.rikkei.forum: DEBUG              # log toàn bộ code dự án
-    org.springframework.security: DEBUG  # debug security filter chain
-    org.hibernate.SQL: DEBUG             # log SQL query
-    org.hibernate.orm.jdbc.bind: TRACE   # log giá trị bind vào SQL
-  pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
