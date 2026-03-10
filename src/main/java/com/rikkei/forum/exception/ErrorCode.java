@@ -34,10 +34,28 @@ public enum ErrorCode {
             "auth.user.user_not_found"
     ),
 
+    // ===================== AUTHORIZATION =======================
+    FORBIDDEN(
+            HttpStatus.FORBIDDEN,
+            "auth.forbidden"
+    ),
+
     // ===================== ROLES =======================
     ROLE_NOT_FOUND(
             HttpStatus.NOT_FOUND,
             "role.not_found"
+    ),
+    ROLE_ALREADY_EXISTS(
+            HttpStatus.CONFLICT,
+            "role.already_exists"
+    ),
+    ROLE_ALREADY_ASSIGNED(
+            HttpStatus.CONFLICT,
+            "role.already_assigned"
+    ),
+    ROLE_NOT_ASSIGNED(
+            HttpStatus.BAD_REQUEST,
+            "role.not_assigned"
     ),
 
     // ===================== TOKEN =======================
