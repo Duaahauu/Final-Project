@@ -8,6 +8,7 @@ import com.rikkei.forum.modules.auth.dto.response.LoginResponse;
 import com.rikkei.forum.modules.auth.dto.response.RegisterResponse;
 import com.rikkei.forum.modules.auth.dto.response.UserResponse;
 import com.rikkei.forum.modules.auth.service.service.AuthService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -31,8 +32,15 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request, HttpServletResponse response) {
-        LoginResponse tokens = authService.login(request);
+    public ResponseEntity<LoginResponse> login(
+            @Valid @RequestBody LoginRequest request,
+            HttpServletRequest servletRequest,
+            HttpServletResponse response) {
+        // Lấy IP, thông tin thiết bị của client gửi request
+        String ipAddress = servletRequest.getRemoteAddr();
+        String deviceInfo = servletRequest.getHeader("User-Agent");
+
+        LoginResponse tokens = authService.login(request, ipAddress, deviceInfo);
         authService.createCookie(tokens.accessToken(), response);
         authService.createRefreshCookie(tokens.refreshToken(), response);
         return ResponseEntity.ok(tokens);
@@ -51,6 +59,16 @@ public class AuthController {
         authService.logout(accessToken, refreshToken, response);
         String message = messageSource.getMessage("auth.logout.success", null, null);
         return ResponseEntity.ok(message);
+    }
+
+    @PostMapping("/check-refresh")
+    public ResponseEntity<String> checkRefresh(
+            @CookieValue(name = "refreshToken", required = false) String refreshToken) {
+        if (refreshToken == null) {
+            throw new ApiException(ErrorCode.ACCESS_TOKEN_NOT_EXSITED);
+        }
+        authService.checkRefreshToken(refreshToken);
+        return ResponseEntity.ok("Refresh Token hợp lệ");
     }
 
     @PostMapping("/refresh")
