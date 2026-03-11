@@ -5,7 +5,6 @@ import com.rikkei.forum.modules.user.entity.Role;
 import java.util.List;
 
 public interface RoleService {
-
     List<Role> getAllRoles();
     Role findOrCreate(String name);
     Role findById(Long id);

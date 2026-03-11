@@ -7,6 +7,7 @@ import com.rikkei.forum.modules.auth.repository.RefreshTokenRepository;
 import com.rikkei.forum.modules.auth.service.service.RefreshTokenService;
 import com.rikkei.forum.modules.user.entity.User;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,6 +18,7 @@ import java.security.NoSuchAlgorithmException;
 import java.time.LocalDateTime;
 import java.util.HexFormat;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class RefreshTokenServiceImpl implements RefreshTokenService {
@@ -59,14 +61,6 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
         }
 
         return token.getUser();
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public boolean isExpiredOrRevoked(Long id) {
-        return refreshTokenRepository.findById(id)
-                .map(token -> token.isRevoked() || token.getExpiresAt().isBefore(LocalDateTime.now()))
-                .orElse(true);
     }
 
     @Override

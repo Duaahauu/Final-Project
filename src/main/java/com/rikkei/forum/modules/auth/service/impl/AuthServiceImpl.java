@@ -167,7 +167,11 @@ public class AuthServiceImpl implements AuthService {
     @Transactional(readOnly = true)
     public String refreshAccessToken(String refreshToken) {
         User user = refreshTokenService.validateAndGetUser(refreshToken);
-        List<String> roles = user.getRoles().stream().map(Role::getName).toList();
+        List<String> roles = user
+                .getRoles()
+                .stream()
+                .map(Role::getName)
+                .toList();
         return jwtService.generateAccessToken(user.getId(), roles);
     }
 
