@@ -1,8 +1,3 @@
-app:
-  jwt:
-
-    # 1 ngày (ms)
-
 server:
   port: 8082
   servlet:
@@ -55,8 +50,6 @@ cors:
   allow-credentials: true
   max-age: 3600
 
-
-# ==================== JWT ====================
 jwt:
   # Secret 256-bit (generated). KHÔNG commit key này lên production!
   secret: "cY6/cMw6/xvUTAet9JeIQw2LvGzdp3pzs3nCpUzXJBY="
@@ -65,14 +58,3 @@ jwt:
   # Refresh Token: 30 ngày (ms)
   refresh-token-expiration: 2592000000
   issuer: forum-viet
-
-# ==================== LOGGING ====================
-logging:
-  level:
-    root: INFO
-    com.rikkei.forum: DEBUG              # log toàn bộ code dự án
-    org.springframework.security: DEBUG  # debug security filter chain
-    org.hibernate.SQL: DEBUG             # log SQL query
-    org.hibernate.orm.jdbc.bind: TRACE   # log giá trị bind vào SQL
-  pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

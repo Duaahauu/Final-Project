@@ -1,12 +1,12 @@
 package com.rikkei.forum.modules.admin.service.service;
 
-import com.rikkei.forum.modules.admin.entity.TestItem;
+import com.rikkei.forum.modules.user.entity.User;
 
 import java.util.List;
 
 public interface AdminService {
 
-    List<TestItem> getAll();
+    List<User> getAllUsers();
 
-    TestItem create(String name);
+    User create(User user);
 }

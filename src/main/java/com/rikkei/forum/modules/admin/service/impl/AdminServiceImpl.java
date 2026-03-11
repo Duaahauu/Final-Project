@@ -1,8 +1,9 @@
 package com.rikkei.forum.modules.admin.service.impl;
 
-import com.rikkei.forum.modules.admin.entity.TestItem;
 import com.rikkei.forum.modules.admin.repository.AdminRepository;
 import com.rikkei.forum.modules.admin.service.service.AdminService;
+import com.rikkei.forum.modules.user.entity.User;
+import com.rikkei.forum.modules.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -13,14 +14,15 @@ import java.util.List;
 public class AdminServiceImpl implements AdminService {
 
     private final AdminRepository adminRepository;
+    private final UserRepository userRepository;
 
     @Override
-    public List<TestItem> getAll() {
-        return adminRepository.findAll();
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
     }
 
     @Override
-    public TestItem create(String name) {
-        return adminRepository.save(TestItem.builder().name(name).build());
+    public User create(User user) {
+        return adminRepository.save(user);
     }
 }
