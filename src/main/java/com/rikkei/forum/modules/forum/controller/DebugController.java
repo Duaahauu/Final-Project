@@ -61,7 +61,7 @@ public class DebugController {
 
             Post post = new Post();
             post.setSubForum(subForum);
-            post.setAuthorId(1);
+            post.setAuthorId(1L);
             post.setTitle(title);
             post.setContent("Noi dung test");
             post.setStatus(PostStatus.APPROVED);
@@ -98,7 +98,7 @@ public class DebugController {
                     .name("Lập trình")
                     .slug("lap-trinh-" + System.currentTimeMillis())
                     .description("Thảo luận về lập trình")
-                    .sortOrder(1).isActive(true).build();
+                    .sortOrder(true).isActive(true).build();
             category = categoryRepository.save(category);
             result.put("categoryId", category.getId());
 
@@ -107,13 +107,13 @@ public class DebugController {
                     .name("Java")
                     .slug("java-" + System.currentTimeMillis())
                     .description("Thảo luận về Java")
-                    .sortOrder(1).isActive(true).build();
+                    .sortOrder(true).isActive(true).build();
             subForum = subForumRepository.save(subForum);
             result.put("subForumId", subForum.getId());
 
             Post post = new Post();
             post.setSubForum(subForum);
-            post.setAuthorId(1);
+            post.setAuthorId(1L);
             post.setTitle("Test post " + System.currentTimeMillis());
             post.setContent("Nội dung test");
             post.setStatus(PostStatus.APPROVED);

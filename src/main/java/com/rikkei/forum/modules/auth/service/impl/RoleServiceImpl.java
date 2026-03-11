@@ -49,6 +49,18 @@ public class RoleServiceImpl implements RoleService {
 
     @Override
     @Transactional
+    public Role findOrCreate(String name) {
+        String normalized = (name != null && name.startsWith("ROLE_")) ? name : "ROLE_" + name;
+        return roleRepository.findByName(normalized).orElseGet(() -> {
+            if (roleRepository.existsByName(normalized)) {
+                return roleRepository.findByName(normalized).orElseThrow(() -> new ApiException(ErrorCode.ROLE_NOT_FOUND));
+            }
+            return roleRepository.save(Role.builder().name(normalized).build());
+        });
+    }
+
+    @Override
+    @Transactional
     public void deleteRole(Long id) {
         Role role = findById(id);
         log.info("Đang xóa Vai trò: {}", role.getName());

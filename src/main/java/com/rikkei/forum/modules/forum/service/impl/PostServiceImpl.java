@@ -1,5 +1,7 @@
 package com.rikkei.forum.modules.forum.service.impl;
 
+import com.rikkei.forum.exception.ApiException;
+import com.rikkei.forum.exception.ErrorCode;
 import com.rikkei.forum.common.enums.PostStatus;
 import com.rikkei.forum.modules.forum.dto.request.PostRequest;
 import com.rikkei.forum.modules.forum.dto.response.PostResponse;
@@ -8,7 +10,6 @@ import com.rikkei.forum.modules.forum.model.entity.SubForum;
 import com.rikkei.forum.modules.forum.repository.PostRepository;
 import com.rikkei.forum.modules.forum.repository.SubForumRepository;
 import com.rikkei.forum.modules.forum.service.IPostService;
-import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -49,9 +50,9 @@ public class PostServiceImpl implements IPostService {
     @Transactional(readOnly = true)
     public PostResponse getPostById(Long id) {
         Post post = postRepository.findByIdWithSubForum(id)
-                .orElseThrow(() -> new EntityNotFoundException("Không tìm thấy bài viết với id: " + id));
+                .orElseThrow(() -> new ApiException(ErrorCode.FORUM_POST_NOT_FOUND));
         if (post.getDeletedAt() != null) {
-            throw new EntityNotFoundException("Bài viết đã bị xóa");
+            throw new ApiException(ErrorCode.FORUM_POST_NOT_FOUND);
         }
         return toResponse(post);
     }
@@ -65,7 +66,7 @@ public class PostServiceImpl implements IPostService {
         SubForum subForum = subForumRepository.findById(request.getSubForumId())
                 .orElseThrow(() -> {
                     log.error("=== SubForum NOT FOUND with id={} ===", request.getSubForumId());
-                    return new EntityNotFoundException("Không tìm thấy sub-forum với id: " + request.getSubForumId());
+                    return new ApiException(ErrorCode.FORUM_SUBFORUM_NOT_FOUND);
                 });
 
         log.info("=== Found SubForum: id={}, name={} ===", subForum.getId(), subForum.getName());
@@ -75,13 +76,13 @@ public class PostServiceImpl implements IPostService {
             try {
                 status = PostStatus.valueOf(request.getStatus().toUpperCase());
             } catch (IllegalArgumentException e) {
-                throw new IllegalArgumentException("Trạng thái không hợp lệ: " + request.getStatus());
+                throw new ApiException(ErrorCode.FORUM_POST_INVALID_STATUS);
             }
         }
 
         Post post = Post.builder()
                 .subForum(subForum)
-                .authorId(request.getAuthorId())
+                .authorId(request.getAuthorId() != null ? request.getAuthorId().longValue() : null)
                 .title(request.getTitle())
                 .content(request.getContent())
                 .status(status)
@@ -98,7 +99,7 @@ public class PostServiceImpl implements IPostService {
     @Transactional
     public void deletePost(Long id) {
         Post post = postRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Không tìm thấy bài viết với id: " + id));
+                .orElseThrow(() -> new ApiException(ErrorCode.FORUM_POST_NOT_FOUND));
         post.setDeletedAt(LocalDateTime.now());
         postRepository.save(post);
     }
@@ -108,7 +109,7 @@ public class PostServiceImpl implements IPostService {
                 .id(post.getId())
                 .subForumId(post.getSubForum().getId())
                 .subForumName(post.getSubForum().getName())
-                .authorId(post.getAuthorId())
+                .authorId(post.getAuthorId() != null ? post.getAuthorId().intValue() : null)
                 .title(post.getTitle())
                 .content(post.getContent())
                 .status(post.getStatus().name())
