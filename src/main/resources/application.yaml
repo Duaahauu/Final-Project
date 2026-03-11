@@ -55,12 +55,6 @@ cors:
   allow-credentials: true
   max-age: 3600
 
-# ==================== ADMIN SETUP ====================
-admin:
-  email: admin@forum.vn
-  password: Admin@123
-  username: admin
-  fullname: Administrator
 
 # ==================== JWT ====================
 jwt:
