@@ -49,7 +49,7 @@ public class RoleServiceImpl implements RoleService {
         }
 
         log.info("Vai trò đã được khởi tạo: {}", name);
-        return roleRepository.save(Role.builder().name(name).build());
+        return roleRepository.save(Role.builder().name("ROLE_" + name).build());
     }
 
     @Override
