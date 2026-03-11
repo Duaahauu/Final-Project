@@ -72,7 +72,7 @@ public class AuthController {
     }
 
     @PostMapping("/refresh")
-    public ResponseEntity<Void> refresh(
+    public ResponseEntity<String> refresh(
             @CookieValue(name = "refreshToken", required = false) String refreshToken,
             HttpServletResponse response) {
         if (refreshToken == null) {
@@ -80,7 +80,7 @@ public class AuthController {
         }
         String newAccessToken = authService.refreshAccessToken(refreshToken);
         authService.createCookie(newAccessToken, response);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok("Đã tạo 1 refresh token");
     }
 
 

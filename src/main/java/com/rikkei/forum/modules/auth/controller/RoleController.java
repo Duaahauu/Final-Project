@@ -4,6 +4,7 @@ import com.rikkei.forum.modules.user.entity.Role;
 import com.rikkei.forum.modules.auth.service.service.RoleService;
 import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Slf4j
 @RestController
 @RequestMapping("/admin/roles")
 @RequiredArgsConstructor
@@ -22,7 +24,10 @@ public class RoleController {
     // GET /admin/roles — Lấy danh sách tất cả role
     @GetMapping
     public ResponseEntity<List<Role>> getAllRoles() {
-        return ResponseEntity.ok(roleService.getAllRoles());
+        List<Role> roles = roleService.getAllRoles();
+        ResponseEntity<List<Role>> response = ResponseEntity.ok(roles);
+        log.info("Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: {}", roles.size());
+        return response;
     }
 
     // POST /admin/roles — Tạo role mới
@@ -33,27 +38,27 @@ public class RoleController {
     }
 
     // DELETE /admin/roles/{id} — Xóa role
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteRole(@PathVariable Long id) {
-        roleService.deleteRole(id);
-        return ResponseEntity.noContent().build();
+    @DeleteMapping("/{name}")
+    public ResponseEntity<String> deleteRole(@PathVariable String name) {
+        roleService.deleteRole(name);
+        return ResponseEntity.ok("Đã xóa role: " + name);
     }
 
     // POST /admin/roles/{roleId}/users/{userId} — Gán role cho user
-    @PostMapping("/{roleId}/users/{userId}")
-    public ResponseEntity<Void> assignRole(
-            @PathVariable Long roleId,
+    @PostMapping("/{role}/users/{userId}")
+    public ResponseEntity<String> assignRole(
+            @PathVariable String role,
             @PathVariable Long userId) {
-        roleService.assignRoleToUser(userId, roleId);
-        return ResponseEntity.ok().build();
+        roleService.assignRoleToUser(userId, role);
+        return ResponseEntity.ok("Đã gán role " + role + " cho user: " + userId);
     }
 
     // DELETE /admin/roles/{roleId}/users/{userId} — Thu hồi role khỏi user
-    @DeleteMapping("/{roleId}/users/{userId}")
-    public ResponseEntity<Void> revokeRole(
-            @PathVariable Long roleId,
+    @DeleteMapping("/{role}/users/{userId}")
+    public ResponseEntity<String> revokeRole(
+            @PathVariable String role,
             @PathVariable Long userId) {
-        roleService.revokeRoleFromUser(userId, roleId);
-        return ResponseEntity.noContent().build();
+        roleService.revokeRoleFromUser(userId, role);
+        return ResponseEntity.ok("Đã thu hồi role " + role + " cho user: " + userId);
     }
 }

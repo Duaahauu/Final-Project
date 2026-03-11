@@ -13,6 +13,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Set;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -40,27 +42,30 @@ public class RoleServiceImpl implements RoleService {
 
     @Override
     public Role create(String name) {
+        log.info("Đang khởi tạo Vai trò: {}", name);
         if (roleRepository.existsByName(name)) {
+            log.warn("Vai trò đã tồn tại: {}", name);
             throw new ApiException(ErrorCode.ROLE_ALREADY_ASSIGNED);
         }
 
+        log.info("Vai trò đã được khởi tạo: {}", name);
         return roleRepository.save(Role.builder().name(name).build());
     }
 
     @Override
     @Transactional
-    public void deleteRole(Long id) {
-        Role role = findById(id);
+    public void deleteRole(String name) {
+        Role role = find(name);
         log.info("Đang xóa Vai trò: {}", role.getName());
         roleRepository.delete(role);
     }
 
     @Override
-    @Transactional
-    public void assignRoleToUser(Long userId, Long roleId) {
+    @Transactional(readOnly = true)
+    public void assignRoleToUser(Long userId, String name) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ApiException(ErrorCode.USER_NOT_FOUND));
-        Role role = findById(roleId);
+        Role role = find(name);
 
         if (user.getRoles().contains(role)) {
             throw new ApiException(ErrorCode.ROLE_ALREADY_ASSIGNED);
@@ -68,15 +73,15 @@ public class RoleServiceImpl implements RoleService {
 
         user.getRoles().add(role);
         userRepository.save(user);
-        log.info("Gán vai trò {} cho userId={}", role.getName(), userId);
+        log.info("Gán Vai trò {} cho userId={}", role.getName(), userId);
     }
 
     @Override
     @Transactional
-    public void revokeRoleFromUser(Long userId, Long roleId) {
+    public void revokeRoleFromUser(Long userId, String name) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ApiException(ErrorCode.USER_NOT_FOUND));
-        Role role = findById(roleId);
+        Role role = find(name);
 
         if (!user.getRoles().contains(role)) {
             throw new ApiException(ErrorCode.ROLE_NOT_ASSIGNED);
@@ -85,16 +90,5 @@ public class RoleServiceImpl implements RoleService {
         user.getRoles().remove(role);
         userRepository.save(user);
         log.info("Thu hồi vai trò {} khỏi userId={}", role.getName(), userId);
-    }
-
-    // helper
-
-    private Role findById(Long id) {
-        log.info("Đang tìm kiếm Vai trò theo ID: {}", id);
-        return roleRepository.findById(id)
-                .orElseThrow(() -> {
-                    log.error("Không tìm thấy Vai trò theo ID: {}", id);
-                    return new ApiException(ErrorCode.ROLE_NOT_FOUND);
-                });
     }
 }

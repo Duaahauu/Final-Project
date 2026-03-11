@@ -67,3 +67,6 @@
 2026-03-11 14:41:59 [http-nio-8082-exec-1] [e850f105-3e82-4c40-ab53-1889974ee009] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang khởi tạo access token và refresh token cho người dùng: tiidun28@gmail.com
 2026-03-11 14:41:59 [http-nio-8082-exec-1] [e850f105-3e82-4c40-ab53-1889974ee009] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/login status=200 time=519ms
 2026-03-11 14:42:11 [http-nio-8082-exec-5] [e5e7b368-56b1-4ea7-9be3-8e33b75a8a82] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/logout status=200 time=32ms
+2026-03-11 15:28:40 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 21456 (G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT\build\classes\java\main started by AD in G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT)
+2026-03-11 15:28:40 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-11 15:28:41 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
