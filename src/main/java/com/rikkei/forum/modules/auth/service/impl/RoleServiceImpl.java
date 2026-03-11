@@ -28,25 +28,23 @@ public class RoleServiceImpl implements RoleService {
     }
 
     @Override
-    @Transactional
-    public Role findOrCreate(String name) {
+    @Transactional(readOnly = true)
+    public Role find(String name) {
         log.info("Đang tìm kiếm Vai trò: {}", name);
         return roleRepository.findByName("ROLE_" + name)
-                .orElseGet(() -> {
-                    log.warn("Không tìm thấy Vai trò: {}, đang khởi tạo...", name);
-                    return roleRepository.save(Role.builder().name("ROLE_" + name).build());
+                .orElseThrow(() -> {
+                    log.warn("Không tìm thấy Vai trò: {}", name);
+                    return new ApiException(ErrorCode.ROLE_NOT_FOUND);
                 });
     }
 
     @Override
-    @Transactional(readOnly = true)
-    public Role findById(Long id) {
-        log.info("Đang tìm kiếm Vai trò theo ID: {}", id);
-        return roleRepository.findById(id)
-                .orElseThrow(() -> {
-                    log.error("Không tìm thấy Vai trò theo ID: {}", id);
-                    return new ApiException(ErrorCode.ROLE_NOT_FOUND);
-                });
+    public Role create(String name) {
+        if (roleRepository.existsByName(name)) {
+            throw new ApiException(ErrorCode.ROLE_ALREADY_ASSIGNED);
+        }
+
+        return roleRepository.save(Role.builder().name(name).build());
     }
 
     @Override
@@ -87,5 +85,16 @@ public class RoleServiceImpl implements RoleService {
         user.getRoles().remove(role);
         userRepository.save(user);
         log.info("Thu hồi vai trò {} khỏi userId={}", role.getName(), userId);
+    }
+
+    // helper
+
+    private Role findById(Long id) {
+        log.info("Đang tìm kiếm Vai trò theo ID: {}", id);
+        return roleRepository.findById(id)
+                .orElseThrow(() -> {
+                    log.error("Không tìm thấy Vai trò theo ID: {}", id);
+                    return new ApiException(ErrorCode.ROLE_NOT_FOUND);
+                });
     }
 }
