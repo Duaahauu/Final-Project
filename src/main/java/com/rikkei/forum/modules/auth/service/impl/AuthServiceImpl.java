@@ -63,7 +63,6 @@ public class AuthServiceImpl implements AuthService {
         }
 
         String hashedPassword = passwordEncoder.encode(request.getPassword());
-        Role userRole = roleService.create("ROLE_USER");
 
         String fullName = buildFullName(request.getLastName(), request.getFirstName());
 
@@ -72,9 +71,9 @@ public class AuthServiceImpl implements AuthService {
                 .email(request.getEmail())
                 .passwordHash(hashedPassword)
                 .fullName(fullName)
-                .roles(Set.of(userRole))
                 .build();
 
+        roleService.assignRoleToUser(user.getId(), "ROLE_USER");
         userRepository.save(user);
         log.info("Người dùng: {} đã đăng ký thành công. Đang yêu cầu xác thực email.", request.getEmail());
 
