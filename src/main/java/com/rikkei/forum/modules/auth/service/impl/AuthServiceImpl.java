@@ -63,7 +63,7 @@ public class AuthServiceImpl implements AuthService {
         }
 
         String hashedPassword = passwordEncoder.encode(request.getPassword());
-        Role userRole = roleService.findOrCreate("ROLE_USER");
+        Role userRole = roleService.create("ROLE_USER");
 
         String fullName = buildFullName(request.getLastName(), request.getFirstName());
 

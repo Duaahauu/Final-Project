@@ -28,7 +28,7 @@ public class RoleController {
     // POST /admin/roles — Tạo role mới
     @PostMapping
     public ResponseEntity<Role> createRole(@RequestParam @NotBlank String name) {
-        Role role = roleService.findOrCreate(name);
+        Role role = roleService.create(name);
         return ResponseEntity.status(HttpStatus.CREATED).body(role);
     }
 

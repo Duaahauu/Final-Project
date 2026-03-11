@@ -50,7 +50,6 @@ cors:
   allow-credentials: true
   max-age: 3600
 
-# ==================== JWT ====================
 jwt:
   # Secret 256-bit (generated). KHÔNG commit key này lên production!
   secret: "cY6/cMw6/xvUTAet9JeIQw2LvGzdp3pzs3nCpUzXJBY="

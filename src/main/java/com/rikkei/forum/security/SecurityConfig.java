@@ -1,16 +1,13 @@
 package com.rikkei.forum.security;
 
 import com.rikkei.forum.config.CorsConfig;
+import com.rikkei.forum.security.exception.CustomAccessDeniedHandler;
+import com.rikkei.forum.security.exception.CustomAuthenticationEntryPoint;
 import com.rikkei.forum.security.filter.JwtAuthenticationFilter;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.rikkei.forum.exception.ErrorResponse;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpMethod;
-import org.springframework.http.MediaType;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -42,8 +39,8 @@ public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthFilter;
     private final CorsConfig corsConfig;
-    private final MessageSource messageSource;
-    private final ObjectMapper objectMapper;
+    private final CustomAuthenticationEntryPoint authenticationEntryPoint;
+    private final CustomAccessDeniedHandler accessDeniedHandler;
 
     @Bean
     public BCryptPasswordEncoder passwordEncoder() {
@@ -72,22 +69,8 @@ public class SecurityConfig {
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex
-                        .authenticationEntryPoint((request, response, authException) ->
-                                response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized"))
-                        .accessDeniedHandler((request, response, accessDeniedException) -> {
-                            String message = messageSource.getMessage("auth.forbidden", null, null);
-                            ErrorResponse body = new ErrorResponse(
-                                    java.time.LocalDateTime.now().toString(),
-                                    HttpServletResponse.SC_FORBIDDEN,
-                                    message,
-                                    request.getRequestURI(),
-                                    null
-                            );
-                            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
-                            response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-                            response.setCharacterEncoding("UTF-8");
-                            response.getWriter().write(objectMapper.writeValueAsString(body));
-                        })
+                        .authenticationEntryPoint(authenticationEntryPoint)
+                        .accessDeniedHandler(accessDeniedHandler)
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
 
