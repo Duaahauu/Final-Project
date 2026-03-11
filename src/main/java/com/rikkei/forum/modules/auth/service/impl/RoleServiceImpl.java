@@ -9,15 +9,10 @@ import com.rikkei.forum.modules.user.repository.UserRepository;
 import com.rikkei.forum.modules.auth.service.service.RoleService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import jakarta.annotation.PostConstruct;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Set;
-
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -25,26 +20,6 @@ public class RoleServiceImpl implements RoleService {
 
     private final RoleRepository roleRepository;
     private final UserRepository userRepository;
-    private final BCryptPasswordEncoder passwordEncoder;
-
-    @Value("${admin.email}")
-    private String adminEmail;
-    @Value("${admin.password}")
-    private String adminPassword;
-    @Value("${admin.username}")
-    private String adminUsername;
-    @Value("${admin.fullname}")
-    private String adminFullname;
-
-    private static final List<String> DEFAULT_ROLES = List.of(
-            "ROLE_USER", "ROLE_MODERATOR", "ROLE_ADMIN"
-    );
-
-    @PostConstruct
-    @Transactional
-    public void init() {
-        createAdmin();
-    }
 
     @Override
     @Transactional(readOnly = true)
@@ -96,26 +71,6 @@ public class RoleServiceImpl implements RoleService {
         user.getRoles().add(role);
         userRepository.save(user);
         log.info("Gán vai trò {} cho userId={}", role.getName(), userId);
-    }
-
-
-    @Override
-    @Transactional
-    public void createAdmin() {
-        if (userRepository.existsByEmail(adminEmail)) {
-            log.info("Tài khoản admin đã tồn tại, bỏ qua.");
-            return;
-        }
-        Role adminRole = findOrCreate("ROLE_ADMIN");
-        User admin = User.builder()
-                .email(adminEmail)
-                .username(adminUsername)
-                .passwordHash(passwordEncoder.encode(adminPassword))
-                .fullName(adminFullname)
-                .roles(Set.of(adminRole))
-                .build();
-        userRepository.save(admin);
-        log.info("Đã tạo tài khoản admin: {}", adminEmail);
     }
 
     @Override
