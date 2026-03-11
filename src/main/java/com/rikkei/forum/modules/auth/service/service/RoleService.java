@@ -12,7 +12,4 @@ public interface RoleService {
     void deleteRole(Long id);
     void assignRoleToUser(Long userId, Long roleId);
     void revokeRoleFromUser(Long userId, Long roleId);
-
-    //set up admin
-    void createAdmin();
 }
