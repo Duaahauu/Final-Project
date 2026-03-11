@@ -66,14 +66,15 @@ public class AuthServiceImpl implements AuthService {
 
         String fullName = buildFullName(request.getLastName(), request.getFirstName());
 
+        Role role = roleService.find("ROLE_USER");
         User user = User.builder()
                 .username(request.getUsername())
                 .email(request.getEmail())
                 .passwordHash(hashedPassword)
                 .fullName(fullName)
+                .roles(Set.of(role))
                 .build();
 
-        roleService.assignRoleToUser(user.getId(), "ROLE_USER");
         userRepository.save(user);
         log.info("Người dùng: {} đã đăng ký thành công. Đang yêu cầu xác thực email.", request.getEmail());
 
