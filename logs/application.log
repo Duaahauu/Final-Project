@@ -70,3 +70,14 @@
 2026-03-11 15:28:40 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 21456 (G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT\build\classes\java\main started by AD in G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT)
 2026-03-11 15:28:40 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
 2026-03-11 15:28:41 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-11 21:06:28 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 18776 (G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT\build\classes\java\main started by AD in G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT)
+2026-03-11 21:06:28 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-11 21:06:30 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-11 21:06:57 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 16756 (G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT\build\classes\java\main started by AD in G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT)
+2026-03-11 21:06:57 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-11 21:06:58 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-11 21:07:01 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 4.856 seconds (process running for 5.292)
+2026-03-11 21:07:55 [http-nio-8082-exec-1] [8b23bcf2-826a-421b-9028-6e2b4f88047f] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng đang đăng kí: mymail@gmail.com
+2026-03-11 21:07:55 [http-nio-8082-exec-1] [8b23bcf2-826a-421b-9028-6e2b4f88047f] INFO  com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Đang tìm kiếm Vai trò: ROLE_USER
+2026-03-11 21:07:55 [http-nio-8082-exec-1] [8b23bcf2-826a-421b-9028-6e2b4f88047f] WARN  com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Không tìm thấy Vai trò: ROLE_USER
+2026-03-11 21:07:55 [http-nio-8082-exec-1] [8b23bcf2-826a-421b-9028-6e2b4f88047f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/register status=404 time=442ms
