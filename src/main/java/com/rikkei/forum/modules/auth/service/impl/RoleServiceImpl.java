@@ -33,7 +33,7 @@ public class RoleServiceImpl implements RoleService {
     @Transactional(readOnly = true)
     public Role find(String name) {
         log.info("Đang tìm kiếm Vai trò: {}", name);
-        return roleRepository.findByName("ROLE_" + name)
+        return roleRepository.findByName(name)
                 .orElseThrow(() -> {
                     log.warn("Không tìm thấy Vai trò: {}", name);
                     return new ApiException(ErrorCode.ROLE_NOT_FOUND);
@@ -49,7 +49,7 @@ public class RoleServiceImpl implements RoleService {
         }
 
         log.info("Vai trò đã được khởi tạo: {}", name);
-        return roleRepository.save(Role.builder().name(name).build());
+        return roleRepository.save(Role.builder().name("ROLE_" + name).build());
     }
 
     @Override
