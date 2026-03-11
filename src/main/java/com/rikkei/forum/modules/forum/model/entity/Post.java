@@ -26,7 +26,7 @@ public class Post {
     private SubForum subForum;
 
     @Column(name = "author_id", nullable = false)
-    private Integer authorId;
+    private Long authorId;
 
     @Column(nullable = false, length = 100)
     private String title;

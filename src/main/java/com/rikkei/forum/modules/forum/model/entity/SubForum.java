@@ -37,7 +37,7 @@ public class SubForum {
 
     @Column(name = "sort_order", nullable = false)
     @Builder.Default
-    private Integer sortOrder = 0;
+    private Boolean sortOrder = true;
 
     @Column(name = "is_active", nullable = false)
     @Builder.Default

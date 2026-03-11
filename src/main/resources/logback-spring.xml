@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<configuration>
+
+    <!-- Folder log -->
+    <property name="LOG_PATH" value="logs"/>
+
+    <!-- Log format -->
+    <!--  Cập nhật format để trace request  -->
+    <property name="LOG_PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss} [%thread] [%X{requestId}] %-5level %logger - %msg%n"/>
+
+    <!-- Console log -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <!-- File log (admin theo dõi) -->
+    <appender name="APP_FILE"
+              class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+        <file>${LOG_PATH}/application.log</file>
+
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+
+        <rollingPolicy
+                class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+
+            <!-- file theo ngày -->
+            <fileNamePattern>
+                ${LOG_PATH}/application-%d{yyyy-MM-dd}.log
+            </fileNamePattern>
+
+            <!-- giữ log 30 ngày -->
+            <maxHistory>30</maxHistory>
+
+            <!-- giới hạn tổng dung lượng -->
+            <totalSizeCap>2GB</totalSizeCap>
+
+        </rollingPolicy>
+
+    </appender>
+
+    <!--  Audit Logging  -->
+    <appender name="AUDIT_FILE"
+              class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+        <file>logs/audit.log</file>
+
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+
+        <rollingPolicy
+                class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+
+            <fileNamePattern>
+                logs/audit-%d{yyyy-MM-dd}.log
+            </fileNamePattern>
+
+            <maxHistory>90</maxHistory>
+
+        </rollingPolicy>
+
+    </appender>
+
+    <!-- giảm log của framework -->
+    <logger name="org.springframework" level="WARN"/>
+    <logger name="org.hibernate" level="WARN"/>
+    <logger name="org.apache" level="WARN"/>
+
+    <!-- log của project -->
+    <logger name="com.rikkei.forum"
+            level="INFO"
+            additivity="false">
+
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="APP_FILE"/>
+
+    </logger>
+
+    <!-- root logger -->
+    <root level="ERROR">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+
+    <!--  audit logger  -->
+    <logger name="AUDIT"
+            level="INFO"
+            additivity="false">
+
+        <appender-ref ref="AUDIT_FILE"/>
+
+    </logger>
+
+</configuration>
