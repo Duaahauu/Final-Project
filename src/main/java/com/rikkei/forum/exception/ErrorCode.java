@@ -1,7 +1,6 @@
 package com.rikkei.forum.exception;
 
 import lombok.Getter;
-import lombok.Setter;
 import org.springframework.http.HttpStatus;
 
 @Getter
@@ -79,15 +78,39 @@ public enum ErrorCode {
             "auth.token.revoked"
     ),
 
+    // ===================== FORUM =======================
+    FORUM_CATEGORY_NOT_FOUND(
+            HttpStatus.NOT_FOUND,
+            "forum.category.not_found"
+    ),
+    FORUM_CATEGORY_SLUG_EXISTS(
+            HttpStatus.CONFLICT,
+            "forum.category.slug_exists"
+    ),
+    FORUM_SUBFORUM_NOT_FOUND(
+            HttpStatus.NOT_FOUND,
+            "forum.subforum.not_found"
+    ),
+    FORUM_SUBFORUM_SLUG_EXISTS(
+            HttpStatus.CONFLICT,
+            "forum.subforum.slug_exists"
+    ),
+    FORUM_POST_NOT_FOUND(
+            HttpStatus.NOT_FOUND,
+            "forum.post.not_found"
+    ),
+    FORUM_POST_INVALID_STATUS(
+            HttpStatus.BAD_REQUEST,
+            "forum.post.invalid_status"
+    ),
 
 
-    // TODO: Placeholder code nếu chưa biết xử lí exception
+    //
     INVALID_REQUEST(HttpStatus.BAD_REQUEST, "Invalid request data"),
     INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "Unexpected error");
 
     private final HttpStatus status;
-    @Setter
-    private String message;
+    private final String message;
 
     ErrorCode(HttpStatus status, String message) {
         this.status = status;
