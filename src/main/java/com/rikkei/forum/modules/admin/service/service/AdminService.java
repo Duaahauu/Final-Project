@@ -11,8 +11,6 @@ public interface AdminService {
 
     List<User> getAllUsers();
 
-    User create(User user);
-
     LoginResponse login(LoginRequest loginRequest, String ipAddress, String deviceInfo );
     void logout(String accessToken, String refreshToken, HttpServletResponse response);
 }

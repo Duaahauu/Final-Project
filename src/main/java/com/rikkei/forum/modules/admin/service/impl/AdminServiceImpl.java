@@ -8,7 +8,6 @@ import com.rikkei.forum.modules.auth.dto.request.LoginRequest;
 import com.rikkei.forum.modules.auth.dto.response.LoginResponse;
 import com.rikkei.forum.modules.auth.service.service.AuthService;
 import com.rikkei.forum.modules.auth.service.service.RefreshTokenService;
-import com.rikkei.forum.modules.auth.service.service.RoleService;
 import com.rikkei.forum.modules.user.entity.Role;
 import com.rikkei.forum.modules.user.entity.User;
 import com.rikkei.forum.modules.user.repository.UserRepository;
@@ -41,11 +40,6 @@ public class AdminServiceImpl implements AdminService {
     @Override
     public List<User> getAllUsers() {
         return userRepository.findAll();
-    }
-
-    @Override
-    public User create(User user) {
-        return adminRepository.save(user);
     }
 
     @Override
