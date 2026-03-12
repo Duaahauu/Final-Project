@@ -10,6 +10,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -19,6 +20,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/admin")
+@Slf4j
 @RequiredArgsConstructor
 public class AdminController {
 
@@ -29,9 +31,11 @@ public class AdminController {
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/users")
     public ResponseEntity<List<UserResponse>> getAllUsers() {
+        log.info("Đang lấy thông tin của tất cả Người dùng...");
         List<UserResponse> users = adminService.getAllUsers().stream()
                 .map(UserResponse::new)
                 .collect(Collectors.toList());
+        log.info("Đã truy xuất thông tin của tất cả Người dùng.");
         return ResponseEntity.ok(users);
     }
 
