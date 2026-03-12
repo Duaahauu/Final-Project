@@ -28,19 +28,25 @@ public class SubForumServiceImpl implements ISubForumService {
     @Override
     @Transactional(readOnly = true)
     public List<SubForumResponse> getAllSubForums() {
-        return subForumRepository.findAllWithCategory()
+        log.info("Đang lấy danh sách tất cả chuyên mục con");
+        List<SubForumResponse> responses = subForumRepository.findAllWithCategory()
                 .stream()
                 .map(this::toResponse)
                 .collect(Collectors.toList());
+        log.info("Đã lấy {} chuyên mục con", responses.size());
+        return responses;
     }
 
     @Override
     @Transactional(readOnly = true)
     public List<SubForumResponse> getSubForumsByCategoryId(Long categoryId) {
-        return subForumRepository.findByCategoryIdOrderBySortOrderAsc(categoryId)
+        log.info("Đang lấy danh sách chuyên mục con theo danh mục: categoryId={}", categoryId);
+        List<SubForumResponse> responses = subForumRepository.findByCategoryIdOrderBySortOrderAsc(categoryId)
                 .stream()
                 .map(this::toResponse)
                 .collect(Collectors.toList());
+        log.info("Đã lấy {} chuyên mục con theo danh mục: categoryId={}", responses.size(), categoryId);
+        return responses;
     }
 
     @Override
@@ -57,10 +63,16 @@ public class SubForumServiceImpl implements ISubForumService {
     @Override
     @Transactional
     public SubForumResponse createSubForum(SubForumRequest request) {
-        log.info("Tạo sub-forum name={}, slug={}, categoryId={}", request.getName(), request.getSlug(), request.getCategoryId());
-        Category category = categoryRepository.findById(request.getCategoryId()).orElseThrow(() -> new ApiException(ErrorCode.FORUM_CATEGORY_NOT_FOUND));
+        log.info("Đang tạo chuyên mục con: name={}, slug={}, categoryId={}", request.getName(), request.getSlug(), request.getCategoryId());
+        Category category = categoryRepository.findById(request.getCategoryId()).orElseThrow(() -> {
+            log.warn("Tạo chuyên mục con thất bại do không tìm thấy danh mục: categoryId={}", request.getCategoryId());
+            return new ApiException(ErrorCode.FORUM_CATEGORY_NOT_FOUND);
+        });
 
-        if (subForumRepository.existsBySlug(request.getSlug())) throw new ApiException(ErrorCode.FORUM_SUBFORUM_SLUG_EXISTS);
+        if (subForumRepository.existsBySlug(request.getSlug())) {
+            log.warn("Tạo chuyên mục con thất bại do slug đã tồn tại: {}", request.getSlug());
+            throw new ApiException(ErrorCode.FORUM_SUBFORUM_SLUG_EXISTS);
+        }
 
         SubForum subForum = SubForum.builder()
                 .category(category)
@@ -72,16 +84,20 @@ public class SubForumServiceImpl implements ISubForumService {
                 .build();
 
         subForum = subForumRepository.save(subForum);
-        log.info("Đã tạo sub-forum id={}", subForum.getId());
+        log.info("Đã tạo chuyên mục con thành công: id={}", subForum.getId());
         return toResponse(subForum);
     }
 
     @Override
     @Transactional
     public void deleteSubForum(Long id) {
-        log.info("Xóa sub-forum id={}", id);
-        if (!subForumRepository.existsById(id)) throw new ApiException(ErrorCode.FORUM_SUBFORUM_NOT_FOUND);
+        log.info("Đang xóa chuyên mục con: id={}", id);
+        if (!subForumRepository.existsById(id)) {
+            log.warn("Xóa chuyên mục con thất bại do không tìm thấy: id={}", id);
+            throw new ApiException(ErrorCode.FORUM_SUBFORUM_NOT_FOUND);
+        }
         subForumRepository.deleteById(id);
+        log.info("Đã xóa chuyên mục con thành công: id={}", id);
     }
 
     private SubForumResponse toResponse(SubForum subForum) {
