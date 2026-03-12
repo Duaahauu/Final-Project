@@ -33,7 +33,7 @@ public class CategoryServiceImpl implements ICategoryService {
 
     @Override
     @Transactional(readOnly = true)
-    public CategoryResponse getCategoryById(Integer id) {
+    public CategoryResponse getCategoryById(Long id) {
         log.info("Đang lấy danh mục theo id={}", id);
         Category category = categoryRepository.findById(id).orElseThrow(() -> {
             log.warn("Không tìm thấy danh mục id={}", id);
@@ -53,7 +53,7 @@ public class CategoryServiceImpl implements ICategoryService {
                 .slug(request.getSlug())
                 .description(request.getDescription())
                 .iconUrl(request.getIconUrl())
-                .sortOrder(request.getSortOrder() != null ? request.getSortOrder() > 0 : true)
+                .sortOrder(request.getSortOrder() != null ? request.getSortOrder() : true)
                 .isActive(request.getIsActive() != null ? request.getIsActive() : true)
                 .build();
 
@@ -64,7 +64,7 @@ public class CategoryServiceImpl implements ICategoryService {
 
     @Override
     @Transactional
-    public void deleteCategory(Integer id) {
+    public void deleteCategory(Long id) {
         log.info("Xóa danh mục id={}", id);
         if (!categoryRepository.existsById(id)) throw new ApiException(ErrorCode.FORUM_CATEGORY_NOT_FOUND);
         categoryRepository.deleteById(id);
@@ -72,12 +72,12 @@ public class CategoryServiceImpl implements ICategoryService {
 
     private CategoryResponse toResponse(Category category) {
         return CategoryResponse.builder()
-                .id(category.getId() != null ? category.getId().intValue() : null)
+                .id(category.getId())
                 .name(category.getName())
                 .slug(category.getSlug())
                 .description(category.getDescription())
                 .iconUrl(category.getIconUrl())
-                .sortOrder(category.getSortOrder() != null && category.getSortOrder() ? 1 : 0)
+                .sortOrder(category.getSortOrder())
                 .isActive(category.getIsActive())
                 .createdAt(category.getCreatedAt())
                 .build();

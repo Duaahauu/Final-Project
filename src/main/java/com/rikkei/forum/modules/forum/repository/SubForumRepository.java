@@ -10,16 +10,16 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface SubForumRepository extends JpaRepository<SubForum, Integer> {
+public interface SubForumRepository extends JpaRepository<SubForum, Long> {
 
     @Query("SELECT sf FROM SubForum sf JOIN FETCH sf.category WHERE sf.category.id = :categoryId ORDER BY sf.sortOrder ASC")
-    List<SubForum> findByCategoryIdOrderBySortOrderAsc(@Param("categoryId") Integer categoryId);
+    List<SubForum> findByCategoryIdOrderBySortOrderAsc(@Param("categoryId") Long categoryId);
 
     @Query("SELECT sf FROM SubForum sf JOIN FETCH sf.category ORDER BY sf.sortOrder ASC")
     List<SubForum> findAllWithCategory();
 
     @Query("SELECT sf FROM SubForum sf JOIN FETCH sf.category WHERE sf.id = :id")
-    Optional<SubForum> findByIdWithCategory(@Param("id") Integer id);
+    Optional<SubForum> findByIdWithCategory(@Param("id") Long id);
 
     boolean existsBySlug(String slug);
 }

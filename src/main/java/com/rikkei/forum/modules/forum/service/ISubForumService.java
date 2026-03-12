@@ -7,8 +7,8 @@ import java.util.List;
 
 public interface ISubForumService {
     List<SubForumResponse> getAllSubForums();
-    List<SubForumResponse> getSubForumsByCategoryId(Integer categoryId);
-    SubForumResponse getSubForumById(Integer id);
+    List<SubForumResponse> getSubForumsByCategoryId(Long categoryId);
+    SubForumResponse getSubForumById(Long id);
     SubForumResponse createSubForum(SubForumRequest request);
-    void deleteSubForum(Integer id);
+    void deleteSubForum(Long id);
 }

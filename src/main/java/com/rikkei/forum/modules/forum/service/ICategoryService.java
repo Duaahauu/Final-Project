@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface ICategoryService {
     List<CategoryResponse> getAllCategories();
-    CategoryResponse getCategoryById(Integer id);
+    CategoryResponse getCategoryById(Long id);
     CategoryResponse createCategory(CategoryRequest request);
-    void deleteCategory(Integer id);
+    void deleteCategory(Long id);
 }

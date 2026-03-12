@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface IPostService {
     List<PostResponse> getAllPosts();
-    List<PostResponse> getPostsBySubForumId(Integer subForumId);
+    List<PostResponse> getPostsBySubForumId(Long subForumId);
     PostResponse getPostById(Long id);
     PostResponse createPost(PostRequest request);
     void deletePost(Long id);

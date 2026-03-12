@@ -39,7 +39,7 @@ public class PostServiceImpl implements IPostService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<PostResponse> getPostsBySubForumId(Integer subForumId) {
+    public List<PostResponse> getPostsBySubForumId(Long subForumId) {
         return postRepository.findActivePostsBySubForumId(subForumId)
                 .stream()
                 .map(this::toResponse)
@@ -109,7 +109,7 @@ public class PostServiceImpl implements IPostService {
                 .id(post.getId())
                 .subForumId(post.getSubForum().getId())
                 .subForumName(post.getSubForum().getName())
-                .authorId(post.getAuthorId() != null ? post.getAuthorId().intValue() : null)
+                .authorId(post.getAuthorId())
                 .title(post.getTitle())
                 .content(post.getContent())
                 .status(post.getStatus().name())
