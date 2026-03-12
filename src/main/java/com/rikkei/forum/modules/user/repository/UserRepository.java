@@ -1,6 +1,7 @@
 package com.rikkei.forum.modules.user.repository;
 
 import com.rikkei.forum.modules.user.entity.User;
+import org.jspecify.annotations.NonNull;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -13,5 +14,5 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByEmail(String email);
 
     @EntityGraph(attributePaths = "roles")
-    Optional<User> findById(Long id);
+    Optional<User> findById(@NonNull Long id);
 }

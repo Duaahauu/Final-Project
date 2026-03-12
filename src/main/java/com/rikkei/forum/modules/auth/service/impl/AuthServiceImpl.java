@@ -97,16 +97,24 @@ public class AuthServiceImpl implements AuthService {
             throw new ApiException(ErrorCode.INVALID_CREDENTIALS);
         }
 
+        // Không cho phép admin login vào trang user
+
         List<String> roles = user.getRoles()
                 .stream()
                 .map(Role::getName)
                 .toList();
+
+        if (roles.contains("ROLE_ADMIN")) {
+            log.warn("Từ chối đăng nhập với Người dùng: {} vì họ là ADMIN", request.getEmail());
+            throw new ApiException(ErrorCode.ADMIN_LOGGING_IN_USER_PAGE);
+        }
 
         log.info("Đang khởi tạo access token và refresh token cho người dùng: {}", request.getEmail());
         String accessToken = jwtService.generateAccessToken(user.getId(), roles);
         String refreshToken = UUID.randomUUID().toString();
 
         refreshTokenService.save(user, refreshToken, ipAddress, deviceInfo);
+        log.info("Người dùng: {} đã đăng nhập thành công.", request.getEmail());
 
         return new LoginResponse(accessToken, refreshToken);
     }

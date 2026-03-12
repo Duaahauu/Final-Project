@@ -38,6 +38,10 @@ public enum ErrorCode {
             HttpStatus.FORBIDDEN,
             "auth.forbidden"
     ),
+    ADMIN_LOGGING_IN_USER_PAGE(
+            HttpStatus.FORBIDDEN,
+            "auth.admin_logging_in_user_page"
+    ),
 
     // ===================== ROLES =======================
     ROLE_NOT_FOUND(
@@ -55,6 +59,14 @@ public enum ErrorCode {
     ROLE_NOT_ASSIGNED(
             HttpStatus.BAD_REQUEST,
             "role.not_assigned"
+    ),
+    ROLE_REVOKED_NOT_ALLOWED(
+            HttpStatus.FORBIDDEN,
+            "role.revoked_not_allowed"
+    ),
+    ROLE_DELETED_NOT_ALLOWED(
+            HttpStatus.FORBIDDEN,
+            "role.deleted_not_allowed"
     ),
 
     // ===================== TOKEN =======================
@@ -104,8 +116,7 @@ public enum ErrorCode {
             "forum.post.invalid_status"
     ),
 
-
-    //
+    // Placeholder Error Code nếu chưa xác định được lỗi.
     INVALID_REQUEST(HttpStatus.BAD_REQUEST, "Invalid request data"),
     INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "Unexpected error");
 

@@ -1,5 +1,6 @@
 package com.rikkei.forum.modules.auth.service.impl;
 
+import com.rikkei.forum.common.enums.SystemRole;
 import com.rikkei.forum.exception.ApiException;
 import com.rikkei.forum.exception.ErrorCode;
 import com.rikkei.forum.modules.user.entity.Role;
@@ -12,7 +13,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 
 @Slf4j
 @Service
@@ -54,9 +58,15 @@ public class RoleServiceImpl implements RoleService {
     @Override
     @Transactional
     public void deleteRole(String name) {
+        if (isSystemRole(name)) {
+            throw new ApiException(ErrorCode.ROLE_DELETED_NOT_ALLOWED);
+        }
         Role role = find(name);
+        Role userRole = find("ROLE_USER");
+        roleRepository.reassignUsersToUserRole(role.getId(), userRole.getId());
         log.info("Đang xóa Vai trò: {}", role.getName());
         roleRepository.delete(role);
+        log.info("Đã xóa Vai trò : {}", role.getName());
     }
 
     @Override
@@ -78,6 +88,10 @@ public class RoleServiceImpl implements RoleService {
     @Override
     @Transactional
     public void revokeRoleFromUser(Long userId, String name) {
+        // Không cho phép thu hồi role USER và role ADMIN (role mặc định)
+        if (Objects.equals(name, "ROLE_USER") || Objects.equals(name, "ROLE_ADMIN")) {
+            throw new ApiException(ErrorCode.ROLE_REVOKED_NOT_ALLOWED);
+        }
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ApiException(ErrorCode.USER_NOT_FOUND));
         Role role = find(name);
@@ -89,5 +103,11 @@ public class RoleServiceImpl implements RoleService {
         user.getRoles().remove(role);
         userRepository.save(user);
         log.info("Thu hồi vai trò {} khỏi userId={}", role.getName(), userId);
+    }
+
+    private boolean isSystemRole(String roleName) {
+        return EnumSet.allOf(SystemRole.class)
+                .stream()
+                .anyMatch(r -> r.name().equals(roleName));
     }
 }
