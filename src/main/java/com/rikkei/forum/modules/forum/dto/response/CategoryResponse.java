@@ -10,12 +10,12 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Builder
 public class CategoryResponse {
-    private Integer id;
+    private Long id;
     private String name;
     private String slug;
     private String description;
     private String iconUrl;
-    private Integer sortOrder;
+    private Boolean sortOrder;
     private Boolean isActive;
     private LocalDateTime createdAt;
 }

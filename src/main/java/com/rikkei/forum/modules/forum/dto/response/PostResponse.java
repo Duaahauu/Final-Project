@@ -11,9 +11,9 @@ import java.time.LocalDateTime;
 @Builder
 public class PostResponse {
     private Long id;
-    private Integer subForumId;
+    private Long subForumId;
     private String subForumName;
-    private Integer authorId;
+    private Long authorId;
     private String title;
     private String content;
     private String status;

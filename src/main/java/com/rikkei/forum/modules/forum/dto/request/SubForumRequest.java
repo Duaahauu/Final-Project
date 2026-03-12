@@ -13,7 +13,7 @@ import lombok.*;
 public class SubForumRequest {
 
     @NotNull(message = "Category ID không được để trống")
-    private Integer categoryId;
+    private Long categoryId;
 
     @NotBlank(message = "Tên sub-forum không được để trống")
     @Size(max = 100, message = "Tên sub-forum tối đa 100 ký tự")
@@ -25,7 +25,7 @@ public class SubForumRequest {
 
     private String description;
 
-    private Integer sortOrder;
+    private Boolean sortOrder;
 
     private Boolean isActive;
 }

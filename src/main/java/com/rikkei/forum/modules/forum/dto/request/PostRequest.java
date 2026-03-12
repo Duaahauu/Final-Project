@@ -13,10 +13,10 @@ import lombok.*;
 public class PostRequest {
 
     @NotNull(message = "Sub-forum ID không được để trống")
-    private Integer subForumId;
+    private Long subForumId;
 
     @NotNull(message = "Author ID không được để trống")
-    private Integer authorId;
+    private Long authorId;
 
     @NotBlank(message = "Tiêu đề không được để trống")
     @Size(max = 100, message = "Tiêu đề tối đa 100 ký tự")

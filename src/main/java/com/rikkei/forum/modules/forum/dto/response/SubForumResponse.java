@@ -10,13 +10,13 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Builder
 public class SubForumResponse {
-    private Integer id;
-    private Integer categoryId;
+    private Long id;
+    private Long categoryId;
     private String categoryName;
     private String name;
     private String slug;
     private String description;
-    private Integer sortOrder;
+    private Boolean sortOrder;
     private Boolean isActive;
     private LocalDateTime createdAt;
 }

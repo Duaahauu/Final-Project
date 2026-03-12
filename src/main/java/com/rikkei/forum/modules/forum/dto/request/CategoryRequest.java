@@ -23,7 +23,7 @@ public class CategoryRequest {
 
     private String iconUrl;
 
-    private Integer sortOrder;
+    private Boolean sortOrder;
 
     private Boolean isActive;
 }
