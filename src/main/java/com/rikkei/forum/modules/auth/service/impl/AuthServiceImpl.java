@@ -63,16 +63,16 @@ public class AuthServiceImpl implements AuthService {
         }
 
         String hashedPassword = passwordEncoder.encode(request.getPassword());
-        Role userRole = roleService.findOrCreate("ROLE_USER");
-
         String fullName = buildFullName(request.getLastName(), request.getFirstName());
 
+        log.info("Đăng ký người dùng với Vai trò: ROLE_USER");
+        Role role = roleService.find("ROLE_USER");
         User user = User.builder()
                 .username(request.getUsername())
                 .email(request.getEmail())
                 .passwordHash(hashedPassword)
                 .fullName(fullName)
-                .roles(Set.of(userRole))
+                .roles(Set.of(role))
                 .build();
 
         userRepository.save(user);
@@ -86,6 +86,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional
     public LoginResponse login(LoginRequest request, String ipAddress, String deviceInfo) {
+        log.info("Người dùng đang đăng nhập: {}", request.getEmail());
         User user = userRepository
                 .findByEmail(request.getEmail())
                 .orElseThrow(() -> {
@@ -98,28 +99,26 @@ public class AuthServiceImpl implements AuthService {
             throw new ApiException(ErrorCode.INVALID_CREDENTIALS);
         }
 
+        // Không cho phép admin login vào trang user
+
         List<String> roles = user.getRoles()
                 .stream()
                 .map(Role::getName)
                 .toList();
+
+        if (roles.contains("ROLE_ADMIN")) {
+            log.warn("Từ chối đăng nhập với Người dùng: {} vì họ là ADMIN", request.getEmail());
+            throw new ApiException(ErrorCode.ADMIN_LOGGING_IN_USER_PAGE);
+        }
 
         log.info("Đang khởi tạo access token và refresh token cho người dùng: {}", request.getEmail());
         String accessToken = jwtService.generateAccessToken(user.getId(), roles);
         String refreshToken = UUID.randomUUID().toString();
 
         refreshTokenService.save(user, refreshToken, ipAddress, deviceInfo);
+        log.info("Người dùng: {} đã đăng nhập thành công.", request.getEmail());
 
         return new LoginResponse(accessToken, refreshToken);
-    }
-
-    @Override
-    public void createRefreshCookie(String token, HttpServletResponse response) {
-        Cookie cookie = new Cookie("refreshToken", token);
-        cookie.setHttpOnly(true);
-        cookie.setSecure(false);
-        cookie.setPath("/");
-        cookie.setMaxAge(30 * 24 * 60 * 60);
-        response.addCookie(cookie);
     }
 
     @Override
@@ -143,13 +142,22 @@ public class AuthServiceImpl implements AuthService {
     }
     // Tạo refreshToken cookie
     @Override
-    public void createCookie(String token, HttpServletResponse response) {
-
+    public void createCookie(String token, HttpServletResponse response, String path) {
         Cookie cookie = new Cookie("accessToken", token);
         cookie.setHttpOnly(true);
         cookie.setSecure(false);
-        cookie.setPath("/");
+        cookie.setPath(path);
         cookie.setMaxAge(7 * 24 * 60 * 60);
+        response.addCookie(cookie);
+    }
+
+    @Override
+    public void createRefreshCookie(String token, HttpServletResponse response, String path) {
+        Cookie cookie = new Cookie("refreshToken", token);
+        cookie.setHttpOnly(true);
+        cookie.setSecure(false);
+        cookie.setPath(path);
+        cookie.setMaxAge(30 * 24 * 60 * 60);
         response.addCookie(cookie);
     }
 
@@ -176,10 +184,10 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public void deleteCookie(String token, HttpServletResponse response) {
+    public void deleteCookie(String token, HttpServletResponse response, String path) {
         Cookie cookie = new Cookie("accessToken", "");
         cookie.setHttpOnly(true);
-        cookie.setPath("/");
+        cookie.setPath(path);
         cookie.setMaxAge(0);
         response.addCookie(cookie);
     }
@@ -195,7 +203,7 @@ public class AuthServiceImpl implements AuthService {
     public void logout(String accessToken, String refreshToken, HttpServletResponse response) {
         if (accessToken != null) {
             invalidTokenService.invalidate(accessToken);
-            deleteCookie(accessToken, response);
+            deleteCookie(accessToken, response, "/");
         }
         if (refreshToken != null) {
             refreshTokenService.revoke(refreshToken);

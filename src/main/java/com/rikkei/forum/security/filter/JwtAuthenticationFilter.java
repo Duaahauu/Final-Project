@@ -65,8 +65,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             List<String> roles = jwtService.extractRoles(token);
 
             List<GrantedAuthority> authorities =
-                    roles
-                            .stream()
+                    roles.stream()
                             .map(role -> (GrantedAuthority) new SimpleGrantedAuthority(role))
                             .toList();
 

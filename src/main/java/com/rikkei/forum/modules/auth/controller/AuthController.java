@@ -41,8 +41,8 @@ public class AuthController {
         String deviceInfo = servletRequest.getHeader("User-Agent");
 
         LoginResponse tokens = authService.login(request, ipAddress, deviceInfo);
-        authService.createCookie(tokens.accessToken(), response);
-        authService.createRefreshCookie(tokens.refreshToken(), response);
+        authService.createCookie(tokens.accessToken(), response, "/");
+        authService.createRefreshCookie(tokens.refreshToken(), response, "/");
         return ResponseEntity.ok(tokens);
     }
 
@@ -72,15 +72,15 @@ public class AuthController {
     }
 
     @PostMapping("/refresh")
-    public ResponseEntity<Void> refresh(
+    public ResponseEntity<String> refresh(
             @CookieValue(name = "refreshToken", required = false) String refreshToken,
             HttpServletResponse response) {
         if (refreshToken == null) {
             throw new ApiException(ErrorCode.ACCESS_TOKEN_NOT_EXSITED);
         }
         String newAccessToken = authService.refreshAccessToken(refreshToken);
-        authService.createCookie(newAccessToken, response);
-        return ResponseEntity.ok().build();
+        authService.createCookie(newAccessToken, response, "/");
+        return ResponseEntity.ok("Đã tạo 1 refresh token");
     }
 
 

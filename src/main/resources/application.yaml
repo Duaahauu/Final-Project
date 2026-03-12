@@ -13,7 +13,7 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/forum_db # mọi người đặt tên db là forum_db để thống nhất luôn nhé
     username: root
-    password:
+    password: Pubgmobilebc123@
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
@@ -50,7 +50,6 @@ cors:
   allow-credentials: true
   max-age: 3600
 
-# ==================== JWT ====================
 jwt:
   # Secret 256-bit (generated). KHÔNG commit key này lên production!
   secret: "cY6/cMw6/xvUTAet9JeIQw2LvGzdp3pzs3nCpUzXJBY="
