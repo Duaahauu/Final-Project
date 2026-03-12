@@ -65,6 +65,7 @@ public class AuthServiceImpl implements AuthService {
         String hashedPassword = passwordEncoder.encode(request.getPassword());
         String fullName = buildFullName(request.getLastName(), request.getFirstName());
 
+        log.info("Đăng ký người dùng với Vai trò: ROLE_USER");
         Role role = roleService.find("ROLE_USER");
         User user = User.builder()
                 .username(request.getUsername())
@@ -85,6 +86,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional
     public LoginResponse login(LoginRequest request, String ipAddress, String deviceInfo) {
+        log.info("Người dùng đang đăng nhập: {}", request.getEmail());
         User user = userRepository
                 .findByEmail(request.getEmail())
                 .orElseThrow(() -> {
@@ -141,7 +143,6 @@ public class AuthServiceImpl implements AuthService {
     // Tạo refreshToken cookie
     @Override
     public void createCookie(String token, HttpServletResponse response, String path) {
-
         Cookie cookie = new Cookie("accessToken", token);
         cookie.setHttpOnly(true);
         cookie.setSecure(false);
