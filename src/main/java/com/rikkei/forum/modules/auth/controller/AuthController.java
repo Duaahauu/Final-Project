@@ -41,8 +41,8 @@ public class AuthController {
         String deviceInfo = servletRequest.getHeader("User-Agent");
 
         LoginResponse tokens = authService.login(request, ipAddress, deviceInfo);
-        authService.createCookie(tokens.accessToken(), response);
-        authService.createRefreshCookie(tokens.refreshToken(), response);
+        authService.createCookie(tokens.accessToken(), response, "/");
+        authService.createRefreshCookie(tokens.refreshToken(), response, "/");
         return ResponseEntity.ok(tokens);
     }
 
@@ -79,7 +79,7 @@ public class AuthController {
             throw new ApiException(ErrorCode.ACCESS_TOKEN_NOT_EXSITED);
         }
         String newAccessToken = authService.refreshAccessToken(refreshToken);
-        authService.createCookie(newAccessToken, response);
+        authService.createCookie(newAccessToken, response, "/");
         return ResponseEntity.ok("Đã tạo 1 refresh token");
     }
 
