@@ -62,6 +62,8 @@ public class RoleServiceImpl implements RoleService {
             throw new ApiException(ErrorCode.ROLE_DELETED_NOT_ALLOWED);
         }
         Role role = find(name);
+        Role userRole = find("ROLE_USER");
+        roleRepository.reassignUsersToUserRole(role.getId(), userRole.getId());
         log.info("Đang xóa Vai trò: {}", role.getName());
         roleRepository.delete(role);
         log.info("Đã xóa Vai trò : {}", role.getName());
