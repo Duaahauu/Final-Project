@@ -38,6 +38,12 @@ public class SecurityConfig {
             //Admin Login//
             "/admin/login",
 
+            // sub-forums
+            "/sub-forums/",
+
+            // posts
+            "/posts/"
+
     };
 
     private final JwtAuthenticationFilter jwtAuthFilter;
