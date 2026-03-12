@@ -60,6 +60,14 @@ public enum ErrorCode {
             HttpStatus.BAD_REQUEST,
             "role.not_assigned"
     ),
+    ROLE_REVOKED_NOT_ALLOWED(
+            HttpStatus.FORBIDDEN,
+            "role.revoked_not_allowed"
+    ),
+    ROLE_DELETED_NOT_ALLOWED(
+            HttpStatus.FORBIDDEN,
+            "role.deleted_not_allowed"
+    ),
 
     // ===================== TOKEN =======================
     ACCESS_TOKEN_NOT_EXSITED(
@@ -108,8 +116,7 @@ public enum ErrorCode {
             "forum.post.invalid_status"
     ),
 
-
-    //
+    // Placeholder Error Code nếu chưa xác định được lỗi.
     INVALID_REQUEST(HttpStatus.BAD_REQUEST, "Invalid request data"),
     INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "Unexpected error");
 
