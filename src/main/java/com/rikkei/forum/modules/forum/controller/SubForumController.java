@@ -24,12 +24,12 @@ public class SubForumController {
     }
 
     @GetMapping("/category/{categoryId}")
-    public ResponseEntity<List<SubForumResponse>> getSubForumsByCategoryId(@PathVariable Integer categoryId) {
+    public ResponseEntity<List<SubForumResponse>> getSubForumsByCategoryId(@PathVariable Long categoryId) {
         return ResponseEntity.ok(subForumService.getSubForumsByCategoryId(categoryId));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<SubForumResponse> getSubForumById(@PathVariable Integer id) {
+    public ResponseEntity<SubForumResponse> getSubForumById(@PathVariable Long id) {
         return ResponseEntity.ok(subForumService.getSubForumById(id));
     }
 
@@ -39,7 +39,7 @@ public class SubForumController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteSubForum(@PathVariable Integer id) {
+    public ResponseEntity<Void> deleteSubForum(@PathVariable Long id) {
         subForumService.deleteSubForum(id);
         return ResponseEntity.noContent().build();
     }

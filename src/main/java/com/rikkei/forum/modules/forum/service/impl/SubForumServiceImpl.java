@@ -36,7 +36,7 @@ public class SubForumServiceImpl implements ISubForumService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<SubForumResponse> getSubForumsByCategoryId(Integer categoryId) {
+    public List<SubForumResponse> getSubForumsByCategoryId(Long categoryId) {
         return subForumRepository.findByCategoryIdOrderBySortOrderAsc(categoryId)
                 .stream()
                 .map(this::toResponse)
@@ -45,7 +45,7 @@ public class SubForumServiceImpl implements ISubForumService {
 
     @Override
     @Transactional(readOnly = true)
-    public SubForumResponse getSubForumById(Integer id) {
+    public SubForumResponse getSubForumById(Long id) {
         log.info("Đang lấy sub-forum theo id={}", id);
         SubForum subForum = subForumRepository.findByIdWithCategory(id).orElseThrow(() -> {
             log.warn("Không tìm thấy sub-forum id={}", id);
@@ -67,7 +67,7 @@ public class SubForumServiceImpl implements ISubForumService {
                 .name(request.getName())
                 .slug(request.getSlug())
                 .description(request.getDescription())
-                .sortOrder(request.getSortOrder() != null ? request.getSortOrder() > 0 : true)
+                .sortOrder(request.getSortOrder() != null ? request.getSortOrder() : true)
                 .isActive(request.getIsActive() != null ? request.getIsActive() : true)
                 .build();
 
@@ -78,7 +78,7 @@ public class SubForumServiceImpl implements ISubForumService {
 
     @Override
     @Transactional
-    public void deleteSubForum(Integer id) {
+    public void deleteSubForum(Long id) {
         log.info("Xóa sub-forum id={}", id);
         if (!subForumRepository.existsById(id)) throw new ApiException(ErrorCode.FORUM_SUBFORUM_NOT_FOUND);
         subForumRepository.deleteById(id);
@@ -87,12 +87,12 @@ public class SubForumServiceImpl implements ISubForumService {
     private SubForumResponse toResponse(SubForum subForum) {
         return SubForumResponse.builder()
                 .id(subForum.getId())
-                .categoryId(subForum.getCategory().getId() != null ? subForum.getCategory().getId().intValue() : null)
+                .categoryId(subForum.getCategory().getId())
                 .categoryName(subForum.getCategory().getName())
                 .name(subForum.getName())
                 .slug(subForum.getSlug())
                 .description(subForum.getDescription())
-                .sortOrder(subForum.getSortOrder() != null && subForum.getSortOrder() ? 1 : 0)
+                .sortOrder(subForum.getSortOrder())
                 .isActive(subForum.getIsActive())
                 .createdAt(subForum.getCreatedAt())
                 .build();

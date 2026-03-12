@@ -46,7 +46,7 @@ public class DebugController {
     @GetMapping("/create-post")
     @Transactional
     public ResponseEntity<Map<String, Object>> createPostDirect(
-            @RequestParam Integer subForumId,
+            @RequestParam Long subForumId,
             @RequestParam(defaultValue = "Test Post") String title) {
 
         Map<String, Object> result = new LinkedHashMap<>();

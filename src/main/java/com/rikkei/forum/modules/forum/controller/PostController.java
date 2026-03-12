@@ -24,7 +24,7 @@ public class PostController {
     }
 
     @GetMapping("/sub-forum/{subForumId}")
-    public ResponseEntity<List<PostResponse>> getPostsBySubForumId(@PathVariable Integer subForumId) {
+    public ResponseEntity<List<PostResponse>> getPostsBySubForumId(@PathVariable Long subForumId) {
         return ResponseEntity.ok(postService.getPostsBySubForumId(subForumId));
     }
 
