@@ -38,6 +38,10 @@ public enum ErrorCode {
             HttpStatus.FORBIDDEN,
             "auth.forbidden"
     ),
+    ADMIN_LOGGING_IN_USER_PAGE(
+            HttpStatus.FORBIDDEN,
+            "auth.admin_logging_in_user_page"
+    ),
 
     // ===================== ROLES =======================
     ROLE_NOT_FOUND(
