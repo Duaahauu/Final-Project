@@ -30,8 +30,9 @@ public class PostServiceImpl implements IPostService {
     @Override
     @Transactional(readOnly = true)
     public List<PostResponse> getAllPosts() {
+        log.info("Đang lấy dữ liệu của tất cả Bài đăng.");
         List<Post> posts = postRepository.findAllActivePosts();
-        log.info("=== getAllPosts: found {} posts ===", posts.size());
+        log.info("Đã truy xuất {} bài đăng", posts.size());
         return posts.stream()
                 .map(this::toResponse)
                 .collect(Collectors.toList());
@@ -40,18 +41,26 @@ public class PostServiceImpl implements IPostService {
     @Override
     @Transactional(readOnly = true)
     public List<PostResponse> getPostsBySubForumId(Long subForumId) {
-        return postRepository.findActivePostsBySubForumId(subForumId)
+        log.info("Đang tìm tất cả Bài đăng theo chuyên mục ID: {}", subForumId);
+        List<PostResponse> responses = postRepository.findActivePostsBySubForumId(subForumId)
                 .stream()
                 .map(this::toResponse)
-                .collect(Collectors.toList());
+                .toList();
+        log.info("Đã truy xuất {} Bài đăng của chuyên mục ID: {}", responses.size(), subForumId);
+        return responses;
     }
 
     @Override
     @Transactional(readOnly = true)
     public PostResponse getPostById(Long id) {
+        log.info("Đang lấy bài đăng với ID: {}", id);
         Post post = postRepository.findByIdWithSubForum(id)
-                .orElseThrow(() -> new ApiException(ErrorCode.FORUM_POST_NOT_FOUND));
+                .orElseThrow(() -> {
+                    log.info("Không tìm thấy bài đăng với ID: {}", id);
+                    return new ApiException(ErrorCode.FORUM_POST_NOT_FOUND);
+                });
         if (post.getDeletedAt() != null) {
+            log.info("Bài đăng ID: {} đã bị xóa. Thời gian: {}", id, post.getDeletedAt());
             throw new ApiException(ErrorCode.FORUM_POST_NOT_FOUND);
         }
         return toResponse(post);

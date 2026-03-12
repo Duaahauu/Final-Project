@@ -115,6 +115,10 @@ public enum ErrorCode {
             HttpStatus.BAD_REQUEST,
             "forum.post.invalid_status"
     ),
+    FORUM_POST_DELETED(
+            HttpStatus.NOT_FOUND,
+            "forum.post_deleted"
+    ),
 
     // Placeholder Error Code nếu chưa xác định được lỗi.
     INVALID_REQUEST(HttpStatus.BAD_REQUEST, "Invalid request data"),
