@@ -35,6 +35,9 @@ public class SecurityConfig {
             "/swagger-ui/**",
             "/v3/api-docs/**",
 
+            //Admin Login//
+            "/admin/login",
+
     };
 
     private final JwtAuthenticationFilter jwtAuthFilter;
@@ -60,8 +63,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/users/{id}/profile").permitAll()
 
                         // Chỉ ADMIN
-                        .requestMatchers("/admin/**").hasRole("ADMIN")
-
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         // MODERATOR hoặc ADMIN
                         .requestMatchers("/moderator/**").hasAnyRole("MODERATOR", "ADMIN")
 

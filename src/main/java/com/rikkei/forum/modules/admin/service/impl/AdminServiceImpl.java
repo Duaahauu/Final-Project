@@ -1,20 +1,37 @@
 package com.rikkei.forum.modules.admin.service.impl;
 
+import com.rikkei.forum.exception.ApiException;
+import com.rikkei.forum.exception.ErrorCode;
 import com.rikkei.forum.modules.admin.repository.AdminRepository;
 import com.rikkei.forum.modules.admin.service.service.AdminService;
+import com.rikkei.forum.modules.auth.dto.request.LoginRequest;
+import com.rikkei.forum.modules.auth.dto.response.LoginResponse;
+import com.rikkei.forum.modules.auth.service.service.RefreshTokenService;
+import com.rikkei.forum.modules.auth.service.service.RoleService;
+import com.rikkei.forum.modules.user.entity.Role;
 import com.rikkei.forum.modules.user.entity.User;
 import com.rikkei.forum.modules.user.repository.UserRepository;
+import com.rikkei.forum.security.service.InvalidTokenService;
+import com.rikkei.forum.security.service.JwtService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class AdminServiceImpl implements AdminService {
 
     private final AdminRepository adminRepository;
     private final UserRepository userRepository;
+    private final BCryptPasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
+    private final RefreshTokenService refreshTokenService;
+
 
     @Override
     public List<User> getAllUsers() {
@@ -24,5 +41,39 @@ public class AdminServiceImpl implements AdminService {
     @Override
     public User create(User user) {
         return adminRepository.save(user);
+    }
+
+    @Override
+    public LoginResponse login(LoginRequest request, String ipAddress, String deviceInfo) {
+        User user = userRepository
+                .findByEmail(request.getEmail())
+                .orElseThrow(() -> {
+                    log.warn("Người dùng: {} đăng nhập sai email", request.getEmail());
+                    return new ApiException(ErrorCode.INVALID_CREDENTIALS);
+                });
+
+        if (!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
+            log.warn("Người dùng: {} đăng nhập sai mật khẩu", request.getEmail());
+            throw new ApiException(ErrorCode.INVALID_CREDENTIALS);
+        }
+
+        List<String> roles = user.getRoles()
+                .stream()
+                .map(Role::getName)
+                .toList();
+
+        if (!roles.contains("ROLE_ADMIN")) {
+            log.warn("User {} không có quyền ADMIN", request.getEmail());
+            throw new ApiException(ErrorCode.FORBIDDEN);
+        }
+
+        log.info("Đang khởi tạo access token và refresh token cho người dùng: {}", request.getEmail());
+        String accessToken = jwtService.generateAccessToken(user.getId(), roles);
+        String refreshToken = UUID.randomUUID().toString();
+
+        refreshTokenService.save(user, refreshToken, ipAddress, deviceInfo);
+
+        return new LoginResponse(accessToken, refreshToken);
+
     }
 }
