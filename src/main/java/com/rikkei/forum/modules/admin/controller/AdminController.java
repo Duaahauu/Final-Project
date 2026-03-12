@@ -52,8 +52,8 @@ public class AdminController {
         String deviceInfo = servletRequest.getHeader("User-Agent");
 
         LoginResponse tokens = adminService.login(request, ipAddress, deviceInfo);
-        authService.createCookie(tokens.accessToken(), response);
-        authService.createRefreshCookie(tokens.refreshToken(), response);
+        authService.createCookie(tokens.accessToken(), response, "/admin");
+        authService.createRefreshCookie(tokens.refreshToken(), response, "/admin");
         return ResponseEntity.ok(tokens);
 
 }

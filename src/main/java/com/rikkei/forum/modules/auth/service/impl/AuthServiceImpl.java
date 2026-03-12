@@ -120,16 +120,6 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public void createRefreshCookie(String token, HttpServletResponse response) {
-        Cookie cookie = new Cookie("refreshToken", token);
-        cookie.setHttpOnly(true);
-        cookie.setSecure(false);
-        cookie.setPath("/");
-        cookie.setMaxAge(30 * 24 * 60 * 60);
-        response.addCookie(cookie);
-    }
-
-    @Override
     public UserResponse getMe(Long userId) {
         log.info("Đang lấy thông tin người dùng theo ID: {}", userId);
         User user = userRepository.findById(userId)
@@ -150,13 +140,23 @@ public class AuthServiceImpl implements AuthService {
     }
     // Tạo refreshToken cookie
     @Override
-    public void createCookie(String token, HttpServletResponse response) {
+    public void createCookie(String token, HttpServletResponse response, String path) {
 
         Cookie cookie = new Cookie("accessToken", token);
         cookie.setHttpOnly(true);
         cookie.setSecure(false);
-        cookie.setPath("/");
+        cookie.setPath(path);
         cookie.setMaxAge(7 * 24 * 60 * 60);
+        response.addCookie(cookie);
+    }
+
+    @Override
+    public void createRefreshCookie(String token, HttpServletResponse response, String path) {
+        Cookie cookie = new Cookie("refreshToken", token);
+        cookie.setHttpOnly(true);
+        cookie.setSecure(false);
+        cookie.setPath(path);
+        cookie.setMaxAge(30 * 24 * 60 * 60);
         response.addCookie(cookie);
     }
 
