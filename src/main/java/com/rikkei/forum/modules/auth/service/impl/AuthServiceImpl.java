@@ -184,10 +184,10 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public void deleteCookie(String token, HttpServletResponse response) {
+    public void deleteCookie(String token, HttpServletResponse response, String path) {
         Cookie cookie = new Cookie("accessToken", "");
         cookie.setHttpOnly(true);
-        cookie.setPath("/");
+        cookie.setPath(path);
         cookie.setMaxAge(0);
         response.addCookie(cookie);
     }
@@ -203,7 +203,7 @@ public class AuthServiceImpl implements AuthService {
     public void logout(String accessToken, String refreshToken, HttpServletResponse response) {
         if (accessToken != null) {
             invalidTokenService.invalidate(accessToken);
-            deleteCookie(accessToken, response);
+            deleteCookie(accessToken, response, "/");
         }
         if (refreshToken != null) {
             refreshTokenService.revoke(refreshToken);

@@ -17,7 +17,7 @@ public interface AuthService {
 
     void createCookie(String token, HttpServletResponse response, String path);
 
-    void deleteCookie(String token, HttpServletResponse response);
+    void deleteCookie(String token, HttpServletResponse response, String path);
 
     void createRefreshCookie(String token, HttpServletResponse response, String path);
 

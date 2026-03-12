@@ -6,6 +6,7 @@ import com.rikkei.forum.modules.admin.repository.AdminRepository;
 import com.rikkei.forum.modules.admin.service.service.AdminService;
 import com.rikkei.forum.modules.auth.dto.request.LoginRequest;
 import com.rikkei.forum.modules.auth.dto.response.LoginResponse;
+import com.rikkei.forum.modules.auth.service.service.AuthService;
 import com.rikkei.forum.modules.auth.service.service.RefreshTokenService;
 import com.rikkei.forum.modules.auth.service.service.RoleService;
 import com.rikkei.forum.modules.user.entity.Role;
@@ -13,10 +14,12 @@ import com.rikkei.forum.modules.user.entity.User;
 import com.rikkei.forum.modules.user.repository.UserRepository;
 import com.rikkei.forum.security.service.InvalidTokenService;
 import com.rikkei.forum.security.service.JwtService;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.UUID;
@@ -28,10 +31,12 @@ public class AdminServiceImpl implements AdminService {
 
     private final AdminRepository adminRepository;
     private final UserRepository userRepository;
-    private final BCryptPasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final RefreshTokenService refreshTokenService;
+    private final InvalidTokenService invalidTokenService;
+    private final AuthService authService;
 
+    private final BCryptPasswordEncoder passwordEncoder;
 
     @Override
     public List<User> getAllUsers() {
@@ -75,5 +80,18 @@ public class AdminServiceImpl implements AdminService {
 
         return new LoginResponse(accessToken, refreshToken);
 
+    }
+
+    @Override
+    @Transactional
+    public void logout(String accessToken, String refreshToken, HttpServletResponse response) {
+        if (accessToken != null) {
+            invalidTokenService.invalidate(accessToken);
+            authService.deleteCookie(accessToken, response, "/admin");
+        }
+        if (refreshToken != null) {
+            refreshTokenService.revoke(refreshToken);
+            authService.deleteRefreshCookie(response);
+        }
     }
 }
