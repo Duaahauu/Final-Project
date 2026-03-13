@@ -1,25 +1,23 @@
-import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Form, Input, Button, message } from 'antd';
 import { UserOutlined, LockOutlined } from '@ant-design/icons';
 
-import { userApi } from '../api/userapi'; 
+import { loginThunk } from '../store/authSlice';
 
-import './UserLoginForm.css'; 
+import './UserLoginForm.css';
 
 export const UserLoginForm = () => {
-  const [loading, setLoading] = useState(false);
+  const dispatch = useDispatch();
+  const { loading } = useSelector((state) => state.auth);
 
-  const onFinish = async (values) => {
-    try {
-      setLoading(true);
-      const data = await userApi.login(values);
-      localStorage.setItem('accessToken', data.token); 
-      message.success('Đăng nhập thành công!');
-    } catch {
-      message.error('Đăng nhập thất bại. Kiểm tra lại thông tin nhé!');
-    } finally {
-      setLoading(false);
-    }
+  const onFinish = (values) => {
+    dispatch(loginThunk(values)).then((result) => {
+      if (loginThunk.fulfilled.match(result)) {
+        message.success('Đăng nhập thành công!');
+      } else {
+        message.error(result.payload || 'Đăng nhập thất bại. Kiểm tra lại thông tin nhé!');
+      }
+    });
   };
 
   return (
@@ -39,9 +37,9 @@ export const UserLoginForm = () => {
       </Form.Item>
 
       <Form.Item>
-        <Button 
-          type="primary" 
-          htmlType="submit" 
+        <Button
+          type="primary"
+          htmlType="submit"
           loading={loading}
           className="login-button"
         >
