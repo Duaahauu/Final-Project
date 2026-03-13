@@ -95,6 +95,10 @@ public enum ErrorCode {
             HttpStatus.NOT_FOUND,
             "forum.category.not_found"
     ),
+    FORUM_CATEGORY_DELETED(
+            HttpStatus.NOT_FOUND,
+            "forum.category.not_found"
+    ),
     FORUM_CATEGORY_SLUG_EXISTS(
             HttpStatus.CONFLICT,
             "forum.category.slug_exists"

@@ -41,27 +41,27 @@ public class PostServiceImpl implements IPostService {
     @Override
     @Transactional(readOnly = true)
     public List<PostResponse> getPostsBySubForumId(Long subForumId) {
-        log.info("Đang tìm tất cả Bài đăng theo chuyên mục ID: {}", subForumId);
+        log.info("Đang lấy danh sách bài đăng theo chuyên mục con: subForumId={}", subForumId);
         List<PostResponse> responses = postRepository.findActivePostsBySubForumId(subForumId)
                 .stream()
                 .map(this::toResponse)
                 .toList();
-        log.info("Đã truy xuất {} Bài đăng của chuyên mục ID: {}", responses.size(), subForumId);
+        log.info("Đã lấy {} bài đăng theo chuyên mục con: subForumId={}", responses.size(), subForumId);
         return responses;
     }
 
     @Override
     @Transactional(readOnly = true)
     public PostResponse getPostById(Long id) {
-        log.info("Đang lấy bài đăng với ID: {}", id);
+        log.info("Đang lấy bài đăng theo id={}", id);
         Post post = postRepository.findByIdWithSubForum(id)
                 .orElseThrow(() -> {
-                    log.info("Không tìm thấy bài đăng với ID: {}", id);
+                    log.warn("Không tìm thấy bài đăng theo id={}", id);
                     return new ApiException(ErrorCode.FORUM_POST_NOT_FOUND);
                 });
         if (post.getDeletedAt() != null) {
-            log.info("Bài đăng ID: {} đã bị xóa. Thời gian: {}", id, post.getDeletedAt());
-            throw new ApiException(ErrorCode.FORUM_POST_NOT_FOUND);
+            log.warn("Bài đăng đã bị xóa: id={}, deletedAt={}", id, post.getDeletedAt());
+            throw new ApiException(ErrorCode.FORUM_POST_DELETED);
         }
         return toResponse(post);
     }
@@ -69,22 +69,23 @@ public class PostServiceImpl implements IPostService {
     @Override
     @Transactional
     public PostResponse createPost(PostRequest request) {
-        log.info("=== createPost START === subForumId={}, authorId={}, title={}",
+        log.info("Đang tạo bài đăng: subForumId={}, authorId={}, title={}",
                 request.getSubForumId(), request.getAuthorId(), request.getTitle());
 
         SubForum subForum = subForumRepository.findById(request.getSubForumId())
                 .orElseThrow(() -> {
-                    log.error("=== SubForum NOT FOUND with id={} ===", request.getSubForumId());
+                    log.warn("Tạo bài đăng thất bại do không tìm thấy chuyên mục con: subForumId={}", request.getSubForumId());
                     return new ApiException(ErrorCode.FORUM_SUBFORUM_NOT_FOUND);
                 });
 
-        log.info("=== Found SubForum: id={}, name={} ===", subForum.getId(), subForum.getName());
+        log.info("Đã tìm thấy chuyên mục con: id={}, name={}", subForum.getId(), subForum.getName());
 
         PostStatus status = PostStatus.PENDING;
         if (request.getStatus() != null && !request.getStatus().isBlank()) {
             try {
                 status = PostStatus.valueOf(request.getStatus().toUpperCase());
             } catch (IllegalArgumentException e) {
+                log.warn("Tạo bài đăng thất bại do trạng thái không hợp lệ: {}", request.getStatus());
                 throw new ApiException(ErrorCode.FORUM_POST_INVALID_STATUS);
             }
         }
@@ -97,9 +98,8 @@ public class PostServiceImpl implements IPostService {
                 .status(status)
                 .build();
 
-        log.info("=== Before save ===");
         post = postRepository.save(post);
-        log.info("=== After save: post id={} ===", post.getId());
+        log.info("Đã tạo bài đăng thành công: id={}", post.getId());
 
         return toResponse(post);
     }
@@ -107,10 +107,14 @@ public class PostServiceImpl implements IPostService {
     @Override
     @Transactional
     public void deletePost(Long id) {
-        Post post = postRepository.findById(id)
-                .orElseThrow(() -> new ApiException(ErrorCode.FORUM_POST_NOT_FOUND));
+        log.info("Đang xóa mềm bài đăng: id={}", id);
+        Post post = postRepository.findById(id).orElseThrow(() -> {
+            log.warn("Xóa mềm bài đăng thất bại do không tìm thấy: id={}", id);
+            return new ApiException(ErrorCode.FORUM_POST_NOT_FOUND);
+        });
         post.setDeletedAt(LocalDateTime.now());
         postRepository.save(post);
+        log.info("Đã xóa mềm bài đăng thành công: id={}", id);
     }
 
     private PostResponse toResponse(Post post) {
