@@ -1,6 +1,7 @@
 import axiosInstance from '../../../services/axios';
 
 export const userapi = {
+    //API của form đăng nhập
     login: async (credentials) => {
         // 'credentials' thường là object { email, password } từ form
         const response = await axiosInstance.post('/auth/login', credentials);
@@ -8,9 +9,15 @@ export const userapi = {
         return response.data;
     },
 
-    // Bạn có thể thêm luôn hàm lấy profile nếu Backend có hỗ trợ
     getProfile: async () => {
         const response = await axiosInstance.get('/auth/me');
         return response.data;
-    }
+    },
+
+    //API của form đăng ký:
+    register: async (userData) => {
+        const response = await axiosInstance.post('/auth/register', userData);
+        return response.data;
+    },
 };
+

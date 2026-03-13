@@ -1,0 +1,23 @@
+/* Password strength bars — custom element, không có Ant Design tương đương */
+.password-strength {
+  display: flex;
+  gap: 6px;
+  margin: -4px 0 4px 0;
+}
+
+.strength-bar {
+  height: 4px;
+  flex: 1;
+  border-radius: 2px;
+  transition: background-color 0.3s ease;
+}
+
+/* Button hover animation — không thể set qua Ant Design token */
+.auth-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22) !important;
+}
+
+.auth-btn:active {
+  transform: translateY(0);
+}
