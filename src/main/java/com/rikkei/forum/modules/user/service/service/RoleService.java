@@ -1,4 +1,4 @@
-package com.rikkei.forum.modules.auth.service.service;
+package com.rikkei.forum.modules.user.service.service;
 
 import com.rikkei.forum.modules.user.entity.Role;
 

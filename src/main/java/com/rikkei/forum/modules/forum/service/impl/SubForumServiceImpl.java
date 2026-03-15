@@ -8,7 +8,7 @@ import com.rikkei.forum.modules.forum.model.entity.Category;
 import com.rikkei.forum.modules.forum.model.entity.SubForum;
 import com.rikkei.forum.modules.forum.repository.CategoryRepository;
 import com.rikkei.forum.modules.forum.repository.SubForumRepository;
-import com.rikkei.forum.modules.forum.service.ISubForumService;
+import com.rikkei.forum.modules.forum.service.service.ISubForumService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

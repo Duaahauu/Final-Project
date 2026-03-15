@@ -1,7 +1,7 @@
 package com.rikkei.forum.modules.auth.controller;
 
 import com.rikkei.forum.modules.user.entity.Role;
-import com.rikkei.forum.modules.auth.service.service.RoleService;
+import com.rikkei.forum.modules.user.service.service.RoleService;
 import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

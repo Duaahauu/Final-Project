@@ -2,7 +2,7 @@ package com.rikkei.forum.modules.forum.controller;
 
 import com.rikkei.forum.modules.forum.dto.request.CategoryRequest;
 import com.rikkei.forum.modules.forum.dto.response.CategoryResponse;
-import com.rikkei.forum.modules.forum.service.ICategoryService;
+import com.rikkei.forum.modules.forum.service.service.ICategoryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

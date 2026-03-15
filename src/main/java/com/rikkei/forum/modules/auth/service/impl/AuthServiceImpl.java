@@ -11,7 +11,7 @@ import com.rikkei.forum.modules.user.entity.Role;
 import com.rikkei.forum.modules.user.entity.User;
 import com.rikkei.forum.modules.auth.service.service.AuthService;
 import com.rikkei.forum.modules.auth.service.service.RefreshTokenService;
-import com.rikkei.forum.modules.auth.service.service.RoleService;
+import com.rikkei.forum.modules.user.service.service.RoleService;
 
 import com.rikkei.forum.modules.auth.util.PasswordStrength;
 import com.rikkei.forum.modules.user.repository.UserRepository;

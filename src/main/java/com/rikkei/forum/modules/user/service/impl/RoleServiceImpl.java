@@ -1,4 +1,4 @@
-package com.rikkei.forum.modules.auth.service.impl;
+package com.rikkei.forum.modules.user.service.impl;
 
 import com.rikkei.forum.common.enums.SystemRole;
 import com.rikkei.forum.exception.ApiException;
@@ -7,14 +7,13 @@ import com.rikkei.forum.modules.user.entity.Role;
 import com.rikkei.forum.modules.user.entity.User;
 import com.rikkei.forum.modules.user.repository.RoleRepository;
 import com.rikkei.forum.modules.user.repository.UserRepository;
-import com.rikkei.forum.modules.auth.service.service.RoleService;
+import com.rikkei.forum.modules.user.service.service.RoleService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.EnumSet;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 
