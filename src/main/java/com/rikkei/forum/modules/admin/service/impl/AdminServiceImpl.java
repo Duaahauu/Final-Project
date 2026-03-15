@@ -83,7 +83,7 @@ public class AdminServiceImpl implements AdminService {
     public void logout(String accessToken, String refreshToken, HttpServletResponse response) {
         if (accessToken != null) {
             invalidTokenService.invalidate(accessToken);
-            authService.deleteCookie(accessToken, response, "/admin");
+            authService.deleteCookie(accessToken, response);
         }
         if (refreshToken != null) {
             refreshTokenService.revoke(refreshToken);
