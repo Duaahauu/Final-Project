@@ -66,7 +66,7 @@ public class AuthServiceImpl implements AuthService {
         String fullName = buildFullName(request.getLastName(), request.getFirstName());
 
         log.info("Đăng ký người dùng với Vai trò: ROLE_USER");
-        Role role = roleService.find("ROLE_USER");
+        Role role = roleService.findRole("ROLE_USER");
         User user = User.builder()
                 .username(request.getUsername())
                 .email(request.getEmail())

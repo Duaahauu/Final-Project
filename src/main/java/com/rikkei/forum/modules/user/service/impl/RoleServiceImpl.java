@@ -122,7 +122,13 @@ public class RoleServiceImpl implements RoleService {
 
     // helpers
 
-    private Role findRole(String name) {
+    /**
+     * Hàm bổ trợ để trả về Role thay cho RoleResponse. <br/>
+     * Nếu sử dụng để trả response cho client, sử dụng {@link #find(String)}.
+     * */
+    @Override
+    @Transactional(readOnly = true)
+    public Role findRole(String name) {
         return roleRepository.findByName(name)
                 .orElseThrow(() -> new ApiException(ErrorCode.ROLE_NOT_FOUND));
     }

@@ -2,6 +2,7 @@ package com.rikkei.forum.modules.user.service.service;
 
 import com.rikkei.forum.modules.user.dto.request.RoleRequest;
 import com.rikkei.forum.modules.user.dto.response.RoleResponse;
+import com.rikkei.forum.modules.user.entity.Role;
 
 import java.util.List;
 
@@ -12,4 +13,7 @@ public interface RoleService {
     void deleteRole(String name);
     void assignRoleToUser(Long userId, String name);
     void revokeRoleFromUser(Long userId, String name);
+
+    // helper
+    Role findRole(String name);
 }
