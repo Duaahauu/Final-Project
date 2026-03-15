@@ -1,6 +1,7 @@
 package com.rikkei.forum.modules.auth.controller;
 
-import com.rikkei.forum.modules.user.entity.Role;
+import com.rikkei.forum.modules.user.dto.request.RoleRequest;
+import com.rikkei.forum.modules.user.dto.response.RoleResponse;
 import com.rikkei.forum.modules.user.service.service.RoleService;
 import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;
@@ -23,17 +24,17 @@ public class RoleController {
 
     // GET /admin/roles — Lấy danh sách tất cả role
     @GetMapping
-    public ResponseEntity<List<Role>> getAllRoles() {
-        List<Role> roles = roleService.getAllRoles();
-        ResponseEntity<List<Role>> response = ResponseEntity.ok(roles);
+    public ResponseEntity<List<RoleResponse>> getAllRoles() {
+        List<RoleResponse> roles = roleService.getAllRoles();
+        ResponseEntity<List<RoleResponse>> response = ResponseEntity.ok(roles);
         log.info("Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: {}", roles.size());
         return response;
     }
 
     // POST /admin/roles — Tạo role mới
     @PostMapping
-    public ResponseEntity<Role> createRole(@RequestParam @NotBlank String name) {
-        Role role = roleService.create(name);
+    public ResponseEntity<RoleResponse> createRole(@RequestParam @NotBlank RoleRequest request) {
+        RoleResponse role = roleService.create(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(role);
     }
 

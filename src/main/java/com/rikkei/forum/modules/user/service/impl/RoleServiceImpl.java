@@ -1,8 +1,11 @@
 package com.rikkei.forum.modules.user.service.impl;
 
 import com.rikkei.forum.common.enums.SystemRole;
+import com.rikkei.forum.common.mapper.RoleMapper;
 import com.rikkei.forum.exception.ApiException;
 import com.rikkei.forum.exception.ErrorCode;
+import com.rikkei.forum.modules.user.dto.request.RoleRequest;
+import com.rikkei.forum.modules.user.dto.response.RoleResponse;
 import com.rikkei.forum.modules.user.entity.Role;
 import com.rikkei.forum.modules.user.entity.User;
 import com.rikkei.forum.modules.user.repository.RoleRepository;
@@ -24,34 +27,47 @@ public class RoleServiceImpl implements RoleService {
 
     private final RoleRepository roleRepository;
     private final UserRepository userRepository;
+    private final RoleMapper roleMapper;
 
     @Override
     @Transactional(readOnly = true)
-    public List<Role> getAllRoles() {
-        return roleRepository.findAll();
+    public List<RoleResponse> getAllRoles() {
+        return roleRepository
+                .findAll()
+                .stream()
+                .map(roleMapper::toResponse)
+                .toList();
     }
 
     @Override
     @Transactional(readOnly = true)
-    public Role find(String name) {
+    public RoleResponse find(String name) {
         log.info("Đang tìm kiếm Vai trò: {}", name);
-        return roleRepository.findByName(name)
-                .orElseThrow(() -> {
-                    log.warn("Không tìm thấy Vai trò: {}", name);
-                    return new ApiException(ErrorCode.ROLE_NOT_FOUND);
-                });
+        return roleMapper.toResponse(
+                roleRepository.findByName(name)
+                        .orElseThrow(() -> {
+                            log.warn("Không tìm thấy Vai trò: {}", name);
+                            return new ApiException(ErrorCode.ROLE_NOT_FOUND);
+                        })
+        );
     }
 
     @Override
-    public Role create(String name) {
-        log.info("Đang khởi tạo Vai trò: {}", name);
-        if (roleRepository.existsByName(name)) {
-            log.warn("Vai trò đã tồn tại: {}", name);
+    public RoleResponse create(RoleRequest request) {
+        log.info("Đang khởi tạo Vai trò: {}", request.name());
+        if (roleRepository.existsByName(request.name())) {
+            log.warn("Vai trò đã tồn tại: {}", request.name());
             throw new ApiException(ErrorCode.ROLE_ALREADY_ASSIGNED);
         }
 
-        log.info("Vai trò đã được khởi tạo: {}", name);
-        return roleRepository.save(Role.builder().name("ROLE_" + name).build());
+        log.info("Vai trò đã được khởi tạo: {}", request.name());
+        Role role = Role
+                .builder()
+                .name("ROLE_" + request.name())
+                .description(request.description())
+                .build();
+
+        return roleMapper.toResponse(roleRepository.save(role));
     }
 
     @Override
@@ -60,8 +76,8 @@ public class RoleServiceImpl implements RoleService {
         if (isSystemRole(name)) {
             throw new ApiException(ErrorCode.ROLE_DELETED_NOT_ALLOWED);
         }
-        Role role = find(name);
-        Role userRole = find("ROLE_USER");
+        Role role = findRole(name);
+        Role userRole = findRole("ROLE_USER");
         roleRepository.reassignUsersToUserRole(role.getId(), userRole.getId());
         log.info("Đang xóa Vai trò: {}", role.getName());
         roleRepository.delete(role);
@@ -73,7 +89,7 @@ public class RoleServiceImpl implements RoleService {
     public void assignRoleToUser(Long userId, String name) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ApiException(ErrorCode.USER_NOT_FOUND));
-        Role role = find(name);
+        Role role = findRole(name);
 
         if (user.getRoles().contains(role)) {
             throw new ApiException(ErrorCode.ROLE_ALREADY_ASSIGNED);
@@ -93,7 +109,7 @@ public class RoleServiceImpl implements RoleService {
         }
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ApiException(ErrorCode.USER_NOT_FOUND));
-        Role role = find(name);
+        Role role = findRole(name);
 
         if (!user.getRoles().contains(role)) {
             throw new ApiException(ErrorCode.ROLE_NOT_ASSIGNED);
@@ -102,6 +118,13 @@ public class RoleServiceImpl implements RoleService {
         user.getRoles().remove(role);
         userRepository.save(user);
         log.info("Thu hồi vai trò {} khỏi userId={}", role.getName(), userId);
+    }
+
+    // helpers
+
+    private Role findRole(String name) {
+        return roleRepository.findByName(name)
+                .orElseThrow(() -> new ApiException(ErrorCode.ROLE_NOT_FOUND));
     }
 
     private boolean isSystemRole(String roleName) {
