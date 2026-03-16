@@ -69,6 +69,11 @@ public class CategoryServiceImpl implements ICategoryService {
     @Override
     @Transactional
     public CategoryResponse updateCategory(Long id, CategoryRequest request) {
+        if (categoryRepository.existsBySlug(request.getSlug())) {
+            log.warn("Slug: {} đã được gán vào 1 chuyên mục khác", request.getSlug());
+            throw new ApiException(ErrorCode.FORUM_CATEGORY_SLUG_EXISTS);
+        }
+
         Category category = categoryRepository.findById(id).orElseThrow(() -> {
             log.warn("Không tìm thấy danh mục id={}", id);
             return new ApiException(ErrorCode.FORUM_CATEGORY_NOT_FOUND);
