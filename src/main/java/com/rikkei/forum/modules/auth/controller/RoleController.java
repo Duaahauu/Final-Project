@@ -17,7 +17,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/admin/roles")
 @RequiredArgsConstructor
-@PreAuthorize("hasRole('ROLE_ADMIN')")
+@PreAuthorize("hasRole('ADMIN')")
 public class RoleController {
 
     private final RoleService roleService;
@@ -25,6 +25,7 @@ public class RoleController {
     // GET /admin/roles — Lấy danh sách tất cả role
     @GetMapping
     public ResponseEntity<List<RoleResponse>> getAllRoles() {
+        log.info("Hiển thị danh sách các Vai trò");
         List<RoleResponse> roles = roleService.getAllRoles();
         ResponseEntity<List<RoleResponse>> response = ResponseEntity.ok(roles);
         log.info("Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: {}", roles.size());
