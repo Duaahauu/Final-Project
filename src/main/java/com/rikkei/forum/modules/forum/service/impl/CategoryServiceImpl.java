@@ -68,6 +68,25 @@ public class CategoryServiceImpl implements ICategoryService {
 
     @Override
     @Transactional
+    public CategoryResponse updateCategory(Long id, CategoryRequest request) {
+        Category category = categoryRepository.findById(id).orElseThrow(() -> {
+            log.warn("Không tìm thấy danh mục id={}", id);
+            return new ApiException(ErrorCode.FORUM_CATEGORY_NOT_FOUND);
+        });
+
+        Category updated = Category
+                .builder()
+                .name(category.getName())
+                .slug(category.getSlug())
+                .description(category.getDescription())
+                .iconUrl(category.getIconUrl())
+                .build();
+
+        return toResponse(categoryRepository.save(updated));
+    }
+
+    @Override
+    @Transactional
     public void deleteCategory(Long id) {
         log.info("Đang xóa danh mục: id={}", id);
         if (!categoryRepository.existsById(id)) {
