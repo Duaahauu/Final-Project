@@ -18,3 +18,7 @@
 2026-03-16 09:41:25 [http-nio-8082-exec-7] [41d83196-6cf3-4830-8238-a0f6939c321c] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng đang đăng kí: tiidun28@gmail.com
 2026-03-16 09:41:25 [http-nio-8082-exec-7] [41d83196-6cf3-4830-8238-a0f6939c321c] WARN  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng: tiidun28@gmail.com nhập email đã tồn tại
 2026-03-16 09:41:25 [http-nio-8082-exec-7] [41d83196-6cf3-4830-8238-a0f6939c321c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/register status=409 time=40ms
+2026-03-16 15:46:50 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 28836 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
+2026-03-16 15:46:50 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-16 15:46:52 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-16 15:46:56 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 6.947 seconds (process running for 7.601)
