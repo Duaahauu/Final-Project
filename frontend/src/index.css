@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 body {
   margin: 0;
 }
@@ -14,6 +16,9 @@ body {
 @keyframes badge-pulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(232, 74, 26, 0.3); }
   50%       { box-shadow: 0 0 0 6px rgba(232, 74, 26, 0); }
+}
+.badge-pulse {
+  animation: badge-pulse 3s ease-in-out infinite;
 }
 
 /* Button hover/active — không thể làm bằng inline style */
