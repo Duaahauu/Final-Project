@@ -12,12 +12,14 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.MessageSource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+@Slf4j
 @RestController
 @RequestMapping("/auth")
 @RequiredArgsConstructor
@@ -41,8 +43,8 @@ public class AuthController {
         String deviceInfo = servletRequest.getHeader("User-Agent");
 
         LoginResponse tokens = authService.login(request, ipAddress, deviceInfo);
-        authService.createCookie(tokens.accessToken(), response, "/");
-        authService.createRefreshCookie(tokens.refreshToken(), response, "/");
+        authService.createCookie(tokens.accessToken(), response);
+        authService.createRefreshCookie(tokens.refreshToken(), response);
         return ResponseEntity.ok(tokens);
     }
 
@@ -76,11 +78,14 @@ public class AuthController {
             @CookieValue(name = "refreshToken", required = false) String refreshToken,
             HttpServletResponse response) {
         if (refreshToken == null) {
+            log.warn("Refresh token không tồn tại");
             throw new ApiException(ErrorCode.ACCESS_TOKEN_NOT_EXSITED);
         }
+        log.info("Đang tạo access token mới dựa trên refresh token đang có: [{}]", refreshToken);
         String newAccessToken = authService.refreshAccessToken(refreshToken);
-        authService.createCookie(newAccessToken, response, "/");
-        return ResponseEntity.ok("Đã tạo 1 refresh token");
+        authService.createCookie(newAccessToken, response);
+        log.info("Đã tạo 1 access token!");
+        return ResponseEntity.ok("Đã tạo 1 access token");
     }
 
 
