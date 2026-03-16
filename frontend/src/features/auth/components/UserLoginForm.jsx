@@ -6,7 +6,6 @@ import {
 import { MailOutlined, LockOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
 import { loginThunk } from '../store/authSlice';
-import './UserLoginForm.css';
 
 const { Title, Text } = Typography;
 

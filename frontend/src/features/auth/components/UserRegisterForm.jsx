@@ -7,7 +7,6 @@ import { UserOutlined, MailOutlined, LockOutlined } from '@ant-design/icons';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, Link } from 'react-router-dom';
 import { registerUser } from '../store/authSlice';
-import './UserRegisterForm.css';
 
 const { Title, Text } = Typography;
 
@@ -160,12 +159,17 @@ export const UserRegisterForm = () => {
           </Form.Item>
 
           {/* Password strength bars */}
-          <div className="password-strength">
+          <div style={{ display: 'flex', gap: 6, margin: '-4px 0 4px' }}>
             {[1, 2, 3, 4].map((i) => (
               <div
                 key={i}
-                className="strength-bar"
-                style={{ backgroundColor: i <= strength ? strengthColors[strength] : '#e8e8e8' }}
+                style={{
+                  height: 4,
+                  flex: 1,
+                  borderRadius: 2,
+                  transition: 'background-color 0.3s ease',
+                  backgroundColor: i <= strength ? strengthColors[strength] : '#e8e8e8',
+                }}
               />
             ))}
           </div>

@@ -1,9 +1,0 @@
-/* Button hover animation — không thể set qua Ant Design token */
-.auth-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22) !important;
-}
-
-.auth-btn:active {
-  transform: translateY(0);
-}
