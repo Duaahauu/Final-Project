@@ -11,7 +11,7 @@ import com.rikkei.forum.modules.user.entity.Role;
 import com.rikkei.forum.modules.user.entity.User;
 import com.rikkei.forum.modules.auth.service.service.AuthService;
 import com.rikkei.forum.modules.auth.service.service.RefreshTokenService;
-import com.rikkei.forum.modules.auth.service.service.RoleService;
+import com.rikkei.forum.modules.user.service.service.RoleService;
 
 import com.rikkei.forum.modules.auth.util.PasswordStrength;
 import com.rikkei.forum.modules.user.repository.UserRepository;
@@ -66,7 +66,7 @@ public class AuthServiceImpl implements AuthService {
         String fullName = buildFullName(request.getLastName(), request.getFirstName());
 
         log.info("Đăng ký người dùng với Vai trò: ROLE_USER");
-        Role role = roleService.find("ROLE_USER");
+        Role role = roleService.findRole("ROLE_USER");
         User user = User.builder()
                 .username(request.getUsername())
                 .email(request.getEmail())
@@ -142,21 +142,21 @@ public class AuthServiceImpl implements AuthService {
     }
     // Tạo refreshToken cookie
     @Override
-    public void createCookie(String token, HttpServletResponse response, String path) {
+    public void createCookie(String token, HttpServletResponse response) {
         Cookie cookie = new Cookie("accessToken", token);
         cookie.setHttpOnly(true);
         cookie.setSecure(false);
-        cookie.setPath(path);
+        cookie.setPath("/");
         cookie.setMaxAge(7 * 24 * 60 * 60);
         response.addCookie(cookie);
     }
 
     @Override
-    public void createRefreshCookie(String token, HttpServletResponse response, String path) {
+    public void createRefreshCookie(String token, HttpServletResponse response) {
         Cookie cookie = new Cookie("refreshToken", token);
         cookie.setHttpOnly(true);
         cookie.setSecure(false);
-        cookie.setPath(path);
+        cookie.setPath("/");
         cookie.setMaxAge(30 * 24 * 60 * 60);
         response.addCookie(cookie);
     }
@@ -184,10 +184,10 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public void deleteCookie(String token, HttpServletResponse response, String path) {
+    public void deleteCookie(String token, HttpServletResponse response) {
         Cookie cookie = new Cookie("accessToken", "");
         cookie.setHttpOnly(true);
-        cookie.setPath(path);
+        cookie.setPath("/");
         cookie.setMaxAge(0);
         response.addCookie(cookie);
     }
@@ -203,7 +203,7 @@ public class AuthServiceImpl implements AuthService {
     public void logout(String accessToken, String refreshToken, HttpServletResponse response) {
         if (accessToken != null) {
             invalidTokenService.invalidate(accessToken);
-            deleteCookie(accessToken, response, "/");
+            deleteCookie(accessToken, response);
         }
         if (refreshToken != null) {
             refreshTokenService.revoke(refreshToken);

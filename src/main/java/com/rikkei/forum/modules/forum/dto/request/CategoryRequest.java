@@ -22,8 +22,4 @@ public class CategoryRequest {
     private String description;
 
     private String iconUrl;
-
-    private Boolean sortOrder;
-
-    private Boolean isActive;
 }

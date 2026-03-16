@@ -28,15 +28,18 @@ public class SecurityConfig {
     // ─── Các endpoint PUBLIC (không cần token) ─────────────────────────────
     private static final String[] PUBLIC_URLS = {
             // Auth
-            "/auth/register",
-            "/auth/login",
-            "/auth/logout",
+            "/auth/**",
+            // Admin login
+            "/admin/login",
             // Swagger / OpenAPI
             "/swagger-ui/**",
             "/v3/api-docs/**",
 
-            //Admin Login//
-            "/admin/login",
+            // sub-forums
+            "/sub-forums/",
+
+            // posts
+            "/posts/"
 
     };
 
@@ -60,14 +63,6 @@ public class SecurityConfig {
                 // Phân quyền endpoint
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(PUBLIC_URLS).permitAll()
-                        .requestMatchers(HttpMethod.GET, "/users/{id}/profile").permitAll()
-
-                        // Chỉ ADMIN
-                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                        // MODERATOR hoặc ADMIN
-                        .requestMatchers("/moderator/**").hasAnyRole("MODERATOR", "ADMIN")
-
-                        // Còn lại phải xác thực
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex

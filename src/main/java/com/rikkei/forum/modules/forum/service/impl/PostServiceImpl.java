@@ -9,7 +9,7 @@ import com.rikkei.forum.modules.forum.model.entity.Post;
 import com.rikkei.forum.modules.forum.model.entity.SubForum;
 import com.rikkei.forum.modules.forum.repository.PostRepository;
 import com.rikkei.forum.modules.forum.repository.SubForumRepository;
-import com.rikkei.forum.modules.forum.service.IPostService;
+import com.rikkei.forum.modules.forum.service.service.IPostService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -30,8 +30,9 @@ public class PostServiceImpl implements IPostService {
     @Override
     @Transactional(readOnly = true)
     public List<PostResponse> getAllPosts() {
+        log.info("Đang lấy dữ liệu của tất cả Bài đăng.");
         List<Post> posts = postRepository.findAllActivePosts();
-        log.info("=== getAllPosts: found {} posts ===", posts.size());
+        log.info("Đã truy xuất {} bài đăng", posts.size());
         return posts.stream()
                 .map(this::toResponse)
                 .collect(Collectors.toList());
@@ -40,19 +41,27 @@ public class PostServiceImpl implements IPostService {
     @Override
     @Transactional(readOnly = true)
     public List<PostResponse> getPostsBySubForumId(Long subForumId) {
-        return postRepository.findActivePostsBySubForumId(subForumId)
+        log.info("Đang lấy danh sách bài đăng theo chuyên mục con: subForumId={}", subForumId);
+        List<PostResponse> responses = postRepository.findActivePostsBySubForumId(subForumId)
                 .stream()
                 .map(this::toResponse)
-                .collect(Collectors.toList());
+                .toList();
+        log.info("Đã lấy {} bài đăng theo chuyên mục con: subForumId={}", responses.size(), subForumId);
+        return responses;
     }
 
     @Override
     @Transactional(readOnly = true)
     public PostResponse getPostById(Long id) {
+        log.info("Đang lấy bài đăng theo id={}", id);
         Post post = postRepository.findByIdWithSubForum(id)
-                .orElseThrow(() -> new ApiException(ErrorCode.FORUM_POST_NOT_FOUND));
+                .orElseThrow(() -> {
+                    log.warn("Không tìm thấy bài đăng theo id={}", id);
+                    return new ApiException(ErrorCode.FORUM_POST_NOT_FOUND);
+                });
         if (post.getDeletedAt() != null) {
-            throw new ApiException(ErrorCode.FORUM_POST_NOT_FOUND);
+            log.warn("Bài đăng đã bị xóa: id={}, deletedAt={}", id, post.getDeletedAt());
+            throw new ApiException(ErrorCode.FORUM_POST_DELETED);
         }
         return toResponse(post);
     }
@@ -60,22 +69,23 @@ public class PostServiceImpl implements IPostService {
     @Override
     @Transactional
     public PostResponse createPost(PostRequest request) {
-        log.info("=== createPost START === subForumId={}, authorId={}, title={}",
+        log.info("Đang tạo bài đăng: subForumId={}, authorId={}, title={}",
                 request.getSubForumId(), request.getAuthorId(), request.getTitle());
 
         SubForum subForum = subForumRepository.findById(request.getSubForumId())
                 .orElseThrow(() -> {
-                    log.error("=== SubForum NOT FOUND with id={} ===", request.getSubForumId());
+                    log.warn("Tạo bài đăng thất bại do không tìm thấy chuyên mục con: subForumId={}", request.getSubForumId());
                     return new ApiException(ErrorCode.FORUM_SUBFORUM_NOT_FOUND);
                 });
 
-        log.info("=== Found SubForum: id={}, name={} ===", subForum.getId(), subForum.getName());
+        log.info("Đã tìm thấy chuyên mục con: id={}, name={}", subForum.getId(), subForum.getName());
 
         PostStatus status = PostStatus.PENDING;
         if (request.getStatus() != null && !request.getStatus().isBlank()) {
             try {
                 status = PostStatus.valueOf(request.getStatus().toUpperCase());
             } catch (IllegalArgumentException e) {
+                log.warn("Tạo bài đăng thất bại do trạng thái không hợp lệ: {}", request.getStatus());
                 throw new ApiException(ErrorCode.FORUM_POST_INVALID_STATUS);
             }
         }
@@ -88,9 +98,8 @@ public class PostServiceImpl implements IPostService {
                 .status(status)
                 .build();
 
-        log.info("=== Before save ===");
         post = postRepository.save(post);
-        log.info("=== After save: post id={} ===", post.getId());
+        log.info("Đã tạo bài đăng thành công: id={}", post.getId());
 
         return toResponse(post);
     }
@@ -98,10 +107,14 @@ public class PostServiceImpl implements IPostService {
     @Override
     @Transactional
     public void deletePost(Long id) {
-        Post post = postRepository.findById(id)
-                .orElseThrow(() -> new ApiException(ErrorCode.FORUM_POST_NOT_FOUND));
+        log.info("Đang xóa mềm bài đăng: id={}", id);
+        Post post = postRepository.findById(id).orElseThrow(() -> {
+            log.warn("Xóa mềm bài đăng thất bại do không tìm thấy: id={}", id);
+            return new ApiException(ErrorCode.FORUM_POST_NOT_FOUND);
+        });
         post.setDeletedAt(LocalDateTime.now());
         postRepository.save(post);
+        log.info("Đã xóa mềm bài đăng thành công: id={}", id);
     }
 
     private PostResponse toResponse(Post post) {

@@ -2,7 +2,7 @@ package com.rikkei.forum.modules.forum.controller;
 
 import com.rikkei.forum.modules.forum.dto.request.PostRequest;
 import com.rikkei.forum.modules.forum.dto.response.PostResponse;
-import com.rikkei.forum.modules.forum.service.IPostService;
+import com.rikkei.forum.modules.forum.service.service.IPostService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

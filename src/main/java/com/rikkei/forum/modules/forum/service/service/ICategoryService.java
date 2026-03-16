@@ -1,4 +1,4 @@
-package com.rikkei.forum.modules.forum.service;
+package com.rikkei.forum.modules.forum.service.service;
 
 import com.rikkei.forum.modules.forum.dto.request.CategoryRequest;
 import com.rikkei.forum.modules.forum.dto.response.CategoryResponse;

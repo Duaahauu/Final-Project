@@ -8,7 +8,6 @@ import com.rikkei.forum.modules.auth.dto.request.LoginRequest;
 import com.rikkei.forum.modules.auth.dto.response.LoginResponse;
 import com.rikkei.forum.modules.auth.service.service.AuthService;
 import com.rikkei.forum.modules.auth.service.service.RefreshTokenService;
-import com.rikkei.forum.modules.auth.service.service.RoleService;
 import com.rikkei.forum.modules.user.entity.Role;
 import com.rikkei.forum.modules.user.entity.User;
 import com.rikkei.forum.modules.user.repository.UserRepository;
@@ -43,19 +42,18 @@ public class AdminServiceImpl implements AdminService {
         return userRepository.findAll();
     }
 
-
-
     @Override
     public LoginResponse login(LoginRequest request, String ipAddress, String deviceInfo) {
+        log.info("Quản trị viên đang đăng nhập: {}", request.getEmail());
         User user = userRepository
                 .findByEmail(request.getEmail())
                 .orElseThrow(() -> {
-                    log.warn("Người dùng: {} đăng nhập sai email", request.getEmail());
+                    log.warn("Quản trị viên: {} đăng nhập sai email", request.getEmail());
                     return new ApiException(ErrorCode.INVALID_CREDENTIALS);
                 });
 
         if (!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
-            log.warn("Người dùng: {} đăng nhập sai mật khẩu", request.getEmail());
+            log.warn("Quản trị viên: {} đăng nhập sai mật khẩu", request.getEmail());
             throw new ApiException(ErrorCode.INVALID_CREDENTIALS);
         }
 
@@ -65,15 +63,16 @@ public class AdminServiceImpl implements AdminService {
                 .toList();
 
         if (!roles.contains("ROLE_ADMIN")) {
-            log.warn("User {} không có quyền ADMIN", request.getEmail());
+            log.warn("Người dùng {} không có quyền ADMIN", request.getEmail());
             throw new ApiException(ErrorCode.FORBIDDEN);
         }
 
-        log.info("Đang khởi tạo access token và refresh token cho người dùng: {}", request.getEmail());
+        log.info("Đang khởi tạo access token và refresh token cho Quản trị viên: {}", request.getEmail());
         String accessToken = jwtService.generateAccessToken(user.getId(), roles);
         String refreshToken = UUID.randomUUID().toString();
 
         refreshTokenService.save(user, refreshToken, ipAddress, deviceInfo);
+        log.info("Quản trị viên: {} đã đăng nhập thành công.", request.getEmail());
 
         return new LoginResponse(accessToken, refreshToken);
 
@@ -84,7 +83,7 @@ public class AdminServiceImpl implements AdminService {
     public void logout(String accessToken, String refreshToken, HttpServletResponse response) {
         if (accessToken != null) {
             invalidTokenService.invalidate(accessToken);
-            authService.deleteCookie(accessToken, response, "/admin");
+            authService.deleteCookie(accessToken, response);
         }
         if (refreshToken != null) {
             refreshTokenService.revoke(refreshToken);

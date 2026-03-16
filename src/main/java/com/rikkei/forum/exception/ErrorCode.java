@@ -95,6 +95,10 @@ public enum ErrorCode {
             HttpStatus.NOT_FOUND,
             "forum.category.not_found"
     ),
+    FORUM_CATEGORY_DELETED(
+            HttpStatus.NOT_FOUND,
+            "forum.category.not_found"
+    ),
     FORUM_CATEGORY_SLUG_EXISTS(
             HttpStatus.CONFLICT,
             "forum.category.slug_exists"
@@ -114,6 +118,10 @@ public enum ErrorCode {
     FORUM_POST_INVALID_STATUS(
             HttpStatus.BAD_REQUEST,
             "forum.post.invalid_status"
+    ),
+    FORUM_POST_DELETED(
+            HttpStatus.NOT_FOUND,
+            "forum.post_deleted"
     ),
 
     // Placeholder Error Code nếu chưa xác định được lỗi.

@@ -6,7 +6,7 @@ import com.rikkei.forum.modules.forum.dto.request.CategoryRequest;
 import com.rikkei.forum.modules.forum.dto.response.CategoryResponse;
 import com.rikkei.forum.modules.forum.model.entity.Category;
 import com.rikkei.forum.modules.forum.repository.CategoryRepository;
-import com.rikkei.forum.modules.forum.service.ICategoryService;
+import com.rikkei.forum.modules.forum.service.service.ICategoryService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -25,10 +25,13 @@ public class CategoryServiceImpl implements ICategoryService {
     @Override
     @Transactional(readOnly = true)
     public List<CategoryResponse> getAllCategories() {
-        return categoryRepository.findAllByOrderBySortOrderAsc()
+        log.info("Đang lấy danh sách tất cả danh mục");
+        List<CategoryResponse> responses = categoryRepository.findAll()
                 .stream()
                 .map(this::toResponse)
                 .collect(Collectors.toList());
+        log.info("Đã lấy {} danh mục", responses.size());
+        return responses;
     }
 
     @Override
@@ -45,29 +48,34 @@ public class CategoryServiceImpl implements ICategoryService {
     @Override
     @Transactional
     public CategoryResponse createCategory(CategoryRequest request) {
-        log.info("Tạo danh mục name={}, slug={}", request.getName(), request.getSlug());
-        if (categoryRepository.existsBySlug(request.getSlug())) throw new ApiException(ErrorCode.FORUM_CATEGORY_SLUG_EXISTS);
+        log.info("Đang tạo danh mục: name={}, slug={}", request.getName(), request.getSlug());
+        if (categoryRepository.existsBySlug(request.getSlug())) {
+            log.warn("Tạo danh mục thất bại do slug đã tồn tại: {}", request.getSlug());
+            throw new ApiException(ErrorCode.FORUM_CATEGORY_DELETED);
+        }
 
         Category category = Category.builder()
                 .name(request.getName())
                 .slug(request.getSlug())
                 .description(request.getDescription())
                 .iconUrl(request.getIconUrl())
-                .sortOrder(request.getSortOrder() != null ? request.getSortOrder() : true)
-                .isActive(request.getIsActive() != null ? request.getIsActive() : true)
                 .build();
 
         category = categoryRepository.save(category);
-        log.info("Đã tạo danh mục id={}", category.getId());
+        log.info("Đã tạo danh mục thành công: id={}", category.getId());
         return toResponse(category);
     }
 
     @Override
     @Transactional
     public void deleteCategory(Long id) {
-        log.info("Xóa danh mục id={}", id);
-        if (!categoryRepository.existsById(id)) throw new ApiException(ErrorCode.FORUM_CATEGORY_NOT_FOUND);
+        log.info("Đang xóa danh mục: id={}", id);
+        if (!categoryRepository.existsById(id)) {
+            log.warn("Xóa danh mục thất bại do không tìm thấy: id={}", id);
+            throw new ApiException(ErrorCode.FORUM_CATEGORY_NOT_FOUND);
+        }
         categoryRepository.deleteById(id);
+        log.info("Đã xóa danh mục thành công: id={}", id);
     }
 
     private CategoryResponse toResponse(Category category) {
@@ -76,9 +84,6 @@ public class CategoryServiceImpl implements ICategoryService {
                 .name(category.getName())
                 .slug(category.getSlug())
                 .description(category.getDescription())
-                .iconUrl(category.getIconUrl())
-                .sortOrder(category.getSortOrder())
-                .isActive(category.getIsActive())
                 .createdAt(category.getCreatedAt())
                 .build();
     }
