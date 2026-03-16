@@ -18,7 +18,6 @@ import {
   MobileOutlined,
   RocketOutlined,
   CloseOutlined,
-  TrophyOutlined,
   LaptopOutlined,
   BgColorsOutlined,
   SolutionOutlined,
@@ -89,11 +88,8 @@ const GuestNavbar = () => {
     <header className="sticky top-0 z-50 border-b border-[#343536] bg-[#1a1a1b]">
       <div className="flex h-14 w-full items-center gap-4 px-6">
         {/* Logo */}
-        <a href="/" className="flex flex-shrink-0 items-center gap-2 no-underline">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ff4500] text-sm font-bold text-white">
-            F
-          </div>
-          <span className="text-base font-bold text-white">Forum.io</span>
+        <a href="/" className="flex flex-shrink-0 items-center no-underline">
+          <span className="text-base font-bold text-white">Forum<span className="text-[#ff4500]">.</span>io</span>
         </a>
 
         {/* Search */}
@@ -287,11 +283,6 @@ const PostDetailModal = ({ post, onClose, onGate }) => (
           <span>{post.author}</span>
           <span>·</span>
           <span>{post.timeAgo}</span>
-          {post.badge && (
-            <span className="flex items-center gap-0.5 rounded-full bg-yellow-500/20 px-2 py-0.5 font-bold text-yellow-400">
-              <TrophyOutlined className="text-[10px]" /> {post.badge}
-            </span>
-          )}
         </div>
 
         <h3 className="m-0 mb-3 text-lg font-bold leading-snug text-white">{post.title}</h3>
@@ -353,11 +344,6 @@ const GuestPostCard = ({ post, onOpenDetail, onGate }) => (
         <span>{post.timeAgo}</span>
         <span>·</span>
         <span className="cursor-pointer hover:underline">{post.author}</span>
-        {post.badge && (
-          <span className="flex items-center gap-0.5 rounded-full bg-yellow-500/20 px-2 py-0.5 font-bold text-yellow-400">
-            <TrophyOutlined className="text-[10px]" /> {post.badge}
-          </span>
-        )}
       </div>
       <button
         onClick={onGate}

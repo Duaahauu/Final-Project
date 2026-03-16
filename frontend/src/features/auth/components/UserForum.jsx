@@ -1,5 +1,14 @@
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+  fetchPosts,
+  createPost,
+  votePost,
+  fetchSubforums,
+  createSubforum,
+  setFilter,
+} from '../store/forumSlice';
 import {
   HomeOutlined,
   SearchOutlined,
@@ -7,7 +16,6 @@ import {
   BellOutlined,
   FireOutlined,
   ClockCircleOutlined,
-  TrophyOutlined,
   FilterOutlined,
   CaretUpFilled,
   CaretDownFilled,
@@ -453,11 +461,8 @@ const Navbar = ({ onCreatePost }) => {
       <div className="flex h-14 w-full items-center gap-4 px-6">
 
         {/* Logo */}
-        <a href="/forum" className="flex flex-shrink-0 items-center gap-2 no-underline">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ff4500] text-sm font-bold text-white">
-            F
-          </div>
-          <span className="text-base font-bold text-white">Forum.io</span>
+        <a href="/forum" className="flex flex-shrink-0 items-center no-underline">
+          <span className="text-base font-bold text-white">Forum<span className="text-[#ff4500]">.</span>io</span>
         </a>
 
         {/* Search — centered with constrained width */}
@@ -660,11 +665,6 @@ const PostDetailModal = ({ post, onClose }) => {
             <span className="rounded-full bg-[#2d2d2e] px-1.5 py-0.5 text-[#d7dadc]">{post.karma}</span>
             <span>·</span>
             <span>{post.timeAgo}</span>
-            {post.badge && (
-              <span className="flex items-center gap-0.5 rounded-full bg-yellow-500/20 px-2 py-0.5 font-bold text-yellow-400">
-                <TrophyOutlined className="text-[10px]" /> {post.badge}
-              </span>
-            )}
           </div>
 
           {/* Title */}
@@ -760,11 +760,6 @@ const PostCard = ({ post: initialPost, onOpen }) => {
           <span>{initialPost.timeAgo}</span>
           <span>·</span>
           <span className="cursor-pointer hover:underline">{initialPost.author}</span>
-          {initialPost.badge && (
-            <span className="flex items-center gap-0.5 rounded-full bg-yellow-500/20 px-2 py-0.5 font-bold text-yellow-400">
-              <TrophyOutlined className="text-[10px]" /> {initialPost.badge}
-            </span>
-          )}
         </div>
         <button className="rounded-full border border-[#818384] px-3.5 py-1 text-xs font-bold text-[#d7dadc] hover:border-white hover:text-white">
           Tham gia
@@ -842,13 +837,52 @@ const FILTER_TABS = [
 ];
 
 export const UserForum = () => {
-  const [activeTab, setActiveTab] = useState('hot');
+  const dispatch = useDispatch();
+  const { posts: reduxPosts, subforums, activeFilter, loading, submitting } =
+    useSelector((state) => state.forum);
+
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showSubforumModal, setShowSubforumModal] = useState(false);
   const [selectedPost, setSelectedPost] = useState(null);
-  const [posts, setPosts] = useState(POSTS);
-  const [communities, setCommunities] = useState(COMMUNITIES);
   const [defaultCommunity, setDefaultCommunity] = useState(null);
+
+  // Dùng dữ liệu từ Redux nếu có, fallback về mock data khi API chưa sẵn sàng
+  const posts = reduxPosts.length > 0 ? reduxPosts : POSTS;
+  const communities = subforums.length > 0 ? subforums : COMMUNITIES;
+
+  // Load dữ liệu khi mount
+  useEffect(() => {
+    dispatch(fetchPosts(activeFilter));
+    dispatch(fetchSubforums());
+  }, [dispatch, activeFilter]);
+
+  const handleFilterChange = (key) => {
+    dispatch(setFilter(key));
+  };
+
+  const handleCreatePost = async (postData) => {
+    try {
+      await dispatch(createPost(postData)).unwrap();
+      setShowCreateModal(false);
+      setDefaultCommunity(null);
+    } catch {
+      // lỗi đã được lưu vào state.forum.error
+    }
+  };
+
+  const handleCreateSubforum = async (subData) => {
+    try {
+      await dispatch(createSubforum(subData)).unwrap();
+      setDefaultCommunity(`f/${subData.name}`);
+      setShowSubforumModal(false);
+    } catch {
+      // lỗi đã được lưu vào state.forum.error
+    }
+  };
+
+  const handleVote = (id, voteType) => {
+    dispatch(votePost({ id, voteType }));
+  };
 
   return (
     <div className="min-h-screen bg-[#1a1a1b]">
@@ -862,9 +896,9 @@ export const UserForum = () => {
             {FILTER_TABS.map(({ key, icon, label }) => (
               <button
                 key={key}
-                onClick={() => setActiveTab(key)}
+                onClick={() => handleFilterChange(key)}
                 className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-bold transition-colors ${
-                  activeTab === key
+                  activeFilter === key
                     ? 'bg-white text-[#1a1a1b]'
                     : 'text-[#818384] hover:bg-[#2d2d2e] hover:text-[#d7dadc]'
                 }`}
@@ -877,11 +911,24 @@ export const UserForum = () => {
             </button>
           </div>
 
-          <div className="flex flex-col gap-2">
-            {posts.map(post => (
-              <PostCard key={post.id} post={post} onOpen={() => setSelectedPost(post)} />
-            ))}
-          </div>
+          {loading ? (
+            <div className="flex flex-col gap-2">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="h-36 animate-pulse rounded-xl bg-[#1e1e1f]" />
+              ))}
+            </div>
+          ) : (
+            <div className="flex flex-col gap-2">
+              {posts.map(post => (
+                <PostCard
+                  key={post.id}
+                  post={post}
+                  onOpen={() => setSelectedPost(post)}
+                  onVote={handleVote}
+                />
+              ))}
+            </div>
+          )}
         </main>
 
         <RightSidebar />
@@ -892,18 +939,16 @@ export const UserForum = () => {
           onClose={() => { setShowCreateModal(false); setDefaultCommunity(null); }}
           onOpenCreateSubforum={() => setShowSubforumModal(true)}
           communities={communities}
-          onSubmit={post => { setPosts(prev => [post, ...prev]); setShowCreateModal(false); setDefaultCommunity(null); }}
+          onSubmit={handleCreatePost}
           defaultCommunity={defaultCommunity}
+          submitting={submitting}
         />
       )}
       {showSubforumModal && (
         <CreateSubforumModal
           onClose={() => setShowSubforumModal(false)}
-          onSubmit={sub => {
-            setCommunities(prev => [...prev, sub]);
-            setDefaultCommunity(sub.label);
-            setShowSubforumModal(false);
-          }}
+          onSubmit={handleCreateSubforum}
+          submitting={submitting}
         />
       )}
       {selectedPost && <PostDetailModal post={selectedPost} onClose={() => setSelectedPost(null)} />}

@@ -3,7 +3,7 @@ import {
   Form, Input, Button, Typography, Alert,
   ConfigProvider, Card,
 } from 'antd';
-import { MailOutlined, LockOutlined } from '@ant-design/icons';
+import { MailOutlined, LockOutlined, ArrowLeftOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
 import { loginThunk } from '../store/authSlice';
 
@@ -116,6 +116,11 @@ export const UserLoginForm = () => {
             Chưa có tài khoản?{' '}
             <Link to="/register" style={{ color: '#e84a1a', fontWeight: 600, textDecoration: 'none' }}>
               Đăng ký ngay
+            </Link>
+          </Text>
+          <Text style={{ display: 'block', textAlign: 'center', marginTop: 10, fontSize: 13 }}>
+            <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 5, color: '#8c8c8c', textDecoration: 'none' }}>
+              <ArrowLeftOutlined /> Quay lại trang chủ
             </Link>
           </Text>
         </Form>
