@@ -43,10 +43,7 @@ public class AdminServiceImpl implements AdminService {
         return userRepository.findAll();
     }
 
-    @Override
-    public User create(User user) {
-        return adminRepository.save(user);
-    }
+
 
     @Override
     public LoginResponse login(LoginRequest request, String ipAddress, String deviceInfo) {

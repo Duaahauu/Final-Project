@@ -13,7 +13,7 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/forum_db # mọi người đặt tên db là forum_db để thống nhất luôn nhé
     username: root
-    password: Pubgmobilebc123@
+    password:
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:

@@ -18,7 +18,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@PreAuthorize("hasRole('ADMIN')")
 @RestController
 @RequestMapping("/admin")
 
@@ -28,19 +27,13 @@ public class AdminController {
     private final AdminService adminService;
     private final AuthService authService;
 
-
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/users")
     public ResponseEntity<List<UserResponse>> getAllUsers() {
         List<UserResponse> users = adminService.getAllUsers().stream()
                 .map(UserResponse::new)
                 .collect(Collectors.toList());
         return ResponseEntity.ok(users);
-    }
-
-    @PostMapping("/users")
-    public ResponseEntity<UserResponse> createUser(@RequestBody User user) {
-        User createdUser = adminService.create(user);
-        return ResponseEntity.status(HttpStatus.CREATED).body(new UserResponse(createdUser));
     }
 
     @PostMapping("/login")
@@ -52,8 +45,8 @@ public class AdminController {
         String deviceInfo = servletRequest.getHeader("User-Agent");
 
         LoginResponse tokens = adminService.login(request, ipAddress, deviceInfo);
-        authService.createCookie(tokens.accessToken(), response, "/admin");
-        authService.createRefreshCookie(tokens.refreshToken(), response, "/admin");
+        authService.createCookie(tokens.accessToken(), response, "/");
+        authService.createRefreshCookie(tokens.refreshToken(), response, "/");
         return ResponseEntity.ok(tokens);
 
 }
