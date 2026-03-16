@@ -29,6 +29,8 @@ public class SecurityConfig {
     private static final String[] PUBLIC_URLS = {
             // Auth
             "/auth/**",
+            // Admin login
+            "/admin/login",
             // Swagger / OpenAPI
             "/swagger-ui/**",
             "/v3/api-docs/**",
