@@ -98,7 +98,7 @@ public class DebugController {
                     .name("Lập trình")
                     .slug("lap-trinh-" + System.currentTimeMillis())
                     .description("Thảo luận về lập trình")
-                    .sortOrder(true).isActive(true).build();
+                    .build();
             category = categoryRepository.save(category);
             result.put("categoryId", category.getId());
 

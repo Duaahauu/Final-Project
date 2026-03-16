@@ -26,7 +26,7 @@ public class CategoryServiceImpl implements ICategoryService {
     @Transactional(readOnly = true)
     public List<CategoryResponse> getAllCategories() {
         log.info("Đang lấy danh sách tất cả danh mục");
-        List<CategoryResponse> responses = categoryRepository.findAllByOrderBySortOrderAsc()
+        List<CategoryResponse> responses = categoryRepository.findAll()
                 .stream()
                 .map(this::toResponse)
                 .collect(Collectors.toList());
@@ -59,8 +59,6 @@ public class CategoryServiceImpl implements ICategoryService {
                 .slug(request.getSlug())
                 .description(request.getDescription())
                 .iconUrl(request.getIconUrl())
-                .sortOrder(request.getSortOrder() != null ? request.getSortOrder() : true)
-                .isActive(request.getIsActive() != null ? request.getIsActive() : true)
                 .build();
 
         category = categoryRepository.save(category);
@@ -86,9 +84,6 @@ public class CategoryServiceImpl implements ICategoryService {
                 .name(category.getName())
                 .slug(category.getSlug())
                 .description(category.getDescription())
-                .iconUrl(category.getIconUrl())
-                .sortOrder(category.getSortOrder())
-                .isActive(category.getIsActive())
                 .createdAt(category.getCreatedAt())
                 .build();
     }

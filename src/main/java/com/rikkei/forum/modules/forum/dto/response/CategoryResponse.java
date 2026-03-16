@@ -15,7 +15,5 @@ public class CategoryResponse {
     private String slug;
     private String description;
     private String iconUrl;
-    private Boolean sortOrder;
-    private Boolean isActive;
     private LocalDateTime createdAt;
 }

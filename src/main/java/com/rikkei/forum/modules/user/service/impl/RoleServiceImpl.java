@@ -55,7 +55,7 @@ public class RoleServiceImpl implements RoleService {
     @Override
     public RoleResponse create(RoleRequest request) {
         log.info("Đang khởi tạo Vai trò: {}", request.name());
-        if (roleRepository.existsByName(request.name())) {
+        if (roleRepository.existsByName("ROLE_" + request.name())) {
             log.warn("Vai trò đã tồn tại: {}", request.name());
             throw new ApiException(ErrorCode.ROLE_ALREADY_ASSIGNED);
         }

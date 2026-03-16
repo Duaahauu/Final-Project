@@ -115,8 +115,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         response.setContentType("application/json");
         response.getWriter().write("""
                 {
-                  "code": "ACCESS_TOKEN_EXPIRED",
-                  "message": "Access token expired"
+                  "code": "ACCESS_TOKEN_EXPIRED"
                 }
                 """);
     }

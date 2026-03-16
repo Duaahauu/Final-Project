@@ -844,33 +844,33 @@
 2026-03-16 07:30:32 [http-nio-8082-exec-6] [215ed05a-9414-447d-932d-184503866443] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
 2026-03-16 07:30:32 [http-nio-8082-exec-6] [215ed05a-9414-447d-932d-184503866443] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
 2026-03-16 07:30:32 [http-nio-8082-exec-6] [215ed05a-9414-447d-932d-184503866443] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=6ms
-2026-03-16 07:30:35 [http-nio-8082-exec-9] [cc201e0c-d0a8-4ada-8da5-b68d7f378972] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 07:30:35 [http-nio-8082-exec-9] [cc201e0c-d0a8-4ada-8da5-b68d7f378972] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 07:30:35 [http-nio-8082-exec-9] [cc201e0c-d0a8-4ada-8da5-b68d7f378972] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 07:30:35 [http-nio-8082-exec-9] [cc201e0c-d0a8-4ada-8da5-b68d7f378972] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 07:30:35 [http-nio-8082-exec-9] [cc201e0c-d0a8-4ada-8da5-b68d7f378972] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=23ms
-2026-03-16 07:30:35 [http-nio-8082-exec-3] [ec799c08-2f0e-4ef7-9c0c-0a6db7ce5a80] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 07:30:35 [http-nio-8082-exec-3] [ec799c08-2f0e-4ef7-9c0c-0a6db7ce5a80] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 07:30:35 [http-nio-8082-exec-3] [ec799c08-2f0e-4ef7-9c0c-0a6db7ce5a80] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 07:30:35 [http-nio-8082-exec-3] [ec799c08-2f0e-4ef7-9c0c-0a6db7ce5a80] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 07:30:35 [http-nio-8082-exec-3] [ec799c08-2f0e-4ef7-9c0c-0a6db7ce5a80] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
-2026-03-16 07:34:33 [http-nio-8082-exec-7] [c843d931-2449-45ed-9056-01bbcdd204ac] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 07:34:33 [http-nio-8082-exec-7] [c843d931-2449-45ed-9056-01bbcdd204ac] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 07:34:33 [http-nio-8082-exec-7] [c843d931-2449-45ed-9056-01bbcdd204ac] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 07:34:33 [http-nio-8082-exec-7] [c843d931-2449-45ed-9056-01bbcdd204ac] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 07:34:33 [http-nio-8082-exec-7] [c843d931-2449-45ed-9056-01bbcdd204ac] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=4ms
-2026-03-16 07:34:33 [http-nio-8082-exec-4] [fa9d504d-abe6-404b-8dcd-e5c7549a4829] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 07:34:34 [http-nio-8082-exec-4] [fa9d504d-abe6-404b-8dcd-e5c7549a4829] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 07:34:33 [http-nio-8082-exec-4] [fa9d504d-abe6-404b-8dcd-e5c7549a4829] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 07:34:34 [http-nio-8082-exec-4] [fa9d504d-abe6-404b-8dcd-e5c7549a4829] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 07:34:34 [http-nio-8082-exec-4] [fa9d504d-abe6-404b-8dcd-e5c7549a4829] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
-2026-03-16 07:37:22 [http-nio-8082-exec-5] [4f98d314-1c38-4b1a-8e14-d4681ffd2bfd] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 07:37:22 [http-nio-8082-exec-5] [4f98d314-1c38-4b1a-8e14-d4681ffd2bfd] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 07:37:22 [http-nio-8082-exec-5] [4f98d314-1c38-4b1a-8e14-d4681ffd2bfd] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 07:37:22 [http-nio-8082-exec-5] [4f98d314-1c38-4b1a-8e14-d4681ffd2bfd] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 07:37:22 [http-nio-8082-exec-5] [4f98d314-1c38-4b1a-8e14-d4681ffd2bfd] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
-2026-03-16 07:37:22 [http-nio-8082-exec-6] [1512c849-8f22-46b5-927d-43a613445944] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 07:37:22 [http-nio-8082-exec-6] [1512c849-8f22-46b5-927d-43a613445944] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 07:37:22 [http-nio-8082-exec-6] [1512c849-8f22-46b5-927d-43a613445944] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 07:37:22 [http-nio-8082-exec-6] [1512c849-8f22-46b5-927d-43a613445944] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 07:37:22 [http-nio-8082-exec-6] [1512c849-8f22-46b5-927d-43a613445944] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
 2026-03-16 07:37:30 [http-nio-8082-exec-3] [1a4908d9-36cd-48a1-bb50-2fa3ed4f6a86] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
-2026-03-16 07:37:30 [http-nio-8082-exec-9] [b75c43d0-c629-4c4a-b519-3d2f2c7a4b4d] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 07:37:30 [http-nio-8082-exec-9] [b75c43d0-c629-4c4a-b519-3d2f2c7a4b4d] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
 2026-03-16 07:37:30 [http-nio-8082-exec-3] [1a4908d9-36cd-48a1-bb50-2fa3ed4f6a86] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
-2026-03-16 07:37:30 [http-nio-8082-exec-9] [b75c43d0-c629-4c4a-b519-3d2f2c7a4b4d] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 07:37:30 [http-nio-8082-exec-9] [b75c43d0-c629-4c4a-b519-3d2f2c7a4b4d] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 07:37:30 [http-nio-8082-exec-9] [b75c43d0-c629-4c4a-b519-3d2f2c7a4b4d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
 2026-03-16 07:37:30 [http-nio-8082-exec-3] [1a4908d9-36cd-48a1-bb50-2fa3ed4f6a86] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=6ms
 2026-03-16 07:37:30 [http-nio-8082-exec-10] [461ccd22-0675-412c-a026-8502935d875c] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
-2026-03-16 07:37:30 [http-nio-8082-exec-1] [c21b2d9a-f850-4bbc-9e80-787b9011b3b2] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 07:37:30 [http-nio-8082-exec-1] [c21b2d9a-f850-4bbc-9e80-787b9011b3b2] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 07:37:30 [http-nio-8082-exec-1] [c21b2d9a-f850-4bbc-9e80-787b9011b3b2] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 07:37:30 [http-nio-8082-exec-1] [c21b2d9a-f850-4bbc-9e80-787b9011b3b2] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 07:37:30 [http-nio-8082-exec-1] [c21b2d9a-f850-4bbc-9e80-787b9011b3b2] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
 2026-03-16 07:37:30 [http-nio-8082-exec-10] [461ccd22-0675-412c-a026-8502935d875c] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
 2026-03-16 07:37:30 [http-nio-8082-exec-10] [461ccd22-0675-412c-a026-8502935d875c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=8ms
@@ -879,8 +879,8 @@
 2026-03-16 07:39:16 [http-nio-8082-exec-9] [44d3a95c-65a5-4251-b2a5-5bbb9d9b3a7b] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
 2026-03-16 07:39:16 [http-nio-8082-exec-9] [44d3a95c-65a5-4251-b2a5-5bbb9d9b3a7b] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=10ms
 2026-03-16 07:39:16 [http-nio-8082-exec-3] [a98120e6-db84-40fc-9556-618f2ab22c97] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/roles status=400 time=0ms
-2026-03-16 07:39:16 [http-nio-8082-exec-1] [e667623a-e0bc-432d-9832-77814f15e0ea] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 07:39:16 [http-nio-8082-exec-1] [e667623a-e0bc-432d-9832-77814f15e0ea] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 07:39:16 [http-nio-8082-exec-1] [e667623a-e0bc-432d-9832-77814f15e0ea] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 07:39:16 [http-nio-8082-exec-1] [e667623a-e0bc-432d-9832-77814f15e0ea] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 07:39:16 [http-nio-8082-exec-1] [e667623a-e0bc-432d-9832-77814f15e0ea] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
 2026-03-16 07:39:16 [http-nio-8082-exec-10] [2bdfedec-1355-4fdf-9024-e3cc6d53ac99] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
 2026-03-16 07:39:16 [http-nio-8082-exec-10] [2bdfedec-1355-4fdf-9024-e3cc6d53ac99] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
@@ -888,19 +888,19 @@
 2026-03-16 07:39:16 [http-nio-8082-exec-2] [8488a326-5374-4742-a95d-0a07ceaad2f4] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
 2026-03-16 07:39:16 [http-nio-8082-exec-2] [8488a326-5374-4742-a95d-0a07ceaad2f4] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
 2026-03-16 07:39:16 [http-nio-8082-exec-2] [8488a326-5374-4742-a95d-0a07ceaad2f4] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=3ms
-2026-03-16 07:39:17 [http-nio-8082-exec-4] [3417b71f-eafb-42ad-9786-d3b43d8e3dc6] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 07:39:17 [http-nio-8082-exec-4] [3417b71f-eafb-42ad-9786-d3b43d8e3dc6] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 07:39:17 [http-nio-8082-exec-4] [3417b71f-eafb-42ad-9786-d3b43d8e3dc6] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 07:39:17 [http-nio-8082-exec-4] [3417b71f-eafb-42ad-9786-d3b43d8e3dc6] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 07:39:17 [http-nio-8082-exec-4] [3417b71f-eafb-42ad-9786-d3b43d8e3dc6] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=7ms
-2026-03-16 07:39:17 [http-nio-8082-exec-7] [f109e087-2112-4986-9d22-0de699253ad1] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 07:39:17 [http-nio-8082-exec-7] [f109e087-2112-4986-9d22-0de699253ad1] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 07:39:17 [http-nio-8082-exec-7] [f109e087-2112-4986-9d22-0de699253ad1] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 07:39:17 [http-nio-8082-exec-7] [f109e087-2112-4986-9d22-0de699253ad1] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 07:39:17 [http-nio-8082-exec-7] [f109e087-2112-4986-9d22-0de699253ad1] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
 2026-03-16 07:41:52 [http-nio-8082-exec-9] [1ded3fe7-1a92-442f-96f0-ece2d658f12d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/roles status=400 time=1ms
 2026-03-16 07:41:52 [http-nio-8082-exec-3] [05dfe785-66e2-4c28-9c73-558ef2c0c572] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [ef1c3bf2-2253-4c74-89fb-18aae7e724b8]
 2026-03-16 07:41:52 [http-nio-8082-exec-3] [05dfe785-66e2-4c28-9c73-558ef2c0c572] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
 2026-03-16 07:41:52 [http-nio-8082-exec-3] [05dfe785-66e2-4c28-9c73-558ef2c0c572] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=8ms
 2026-03-16 07:41:52 [http-nio-8082-exec-1] [a35b0056-e0d0-42c6-bf65-cc41974c3fa4] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/roles status=400 time=2ms
-2026-03-16 07:41:52 [http-nio-8082-exec-10] [50cab8ec-bcd6-43d0-92d8-7d5d751e804d] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 07:41:52 [http-nio-8082-exec-10] [50cab8ec-bcd6-43d0-92d8-7d5d751e804d] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 07:41:52 [http-nio-8082-exec-10] [50cab8ec-bcd6-43d0-92d8-7d5d751e804d] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 07:41:52 [http-nio-8082-exec-10] [50cab8ec-bcd6-43d0-92d8-7d5d751e804d] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 07:41:52 [http-nio-8082-exec-10] [50cab8ec-bcd6-43d0-92d8-7d5d751e804d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
 2026-03-16 07:41:52 [http-nio-8082-exec-2] [6341bcef-f330-4ed8-bf2d-78a62b7f5d63] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
 2026-03-16 07:41:52 [http-nio-8082-exec-2] [6341bcef-f330-4ed8-bf2d-78a62b7f5d63] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
@@ -908,20 +908,20 @@
 2026-03-16 07:41:52 [http-nio-8082-exec-4] [f5c8007f-3943-4ebf-891a-b86677365da2] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
 2026-03-16 07:41:52 [http-nio-8082-exec-4] [f5c8007f-3943-4ebf-891a-b86677365da2] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
 2026-03-16 07:41:52 [http-nio-8082-exec-4] [f5c8007f-3943-4ebf-891a-b86677365da2] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=6ms
-2026-03-16 07:42:00 [http-nio-8082-exec-7] [0e472caf-0765-45c4-8d00-5305b0e6fae2] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 07:42:00 [http-nio-8082-exec-7] [0e472caf-0765-45c4-8d00-5305b0e6fae2] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 07:42:00 [http-nio-8082-exec-7] [0e472caf-0765-45c4-8d00-5305b0e6fae2] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 07:42:00 [http-nio-8082-exec-7] [0e472caf-0765-45c4-8d00-5305b0e6fae2] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 07:42:00 [http-nio-8082-exec-7] [0e472caf-0765-45c4-8d00-5305b0e6fae2] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
-2026-03-16 07:42:00 [http-nio-8082-exec-8] [caa0ecd1-410e-4c4a-9a93-4711e401cf0d] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 07:42:00 [http-nio-8082-exec-8] [caa0ecd1-410e-4c4a-9a93-4711e401cf0d] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 07:42:00 [http-nio-8082-exec-8] [caa0ecd1-410e-4c4a-9a93-4711e401cf0d] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 07:42:00 [http-nio-8082-exec-8] [caa0ecd1-410e-4c4a-9a93-4711e401cf0d] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 07:42:00 [http-nio-8082-exec-8] [caa0ecd1-410e-4c4a-9a93-4711e401cf0d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
-2026-03-16 07:44:17 [http-nio-8082-exec-9] [90ebf76b-faae-4491-9dcc-59e4bea2f918] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 07:44:17 [http-nio-8082-exec-9] [90ebf76b-faae-4491-9dcc-59e4bea2f918] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 07:44:17 [http-nio-8082-exec-9] [90ebf76b-faae-4491-9dcc-59e4bea2f918] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 07:44:17 [http-nio-8082-exec-9] [90ebf76b-faae-4491-9dcc-59e4bea2f918] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 07:44:17 [http-nio-8082-exec-9] [90ebf76b-faae-4491-9dcc-59e4bea2f918] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=4ms
 2026-03-16 07:44:17 [http-nio-8082-exec-3] [4b28dbcd-1a46-4896-9688-98a7348449d0] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
 2026-03-16 07:44:17 [http-nio-8082-exec-3] [4b28dbcd-1a46-4896-9688-98a7348449d0] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
 2026-03-16 07:44:17 [http-nio-8082-exec-3] [4b28dbcd-1a46-4896-9688-98a7348449d0] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=5ms
-2026-03-16 07:44:17 [http-nio-8082-exec-1] [372e387c-b71b-4a18-9c0a-3bce7578f1cb] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 07:44:17 [http-nio-8082-exec-1] [372e387c-b71b-4a18-9c0a-3bce7578f1cb] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 07:44:17 [http-nio-8082-exec-1] [372e387c-b71b-4a18-9c0a-3bce7578f1cb] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 07:44:17 [http-nio-8082-exec-1] [372e387c-b71b-4a18-9c0a-3bce7578f1cb] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 07:44:17 [http-nio-8082-exec-10] [7c9ce51d-eae1-4c55-98df-c007428b6902] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
 2026-03-16 07:44:17 [http-nio-8082-exec-1] [372e387c-b71b-4a18-9c0a-3bce7578f1cb] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=4ms
 2026-03-16 07:44:17 [http-nio-8082-exec-10] [7c9ce51d-eae1-4c55-98df-c007428b6902] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
@@ -953,72 +953,547 @@
 2026-03-16 09:02:30 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
 2026-03-16 09:02:31 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
 2026-03-16 09:02:34 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 4.354 seconds (process running for 4.724)
-2026-03-16 09:07:55 [http-nio-8082-exec-1] [55e46934-b60b-4220-8254-68be40cb6e3d] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 09:07:55 [http-nio-8082-exec-1] [55e46934-b60b-4220-8254-68be40cb6e3d] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:07:55 [http-nio-8082-exec-1] [55e46934-b60b-4220-8254-68be40cb6e3d] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:07:55 [http-nio-8082-exec-1] [55e46934-b60b-4220-8254-68be40cb6e3d] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 09:07:55 [http-nio-8082-exec-1] [55e46934-b60b-4220-8254-68be40cb6e3d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=100ms
-2026-03-16 09:07:55 [http-nio-8082-exec-2] [2f26fa89-9cbc-4906-a4a0-bd88bb8e1cd3] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 09:07:55 [http-nio-8082-exec-2] [2f26fa89-9cbc-4906-a4a0-bd88bb8e1cd3] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:07:55 [http-nio-8082-exec-2] [2f26fa89-9cbc-4906-a4a0-bd88bb8e1cd3] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:07:55 [http-nio-8082-exec-2] [2f26fa89-9cbc-4906-a4a0-bd88bb8e1cd3] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 09:07:55 [http-nio-8082-exec-2] [2f26fa89-9cbc-4906-a4a0-bd88bb8e1cd3] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
-2026-03-16 09:09:07 [http-nio-8082-exec-5] [1a927665-3122-4ac9-b544-2380fed824a5] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 09:09:07 [http-nio-8082-exec-5] [1a927665-3122-4ac9-b544-2380fed824a5] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:09:07 [http-nio-8082-exec-5] [1a927665-3122-4ac9-b544-2380fed824a5] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:09:07 [http-nio-8082-exec-5] [1a927665-3122-4ac9-b544-2380fed824a5] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 09:09:07 [http-nio-8082-exec-5] [1a927665-3122-4ac9-b544-2380fed824a5] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
 2026-03-16 09:09:07 [http-nio-8082-exec-6] [08fb29f9-875b-4cda-8bca-b1006b7c950c] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
-2026-03-16 09:09:07 [http-nio-8082-exec-8] [017d6818-939e-45bf-a8b9-23f0595c1a2f] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 09:09:07 [http-nio-8082-exec-8] [017d6818-939e-45bf-a8b9-23f0595c1a2f] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:09:07 [http-nio-8082-exec-8] [017d6818-939e-45bf-a8b9-23f0595c1a2f] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:09:07 [http-nio-8082-exec-8] [017d6818-939e-45bf-a8b9-23f0595c1a2f] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 09:09:07 [http-nio-8082-exec-8] [017d6818-939e-45bf-a8b9-23f0595c1a2f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=8ms
 2026-03-16 09:09:07 [http-nio-8082-exec-6] [08fb29f9-875b-4cda-8bca-b1006b7c950c] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
 2026-03-16 09:09:07 [http-nio-8082-exec-6] [08fb29f9-875b-4cda-8bca-b1006b7c950c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=57ms
 2026-03-16 09:09:07 [http-nio-8082-exec-7] [29908693-41be-46b6-8449-59f6502ca679] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
 2026-03-16 09:09:07 [http-nio-8082-exec-7] [29908693-41be-46b6-8449-59f6502ca679] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
 2026-03-16 09:09:07 [http-nio-8082-exec-7] [29908693-41be-46b6-8449-59f6502ca679] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=12ms
-2026-03-16 09:10:08 [http-nio-8082-exec-1] [eb1a87dc-ef59-4832-bf81-4dde6c8cd942] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 09:10:08 [http-nio-8082-exec-1] [eb1a87dc-ef59-4832-bf81-4dde6c8cd942] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:10:08 [http-nio-8082-exec-1] [eb1a87dc-ef59-4832-bf81-4dde6c8cd942] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:10:08 [http-nio-8082-exec-1] [eb1a87dc-ef59-4832-bf81-4dde6c8cd942] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 09:10:08 [http-nio-8082-exec-1] [eb1a87dc-ef59-4832-bf81-4dde6c8cd942] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=8ms
-2026-03-16 09:11:04 [http-nio-8082-exec-3] [a6513af3-3505-475f-9672-148675c0439d] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:11:04 [http-nio-8082-exec-3] [a6513af3-3505-475f-9672-148675c0439d] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
 2026-03-16 09:11:04 [http-nio-8082-exec-4] [694ae4e7-24b7-4a3f-9ada-d6f6a2364a56] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
-2026-03-16 09:11:04 [http-nio-8082-exec-3] [a6513af3-3505-475f-9672-148675c0439d] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:11:04 [http-nio-8082-exec-3] [a6513af3-3505-475f-9672-148675c0439d] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 09:11:04 [http-nio-8082-exec-3] [a6513af3-3505-475f-9672-148675c0439d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=9ms
 2026-03-16 09:11:04 [http-nio-8082-exec-4] [694ae4e7-24b7-4a3f-9ada-d6f6a2364a56] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
 2026-03-16 09:11:04 [http-nio-8082-exec-4] [694ae4e7-24b7-4a3f-9ada-d6f6a2364a56] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=13ms
-2026-03-16 09:11:04 [http-nio-8082-exec-5] [25a41ddd-7ec4-41a7-8985-81952c571b9d] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 09:11:04 [http-nio-8082-exec-5] [25a41ddd-7ec4-41a7-8985-81952c571b9d] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:11:04 [http-nio-8082-exec-5] [25a41ddd-7ec4-41a7-8985-81952c571b9d] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:11:04 [http-nio-8082-exec-5] [25a41ddd-7ec4-41a7-8985-81952c571b9d] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 09:11:04 [http-nio-8082-exec-5] [25a41ddd-7ec4-41a7-8985-81952c571b9d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
 2026-03-16 09:11:04 [http-nio-8082-exec-8] [dcce4209-f4be-43d0-b974-2128995f59ea] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
 2026-03-16 09:11:04 [http-nio-8082-exec-8] [dcce4209-f4be-43d0-b974-2128995f59ea] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
 2026-03-16 09:11:04 [http-nio-8082-exec-8] [dcce4209-f4be-43d0-b974-2128995f59ea] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=10ms
-2026-03-16 09:11:24 [http-nio-8082-exec-6] [ed553da1-af3f-4b6f-a890-9b9a335292e4] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:11:24 [http-nio-8082-exec-6] [ed553da1-af3f-4b6f-a890-9b9a335292e4] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
 2026-03-16 09:11:24 [http-nio-8082-exec-7] [52c4230c-55b9-4172-a6f9-d5597f187581] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
-2026-03-16 09:11:24 [http-nio-8082-exec-6] [ed553da1-af3f-4b6f-a890-9b9a335292e4] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:11:24 [http-nio-8082-exec-6] [ed553da1-af3f-4b6f-a890-9b9a335292e4] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 09:11:24 [http-nio-8082-exec-6] [ed553da1-af3f-4b6f-a890-9b9a335292e4] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=7ms
 2026-03-16 09:11:24 [http-nio-8082-exec-7] [52c4230c-55b9-4172-a6f9-d5597f187581] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
 2026-03-16 09:11:24 [http-nio-8082-exec-7] [52c4230c-55b9-4172-a6f9-d5597f187581] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=8ms
-2026-03-16 09:11:24 [http-nio-8082-exec-9] [2f30be05-152f-4071-8d26-1981ebc70510] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 09:11:24 [http-nio-8082-exec-9] [2f30be05-152f-4071-8d26-1981ebc70510] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:11:24 [http-nio-8082-exec-9] [2f30be05-152f-4071-8d26-1981ebc70510] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:11:24 [http-nio-8082-exec-9] [2f30be05-152f-4071-8d26-1981ebc70510] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 09:11:24 [http-nio-8082-exec-10] [31fc26ac-1e39-4d4c-93c1-6ffcb56a4587] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
 2026-03-16 09:11:24 [http-nio-8082-exec-9] [2f30be05-152f-4071-8d26-1981ebc70510] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
 2026-03-16 09:11:24 [http-nio-8082-exec-10] [31fc26ac-1e39-4d4c-93c1-6ffcb56a4587] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
 2026-03-16 09:11:24 [http-nio-8082-exec-10] [31fc26ac-1e39-4d4c-93c1-6ffcb56a4587] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=9ms
 2026-03-16 09:11:34 [http-nio-8082-exec-2] [bc76785a-9625-44ec-bb80-bf52555b2a92] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
-2026-03-16 09:11:34 [http-nio-8082-exec-1] [993cdea8-4b93-44ef-9364-6f8b0c3974f4] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 09:11:34 [http-nio-8082-exec-1] [993cdea8-4b93-44ef-9364-6f8b0c3974f4] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:11:34 [http-nio-8082-exec-1] [993cdea8-4b93-44ef-9364-6f8b0c3974f4] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:11:34 [http-nio-8082-exec-1] [993cdea8-4b93-44ef-9364-6f8b0c3974f4] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 09:11:34 [http-nio-8082-exec-1] [993cdea8-4b93-44ef-9364-6f8b0c3974f4] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=8ms
 2026-03-16 09:11:34 [http-nio-8082-exec-2] [bc76785a-9625-44ec-bb80-bf52555b2a92] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
 2026-03-16 09:11:34 [http-nio-8082-exec-2] [bc76785a-9625-44ec-bb80-bf52555b2a92] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=9ms
-2026-03-16 09:11:34 [http-nio-8082-exec-2] [1c32f34d-e911-4295-9dba-f6190eb8e87a] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:11:34 [http-nio-8082-exec-2] [1c32f34d-e911-4295-9dba-f6190eb8e87a] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
 2026-03-16 09:11:34 [http-nio-8082-exec-3] [1f7c4dd3-025c-4fbd-abd3-bcba332c0111] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
-2026-03-16 09:11:34 [http-nio-8082-exec-2] [1c32f34d-e911-4295-9dba-f6190eb8e87a] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:11:34 [http-nio-8082-exec-2] [1c32f34d-e911-4295-9dba-f6190eb8e87a] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 09:11:34 [http-nio-8082-exec-2] [1c32f34d-e911-4295-9dba-f6190eb8e87a] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
 2026-03-16 09:11:34 [http-nio-8082-exec-3] [1f7c4dd3-025c-4fbd-abd3-bcba332c0111] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
 2026-03-16 09:11:34 [http-nio-8082-exec-3] [1f7c4dd3-025c-4fbd-abd3-bcba332c0111] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=7ms
 2026-03-16 09:12:03 [http-nio-8082-exec-8] [8f5ff2a5-1f2a-4cdc-9fac-7e7d26cc3670] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
-2026-03-16 09:12:03 [http-nio-8082-exec-5] [6554c416-2fd0-4920-8ec2-eac71557023e] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
-2026-03-16 09:12:03 [http-nio-8082-exec-5] [6554c416-2fd0-4920-8ec2-eac71557023e] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:12:03 [http-nio-8082-exec-5] [6554c416-2fd0-4920-8ec2-eac71557023e] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:12:03 [http-nio-8082-exec-5] [6554c416-2fd0-4920-8ec2-eac71557023e] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 09:12:03 [http-nio-8082-exec-5] [6554c416-2fd0-4920-8ec2-eac71557023e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=7ms
 2026-03-16 09:12:03 [http-nio-8082-exec-8] [8f5ff2a5-1f2a-4cdc-9fac-7e7d26cc3670] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
 2026-03-16 09:12:03 [http-nio-8082-exec-8] [8f5ff2a5-1f2a-4cdc-9fac-7e7d26cc3670] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=10ms
-2026-03-16 09:12:03 [http-nio-8082-exec-5] [5bc3e125-f14c-4e1f-a2bf-56092e73a479] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:12:03 [http-nio-8082-exec-5] [5bc3e125-f14c-4e1f-a2bf-56092e73a479] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
 2026-03-16 09:12:03 [http-nio-8082-exec-8] [1e35f6b1-a22c-45b4-88fb-b64b5c515972] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
-2026-03-16 09:12:03 [http-nio-8082-exec-5] [5bc3e125-f14c-4e1f-a2bf-56092e73a479] INFO  com.rikkei.forum.modules.auth.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:12:03 [http-nio-8082-exec-5] [5bc3e125-f14c-4e1f-a2bf-56092e73a479] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
 2026-03-16 09:12:03 [http-nio-8082-exec-5] [5bc3e125-f14c-4e1f-a2bf-56092e73a479] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=7ms
 2026-03-16 09:12:03 [http-nio-8082-exec-8] [1e35f6b1-a22c-45b4-88fb-b64b5c515972] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
 2026-03-16 09:12:03 [http-nio-8082-exec-8] [1e35f6b1-a22c-45b4-88fb-b64b5c515972] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=7ms
+2026-03-16 09:24:49 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 29732 (G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT\build\classes\java\main started by AD in G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT)
+2026-03-16 09:24:49 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-16 09:24:50 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-16 09:24:53 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 4.137 seconds (process running for 4.481)
+2026-03-16 09:25:06 [http-nio-8082-exec-3] [d1bd8299-dd81-48d3-82b7-0450d107fab9] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/ROLE_ADMIN status=403 time=65ms
+2026-03-16 09:25:06 [http-nio-8082-exec-4] [71f4f872-21a5-4113-992d-4fc9af810d2f] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:25:06 [http-nio-8082-exec-4] [71f4f872-21a5-4113-992d-4fc9af810d2f] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:25:06 [http-nio-8082-exec-4] [71f4f872-21a5-4113-992d-4fc9af810d2f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=41ms
+2026-03-16 09:25:11 [http-nio-8082-exec-5] [762f9b20-3059-45c4-9647-54384ed9074d] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:25:11 [http-nio-8082-exec-6] [df94c25b-b62a-412f-ae15-700922e57dc7] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 09:25:11 [http-nio-8082-exec-5] [762f9b20-3059-45c4-9647-54384ed9074d] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:25:11 [http-nio-8082-exec-5] [762f9b20-3059-45c4-9647-54384ed9074d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=7ms
+2026-03-16 09:25:11 [http-nio-8082-exec-7] [f85fab94-2158-48c6-b063-da34bfe882fb] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:25:11 [http-nio-8082-exec-7] [f85fab94-2158-48c6-b063-da34bfe882fb] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:25:11 [http-nio-8082-exec-7] [f85fab94-2158-48c6-b063-da34bfe882fb] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=8ms
+2026-03-16 09:25:11 [http-nio-8082-exec-6] [df94c25b-b62a-412f-ae15-700922e57dc7] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 09:25:11 [http-nio-8082-exec-6] [df94c25b-b62a-412f-ae15-700922e57dc7] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=54ms
+2026-03-16 09:25:11 [http-nio-8082-exec-2] [79413dd8-c9f8-4247-bda3-31946487bf95] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 09:25:11 [http-nio-8082-exec-2] [79413dd8-c9f8-4247-bda3-31946487bf95] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 09:25:11 [http-nio-8082-exec-2] [79413dd8-c9f8-4247-bda3-31946487bf95] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=10ms
+2026-03-16 09:33:27 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 12532 (G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT\build\classes\java\main started by AD in G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT)
+2026-03-16 09:33:27 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-16 09:33:28 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-16 09:33:31 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 3.998 seconds (process running for 4.34)
+2026-03-16 09:34:05 [http-nio-8082-exec-1] [cbdec719-c09f-46b6-8f93-0ab463ea7cd0] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:34:05 [http-nio-8082-exec-1] [cbdec719-c09f-46b6-8f93-0ab463ea7cd0] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:34:05 [http-nio-8082-exec-1] [cbdec719-c09f-46b6-8f93-0ab463ea7cd0] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=104ms
+2026-03-16 09:34:05 [http-nio-8082-exec-2] [8a56d496-b670-4cf0-9659-e23cec61b9d2] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:34:05 [http-nio-8082-exec-2] [8a56d496-b670-4cf0-9659-e23cec61b9d2] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:34:05 [http-nio-8082-exec-2] [8a56d496-b670-4cf0-9659-e23cec61b9d2] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
+2026-03-16 09:34:08 [http-nio-8082-exec-5] [58ad065c-1829-4fee-8498-a0a37a7f0ea5] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/ROLE_MODERATOR status=403 time=23ms
+2026-03-16 09:34:08 [http-nio-8082-exec-3] [dce48772-3ac5-40fa-9133-840e03dd77b5] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:34:08 [http-nio-8082-exec-3] [dce48772-3ac5-40fa-9133-840e03dd77b5] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:34:08 [http-nio-8082-exec-3] [dce48772-3ac5-40fa-9133-840e03dd77b5] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=7ms
+2026-03-16 09:35:33 [http-nio-8082-exec-10] [b1e2d6f5-c69a-48b7-b838-e7899c81d2c9] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.html status=200 time=12ms
+2026-03-16 09:35:33 [http-nio-8082-exec-1] [e1ae71af-199b-4d48-b744-dbf7b687b100] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.css status=200 time=1ms
+2026-03-16 09:35:33 [http-nio-8082-exec-4] [6e29dc6b-b9b6-4778-aa16-e333221812b1] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui.css status=200 time=5ms
+2026-03-16 09:35:33 [http-nio-8082-exec-7] [a0ba067d-c6f5-46b9-bb49-6dd9a94142a3] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-standalone-preset.js status=200 time=6ms
+2026-03-16 09:35:33 [http-nio-8082-exec-5] [698e1539-4e73-41b2-aae4-2a53e1dd7d13] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-initializer.js status=200 time=13ms
+2026-03-16 09:35:33 [http-nio-8082-exec-2] [e2a38e71-b938-46d2-ad6e-468811b7be42] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-bundle.js status=200 time=13ms
+2026-03-16 09:35:34 [http-nio-8082-exec-6] [077d709c-be1f-4088-acb4-9433a65642b7] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/favicon-32x32.png status=200 time=1ms
+2026-03-16 09:35:34 [http-nio-8082-exec-3] [a3b7eec0-c1c4-4361-8a97-48e698b6e756] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs/swagger-config status=200 time=4ms
+2026-03-16 09:35:34 [http-nio-8082-exec-8] [eb5461ac-7b73-4a85-a212-3839cda08139] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs status=200 time=328ms
+2026-03-16 09:36:07 [http-nio-8082-exec-9] [438f1fe8-8a23-4edd-bb77-cdb7cf2ed370] INFO  com.rikkei.forum.modules.admin.service.impl.AdminServiceImpl - Quản trị viên đang đăng nhập: admin_test2@forum.vn
+2026-03-16 09:36:07 [http-nio-8082-exec-9] [438f1fe8-8a23-4edd-bb77-cdb7cf2ed370] INFO  com.rikkei.forum.modules.admin.service.impl.AdminServiceImpl - Đang khởi tạo access token và refresh token cho Quản trị viên: admin_test2@forum.vn
+2026-03-16 09:36:07 [http-nio-8082-exec-9] [438f1fe8-8a23-4edd-bb77-cdb7cf2ed370] INFO  com.rikkei.forum.modules.admin.service.impl.AdminServiceImpl - Quản trị viên: admin_test2@forum.vn đã đăng nhập thành công.
+2026-03-16 09:36:07 [http-nio-8082-exec-9] [438f1fe8-8a23-4edd-bb77-cdb7cf2ed370] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/login status=200 time=189ms
+2026-03-16 09:36:26 [http-nio-8082-exec-10] [5185cc18-7c34-4788-82fd-fecefc78a5d4] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/ROLE_ADMIN status=403 time=4ms
+2026-03-16 09:46:43 [http-nio-8082-exec-6] [7ca150cd-a7c9-4624-8bf0-1e7845dc94b6] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:46:43 [http-nio-8082-exec-6] [7ca150cd-a7c9-4624-8bf0-1e7845dc94b6] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:46:43 [http-nio-8082-exec-6] [7ca150cd-a7c9-4624-8bf0-1e7845dc94b6] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=13ms
+2026-03-16 09:46:43 [http-nio-8082-exec-3] [0ddb563b-bfb8-484d-a1dc-7ef446bc2cdb] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:46:43 [http-nio-8082-exec-3] [0ddb563b-bfb8-484d-a1dc-7ef446bc2cdb] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:46:43 [http-nio-8082-exec-3] [0ddb563b-bfb8-484d-a1dc-7ef446bc2cdb] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
+2026-03-16 09:47:07 [http-nio-8082-exec-8] [fccaf56a-3b35-4277-9654-41942adc9173] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:47:07 [http-nio-8082-exec-8] [fccaf56a-3b35-4277-9654-41942adc9173] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:47:07 [http-nio-8082-exec-8] [fccaf56a-3b35-4277-9654-41942adc9173] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=11ms
+2026-03-16 09:47:07 [http-nio-8082-exec-9] [eb9b740f-5839-4d40-b130-fe5cb269cfeb] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:47:07 [http-nio-8082-exec-9] [eb9b740f-5839-4d40-b130-fe5cb269cfeb] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:47:07 [http-nio-8082-exec-9] [eb9b740f-5839-4d40-b130-fe5cb269cfeb] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
+2026-03-16 09:47:10 [http-nio-8082-exec-10] [335c6537-5eb2-4cad-8eb9-e59825af26b1] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:47:10 [http-nio-8082-exec-10] [335c6537-5eb2-4cad-8eb9-e59825af26b1] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:47:10 [http-nio-8082-exec-10] [335c6537-5eb2-4cad-8eb9-e59825af26b1] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=8ms
+2026-03-16 09:47:10 [http-nio-8082-exec-1] [3e81f6ab-8e98-4e32-ad6e-878ba4f2f6cb] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:47:10 [http-nio-8082-exec-1] [3e81f6ab-8e98-4e32-ad6e-878ba4f2f6cb] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:47:10 [http-nio-8082-exec-1] [3e81f6ab-8e98-4e32-ad6e-878ba4f2f6cb] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
+2026-03-16 09:47:13 [http-nio-8082-exec-5] [941c3204-068e-455e-bc7f-003667f23d03] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:47:13 [http-nio-8082-exec-5] [941c3204-068e-455e-bc7f-003667f23d03] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:47:13 [http-nio-8082-exec-5] [941c3204-068e-455e-bc7f-003667f23d03] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
+2026-03-16 09:47:13 [http-nio-8082-exec-4] [55c9596a-d096-4b8b-afed-e57b56dc3143] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 09:47:13 [http-nio-8082-exec-4] [55c9596a-d096-4b8b-afed-e57b56dc3143] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 09:47:13 [http-nio-8082-exec-4] [55c9596a-d096-4b8b-afed-e57b56dc3143] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
+2026-03-16 10:04:39 [http-nio-8082-exec-6] [7c83027f-e9b6-49b1-bea8-4ff290371565] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:04:39 [http-nio-8082-exec-6] [7c83027f-e9b6-49b1-bea8-4ff290371565] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:04:39 [http-nio-8082-exec-6] [7c83027f-e9b6-49b1-bea8-4ff290371565] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=9ms
+2026-03-16 10:04:39 [http-nio-8082-exec-3] [4699ce86-27d1-4f22-9160-39f3f6389fd0] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:04:39 [http-nio-8082-exec-3] [4699ce86-27d1-4f22-9160-39f3f6389fd0] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:04:39 [http-nio-8082-exec-3] [4699ce86-27d1-4f22-9160-39f3f6389fd0] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=7ms
+2026-03-16 10:09:16 [http-nio-8082-exec-10] [24bb15af-3355-497a-ab84-6c9c74d4eebe] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/ROLE_ADMIN status=403 time=13ms
+2026-03-16 10:09:16 [http-nio-8082-exec-1] [06d404f2-aa58-47f3-aa8a-8dfc3048b37e] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:09:16 [http-nio-8082-exec-1] [06d404f2-aa58-47f3-aa8a-8dfc3048b37e] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:09:16 [http-nio-8082-exec-1] [06d404f2-aa58-47f3-aa8a-8dfc3048b37e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=7ms
+2026-03-16 10:11:04 [http-nio-8082-exec-4] [60b46874-d802-4559-87b7-ec4730476697] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/ROLE_MODERATOR status=403 time=3ms
+2026-03-16 10:11:04 [http-nio-8082-exec-7] [055080b3-939e-4b01-bdd4-cfc0fc3d4b57] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:11:04 [http-nio-8082-exec-7] [055080b3-939e-4b01-bdd4-cfc0fc3d4b57] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:11:04 [http-nio-8082-exec-7] [055080b3-939e-4b01-bdd4-cfc0fc3d4b57] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
+2026-03-16 10:11:13 [http-nio-8082-exec-2] [f12e2220-8754-4ead-8181-778520b61acb] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:11:13 [http-nio-8082-exec-2] [f12e2220-8754-4ead-8181-778520b61acb] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:11:13 [http-nio-8082-exec-2] [f12e2220-8754-4ead-8181-778520b61acb] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=8ms
+2026-03-16 10:11:13 [http-nio-8082-exec-6] [634438e6-84b2-4b68-9a76-d4560e0e2199] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:11:13 [http-nio-8082-exec-6] [634438e6-84b2-4b68-9a76-d4560e0e2199] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:11:13 [http-nio-8082-exec-6] [634438e6-84b2-4b68-9a76-d4560e0e2199] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=8ms
+2026-03-16 10:15:44 [http-nio-8082-exec-9] [1ccf6939-ec94-4ae0-a662-6966046777dd] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:15:44 [http-nio-8082-exec-9] [1ccf6939-ec94-4ae0-a662-6966046777dd] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:15:44 [http-nio-8082-exec-9] [1ccf6939-ec94-4ae0-a662-6966046777dd] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=39ms
+2026-03-16 10:15:44 [http-nio-8082-exec-10] [7c1ca57a-a594-4aff-8c11-5d069c0c97e9] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:15:44 [http-nio-8082-exec-1] [dada4a74-805a-41f5-8b9a-710ac8b57f8f] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:15:44 [http-nio-8082-exec-1] [dada4a74-805a-41f5-8b9a-710ac8b57f8f] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:15:44 [http-nio-8082-exec-1] [dada4a74-805a-41f5-8b9a-710ac8b57f8f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
+2026-03-16 10:15:44 [http-nio-8082-exec-10] [7c1ca57a-a594-4aff-8c11-5d069c0c97e9] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:15:44 [http-nio-8082-exec-10] [7c1ca57a-a594-4aff-8c11-5d069c0c97e9] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=58ms
+2026-03-16 10:15:44 [http-nio-8082-exec-10] [fdf400ed-3aef-4caf-a21f-ea8618c0d302] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:15:44 [http-nio-8082-exec-10] [fdf400ed-3aef-4caf-a21f-ea8618c0d302] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:15:44 [http-nio-8082-exec-10] [fdf400ed-3aef-4caf-a21f-ea8618c0d302] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=9ms
+2026-03-16 10:15:52 [http-nio-8082-exec-4] [b1e9c59b-0593-4fff-ab2a-acd51e280cb7] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:15:52 [http-nio-8082-exec-7] [2fb2e8d4-b31d-43ad-9962-39c237fe1e73] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:15:52 [http-nio-8082-exec-4] [b1e9c59b-0593-4fff-ab2a-acd51e280cb7] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:15:52 [http-nio-8082-exec-4] [b1e9c59b-0593-4fff-ab2a-acd51e280cb7] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=4ms
+2026-03-16 10:15:52 [http-nio-8082-exec-7] [2fb2e8d4-b31d-43ad-9962-39c237fe1e73] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:15:52 [http-nio-8082-exec-7] [2fb2e8d4-b31d-43ad-9962-39c237fe1e73] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=8ms
+2026-03-16 10:15:52 [http-nio-8082-exec-2] [cb60c963-4134-4297-8f5e-97b63501396a] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:15:52 [http-nio-8082-exec-6] [58350390-9920-419f-9b61-6d3a8ff1d580] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:15:52 [http-nio-8082-exec-2] [cb60c963-4134-4297-8f5e-97b63501396a] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:15:52 [http-nio-8082-exec-2] [cb60c963-4134-4297-8f5e-97b63501396a] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
+2026-03-16 10:15:52 [http-nio-8082-exec-6] [58350390-9920-419f-9b61-6d3a8ff1d580] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:15:52 [http-nio-8082-exec-6] [58350390-9920-419f-9b61-6d3a8ff1d580] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=8ms
+2026-03-16 10:15:55 [http-nio-8082-exec-8] [dd87dbf0-0d51-42d5-93b3-0ad4c8d616ae] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:15:55 [http-nio-8082-exec-8] [dd87dbf0-0d51-42d5-93b3-0ad4c8d616ae] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:15:55 [http-nio-8082-exec-8] [dd87dbf0-0d51-42d5-93b3-0ad4c8d616ae] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
+2026-03-16 10:15:55 [http-nio-8082-exec-3] [77a174bd-5d02-4fe8-8aa5-3b33fc6dcbdd] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:15:55 [http-nio-8082-exec-9] [591e19e2-ae23-47e9-9360-d97e3905a8b5] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:15:55 [http-nio-8082-exec-3] [77a174bd-5d02-4fe8-8aa5-3b33fc6dcbdd] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:15:55 [http-nio-8082-exec-3] [77a174bd-5d02-4fe8-8aa5-3b33fc6dcbdd] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=6ms
+2026-03-16 10:15:55 [http-nio-8082-exec-9] [591e19e2-ae23-47e9-9360-d97e3905a8b5] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:15:55 [http-nio-8082-exec-9] [591e19e2-ae23-47e9-9360-d97e3905a8b5] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=4ms
+2026-03-16 10:15:55 [http-nio-8082-exec-1] [8d5170ac-239b-42fe-b5d3-9d693ac7c2e6] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:15:55 [http-nio-8082-exec-1] [8d5170ac-239b-42fe-b5d3-9d693ac7c2e6] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:15:55 [http-nio-8082-exec-1] [8d5170ac-239b-42fe-b5d3-9d693ac7c2e6] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=6ms
+2026-03-16 10:16:01 [http-nio-8082-exec-5] [39aa639c-bdc1-4adc-aad3-fe927121494c] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:16:01 [http-nio-8082-exec-10] [3592f121-85b2-4932-a00a-168be9bd2d96] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:16:01 [http-nio-8082-exec-5] [39aa639c-bdc1-4adc-aad3-fe927121494c] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:16:01 [http-nio-8082-exec-5] [39aa639c-bdc1-4adc-aad3-fe927121494c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=4ms
+2026-03-16 10:16:01 [http-nio-8082-exec-10] [3592f121-85b2-4932-a00a-168be9bd2d96] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:16:01 [http-nio-8082-exec-10] [3592f121-85b2-4932-a00a-168be9bd2d96] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=4ms
+2026-03-16 10:16:01 [http-nio-8082-exec-4] [a90aca2a-ece1-449d-858f-ca2e5b5ffc95] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:16:01 [http-nio-8082-exec-4] [a90aca2a-ece1-449d-858f-ca2e5b5ffc95] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:16:01 [http-nio-8082-exec-4] [a90aca2a-ece1-449d-858f-ca2e5b5ffc95] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
+2026-03-16 10:16:01 [http-nio-8082-exec-7] [0e05c0c2-3b0c-4949-a613-cfba66c66a86] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:16:01 [http-nio-8082-exec-7] [0e05c0c2-3b0c-4949-a613-cfba66c66a86] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:16:01 [http-nio-8082-exec-7] [0e05c0c2-3b0c-4949-a613-cfba66c66a86] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=8ms
+2026-03-16 10:16:03 [http-nio-8082-exec-2] [ab4160cd-ed06-451d-95fd-b586171a6b10] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:16:03 [http-nio-8082-exec-6] [6a463a2e-8edc-41a4-9c93-b4cd4c4b7258] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:16:03 [http-nio-8082-exec-2] [ab4160cd-ed06-451d-95fd-b586171a6b10] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:16:03 [http-nio-8082-exec-2] [ab4160cd-ed06-451d-95fd-b586171a6b10] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
+2026-03-16 10:16:03 [http-nio-8082-exec-6] [6a463a2e-8edc-41a4-9c93-b4cd4c4b7258] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:16:03 [http-nio-8082-exec-6] [6a463a2e-8edc-41a4-9c93-b4cd4c4b7258] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=6ms
+2026-03-16 10:16:03 [http-nio-8082-exec-8] [df5a2b0e-c5aa-414d-9fbc-73ca83da75b4] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:16:03 [http-nio-8082-exec-8] [df5a2b0e-c5aa-414d-9fbc-73ca83da75b4] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:16:03 [http-nio-8082-exec-8] [df5a2b0e-c5aa-414d-9fbc-73ca83da75b4] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=4ms
+2026-03-16 10:16:03 [http-nio-8082-exec-3] [1eb0e8e0-5c6e-41f0-a710-c3ca01107a00] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:16:03 [http-nio-8082-exec-3] [1eb0e8e0-5c6e-41f0-a710-c3ca01107a00] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:16:03 [http-nio-8082-exec-3] [1eb0e8e0-5c6e-41f0-a710-c3ca01107a00] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=5ms
+2026-03-16 10:16:04 [http-nio-8082-exec-9] [64ef0bed-39b3-4bcb-afc4-534b62a16958] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:16:04 [http-nio-8082-exec-9] [64ef0bed-39b3-4bcb-afc4-534b62a16958] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:16:04 [http-nio-8082-exec-1] [e1127b2d-db94-4c80-bc1f-cb3fea81d540] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:16:04 [http-nio-8082-exec-9] [64ef0bed-39b3-4bcb-afc4-534b62a16958] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=4ms
+2026-03-16 10:16:04 [http-nio-8082-exec-1] [e1127b2d-db94-4c80-bc1f-cb3fea81d540] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:16:04 [http-nio-8082-exec-1] [e1127b2d-db94-4c80-bc1f-cb3fea81d540] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=7ms
+2026-03-16 10:16:04 [http-nio-8082-exec-5] [e5fe4d54-7016-4a30-8bc1-f5070dd8e023] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:16:04 [http-nio-8082-exec-5] [e5fe4d54-7016-4a30-8bc1-f5070dd8e023] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:16:04 [http-nio-8082-exec-5] [e5fe4d54-7016-4a30-8bc1-f5070dd8e023] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
+2026-03-16 10:16:04 [http-nio-8082-exec-10] [5141cf93-c64f-4b2b-819d-6ff583c6cd83] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:16:04 [http-nio-8082-exec-10] [5141cf93-c64f-4b2b-819d-6ff583c6cd83] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:16:04 [http-nio-8082-exec-10] [5141cf93-c64f-4b2b-819d-6ff583c6cd83] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=5ms
+2026-03-16 10:16:47 [http-nio-8082-exec-4] [33f52ca6-1c3e-42f5-a8a5-2c14311171d7] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/ROLE_ADMIN status=403 time=2ms
+2026-03-16 10:16:50 [http-nio-8082-exec-2] [92ff3ac4-b19d-411e-ae73-7ff0a8d023a3] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/ROLE_USER status=403 time=2ms
+2026-03-16 10:17:07 [http-nio-8082-exec-3] [93938681-710c-4cbd-91f8-6f4d42a155dd] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/ROLE_MODERATOR status=403 time=2ms
+2026-03-16 10:18:56 [http-nio-8082-exec-5] [94cd7520-0c5d-44fa-8b7e-03b0e7c38d4c] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:18:56 [http-nio-8082-exec-10] [9d1159d9-98aa-4c1a-9407-7106c910b963] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:18:56 [http-nio-8082-exec-5] [94cd7520-0c5d-44fa-8b7e-03b0e7c38d4c] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:18:56 [http-nio-8082-exec-5] [94cd7520-0c5d-44fa-8b7e-03b0e7c38d4c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
+2026-03-16 10:18:56 [http-nio-8082-exec-10] [9d1159d9-98aa-4c1a-9407-7106c910b963] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:18:56 [http-nio-8082-exec-10] [9d1159d9-98aa-4c1a-9407-7106c910b963] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=6ms
+2026-03-16 10:18:56 [http-nio-8082-exec-7] [695cddcc-b0a3-45ad-a37d-087f92a2df74] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:18:56 [http-nio-8082-exec-4] [f0e8ac82-0c76-4539-9a0d-a6b02e322f6f] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:18:56 [http-nio-8082-exec-4] [f0e8ac82-0c76-4539-9a0d-a6b02e322f6f] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:18:56 [http-nio-8082-exec-4] [f0e8ac82-0c76-4539-9a0d-a6b02e322f6f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=8ms
+2026-03-16 10:18:56 [http-nio-8082-exec-7] [695cddcc-b0a3-45ad-a37d-087f92a2df74] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:18:56 [http-nio-8082-exec-7] [695cddcc-b0a3-45ad-a37d-087f92a2df74] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=12ms
+2026-03-16 10:20:00 [http-nio-8082-exec-9] [90a6bb38-0182-4901-b7d8-631b385bfb42] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/roles status=400 time=7ms
+2026-03-16 10:21:47 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 23168 (G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT\build\classes\java\main started by AD in G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT)
+2026-03-16 10:21:47 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-16 10:21:48 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-16 10:21:51 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 4.509 seconds (process running for 4.893)
+2026-03-16 10:21:54 [http-nio-8082-exec-1] [b3f545b3-cc93-462c-950e-e83bb9b3781c] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang khởi tạo Vai trò: ROLE_MANAGER
+2026-03-16 10:21:54 [http-nio-8082-exec-1] [b3f545b3-cc93-462c-950e-e83bb9b3781c] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Vai trò đã được khởi tạo: ROLE_MANAGER
+2026-03-16 10:21:55 [http-nio-8082-exec-1] [b3f545b3-cc93-462c-950e-e83bb9b3781c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/roles status=201 time=149ms
+2026-03-16 10:22:31 [http-nio-8082-exec-5] [2514ba9e-9cc8-4119-bf23-3cedb89d20a2] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:22:31 [http-nio-8082-exec-5] [2514ba9e-9cc8-4119-bf23-3cedb89d20a2] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 4
+2026-03-16 10:22:31 [http-nio-8082-exec-5] [2514ba9e-9cc8-4119-bf23-3cedb89d20a2] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=31ms
+2026-03-16 10:22:31 [http-nio-8082-exec-3] [0a08b9c2-2966-4976-b139-c34421809dcd] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:22:31 [http-nio-8082-exec-3] [0a08b9c2-2966-4976-b139-c34421809dcd] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 4
+2026-03-16 10:22:31 [http-nio-8082-exec-3] [0a08b9c2-2966-4976-b139-c34421809dcd] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
+2026-03-16 10:22:39 [http-nio-8082-exec-4] [657b6235-fd31-42b0-8783-2aff6625b580] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang xóa Vai trò: ROLE_ROLE_MANAGER
+2026-03-16 10:22:39 [http-nio-8082-exec-4] [657b6235-fd31-42b0-8783-2aff6625b580] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đã xóa Vai trò : ROLE_ROLE_MANAGER
+2026-03-16 10:22:39 [http-nio-8082-exec-4] [657b6235-fd31-42b0-8783-2aff6625b580] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/ROLE_ROLE_MANAGER status=200 time=37ms
+2026-03-16 10:22:39 [http-nio-8082-exec-2] [9c99e1af-94dc-455d-bf70-5544f9d7af58] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:22:39 [http-nio-8082-exec-2] [9c99e1af-94dc-455d-bf70-5544f9d7af58] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:22:39 [http-nio-8082-exec-2] [9c99e1af-94dc-455d-bf70-5544f9d7af58] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
+2026-03-16 10:23:03 [http-nio-8082-exec-8] [c266566c-84c1-42ea-81f5-e57706fd269f] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:23:03 [http-nio-8082-exec-7] [4a6b8f56-6c47-4968-9466-2a208ce7b06e] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:23:03 [http-nio-8082-exec-8] [c266566c-84c1-42ea-81f5-e57706fd269f] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:23:03 [http-nio-8082-exec-8] [c266566c-84c1-42ea-81f5-e57706fd269f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=7ms
+2026-03-16 10:23:03 [http-nio-8082-exec-9] [9b25d5d8-ce5f-4988-aab8-5e3aa152f81e] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:23:03 [http-nio-8082-exec-9] [9b25d5d8-ce5f-4988-aab8-5e3aa152f81e] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:23:03 [http-nio-8082-exec-9] [9b25d5d8-ce5f-4988-aab8-5e3aa152f81e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
+2026-03-16 10:23:03 [http-nio-8082-exec-7] [4a6b8f56-6c47-4968-9466-2a208ce7b06e] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:23:03 [http-nio-8082-exec-7] [4a6b8f56-6c47-4968-9466-2a208ce7b06e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=38ms
+2026-03-16 10:23:03 [http-nio-8082-exec-6] [3e487874-58b5-442f-a0e8-8180208bec51] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:23:03 [http-nio-8082-exec-6] [3e487874-58b5-442f-a0e8-8180208bec51] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:23:03 [http-nio-8082-exec-6] [3e487874-58b5-442f-a0e8-8180208bec51] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=8ms
+2026-03-16 10:23:42 [http-nio-8082-exec-5] [83eb0adb-f3f1-4577-92fc-4c5f9bce20cd] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang khởi tạo Vai trò: manager
+2026-03-16 10:23:42 [http-nio-8082-exec-5] [83eb0adb-f3f1-4577-92fc-4c5f9bce20cd] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Vai trò đã được khởi tạo: manager
+2026-03-16 10:23:42 [http-nio-8082-exec-5] [83eb0adb-f3f1-4577-92fc-4c5f9bce20cd] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/roles status=201 time=9ms
+2026-03-16 10:23:53 [http-nio-8082-exec-3] [6405c691-714c-470b-ae1e-cf853e996070] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:23:53 [http-nio-8082-exec-3] [6405c691-714c-470b-ae1e-cf853e996070] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 4
+2026-03-16 10:23:53 [http-nio-8082-exec-3] [6405c691-714c-470b-ae1e-cf853e996070] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
+2026-03-16 10:23:53 [http-nio-8082-exec-10] [b2b527a6-f23a-4b6c-b209-90ae3180aab0] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:23:53 [http-nio-8082-exec-10] [b2b527a6-f23a-4b6c-b209-90ae3180aab0] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 4
+2026-03-16 10:23:53 [http-nio-8082-exec-10] [b2b527a6-f23a-4b6c-b209-90ae3180aab0] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
+2026-03-16 10:23:59 [http-nio-8082-exec-2] [a8d07310-8f0f-4a9e-b407-0187527bfb38] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang xóa Vai trò: ROLE_manager
+2026-03-16 10:23:59 [http-nio-8082-exec-2] [a8d07310-8f0f-4a9e-b407-0187527bfb38] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đã xóa Vai trò : ROLE_manager
+2026-03-16 10:23:59 [http-nio-8082-exec-2] [a8d07310-8f0f-4a9e-b407-0187527bfb38] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/ROLE_manager status=200 time=11ms
+2026-03-16 10:23:59 [http-nio-8082-exec-8] [a19b4608-e169-406e-8682-fb967a56ab7d] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:23:59 [http-nio-8082-exec-8] [a19b4608-e169-406e-8682-fb967a56ab7d] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:23:59 [http-nio-8082-exec-8] [a19b4608-e169-406e-8682-fb967a56ab7d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
+2026-03-16 10:25:43 [http-nio-8082-exec-5] [c6da447e-f080-4f6f-bafd-797d3cad71ae] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:25:43 [http-nio-8082-exec-5] [c6da447e-f080-4f6f-bafd-797d3cad71ae] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:25:43 [http-nio-8082-exec-5] [c6da447e-f080-4f6f-bafd-797d3cad71ae] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=9ms
+2026-03-16 10:25:43 [http-nio-8082-exec-3] [b1269b9f-6ac5-4a87-b13d-629b81bd0c8f] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:25:43 [http-nio-8082-exec-3] [b1269b9f-6ac5-4a87-b13d-629b81bd0c8f] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:25:43 [http-nio-8082-exec-3] [b1269b9f-6ac5-4a87-b13d-629b81bd0c8f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=6ms
+2026-03-16 10:25:45 [http-nio-8082-exec-10] [ea17da51-0012-494c-8baa-faa959f3c2dd] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:25:45 [http-nio-8082-exec-10] [ea17da51-0012-494c-8baa-faa959f3c2dd] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:25:45 [http-nio-8082-exec-10] [ea17da51-0012-494c-8baa-faa959f3c2dd] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
+2026-03-16 10:25:45 [http-nio-8082-exec-4] [89224089-2b9a-4138-aa56-7c607d0ab39d] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:25:45 [http-nio-8082-exec-4] [89224089-2b9a-4138-aa56-7c607d0ab39d] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:25:45 [http-nio-8082-exec-4] [89224089-2b9a-4138-aa56-7c607d0ab39d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=7ms
+2026-03-16 10:25:49 [http-nio-8082-exec-2] [4da165b1-7188-435a-a822-6d92479f32c0] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang khởi tạo Vai trò: MANAGER
+2026-03-16 10:25:49 [http-nio-8082-exec-2] [4da165b1-7188-435a-a822-6d92479f32c0] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Vai trò đã được khởi tạo: MANAGER
+2026-03-16 10:25:49 [http-nio-8082-exec-2] [4da165b1-7188-435a-a822-6d92479f32c0] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/roles status=201 time=14ms
+2026-03-16 10:26:16 [http-nio-8082-exec-8] [25ee940b-ef58-47bf-bcfa-5d9d2c0ee66c] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang khởi tạo Vai trò: MANAGER
+2026-03-16 10:26:16 [http-nio-8082-exec-8] [25ee940b-ef58-47bf-bcfa-5d9d2c0ee66c] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Vai trò đã được khởi tạo: MANAGER
+2026-03-16 10:27:40 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 4628 (G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT\build\classes\java\main started by AD in G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT)
+2026-03-16 10:27:40 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-16 10:27:41 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-16 10:27:43 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 3.809 seconds (process running for 4.154)
+2026-03-16 10:27:46 [http-nio-8082-exec-2] [63b370a7-6557-44b8-b670-1cba30826552] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang khởi tạo Vai trò: MANAGER
+2026-03-16 10:27:46 [http-nio-8082-exec-2] [63b370a7-6557-44b8-b670-1cba30826552] WARN  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Vai trò đã tồn tại: MANAGER
+2026-03-16 10:27:46 [http-nio-8082-exec-2] [63b370a7-6557-44b8-b670-1cba30826552] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/roles status=409 time=107ms
+2026-03-16 10:27:58 [http-nio-8082-exec-1] [8d3d14c7-c1d3-4b8a-86ab-51925457b7ab] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:27:58 [http-nio-8082-exec-1] [8d3d14c7-c1d3-4b8a-86ab-51925457b7ab] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 4
+2026-03-16 10:27:58 [http-nio-8082-exec-1] [8d3d14c7-c1d3-4b8a-86ab-51925457b7ab] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=32ms
+2026-03-16 10:27:58 [http-nio-8082-exec-3] [4bca0c07-3ae4-4219-88cd-85f273d3843d] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:27:58 [http-nio-8082-exec-3] [4bca0c07-3ae4-4219-88cd-85f273d3843d] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 4
+2026-03-16 10:27:58 [http-nio-8082-exec-3] [4bca0c07-3ae4-4219-88cd-85f273d3843d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
+2026-03-16 10:28:00 [http-nio-8082-exec-5] [2cd9a43d-27a9-4e36-aaac-9e526326619b] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang xóa Vai trò: ROLE_MANAGER
+2026-03-16 10:28:00 [http-nio-8082-exec-5] [2cd9a43d-27a9-4e36-aaac-9e526326619b] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đã xóa Vai trò : ROLE_MANAGER
+2026-03-16 10:28:00 [http-nio-8082-exec-5] [2cd9a43d-27a9-4e36-aaac-9e526326619b] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/ROLE_MANAGER status=200 time=49ms
+2026-03-16 10:28:00 [http-nio-8082-exec-8] [5e8af86b-ce40-4879-873a-952417afc2e6] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:28:00 [http-nio-8082-exec-8] [5e8af86b-ce40-4879-873a-952417afc2e6] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:28:00 [http-nio-8082-exec-8] [5e8af86b-ce40-4879-873a-952417afc2e6] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
+2026-03-16 10:29:45 [http-nio-8082-exec-10] [38765abc-195b-4afe-9034-05f9fc1ce921] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang khởi tạo Vai trò: MANAGER
+2026-03-16 10:29:45 [http-nio-8082-exec-10] [38765abc-195b-4afe-9034-05f9fc1ce921] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Vai trò đã được khởi tạo: MANAGER
+2026-03-16 10:29:45 [http-nio-8082-exec-10] [38765abc-195b-4afe-9034-05f9fc1ce921] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/roles status=201 time=25ms
+2026-03-16 10:31:00 [http-nio-8082-exec-1] [34cb6ee0-9888-4e49-b9f1-9336e6698d2a] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:31:00 [http-nio-8082-exec-3] [b0c6077d-f344-48e2-9d39-2c9ca4786d33] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:31:00 [http-nio-8082-exec-1] [34cb6ee0-9888-4e49-b9f1-9336e6698d2a] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 4
+2026-03-16 10:31:00 [http-nio-8082-exec-1] [34cb6ee0-9888-4e49-b9f1-9336e6698d2a] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=9ms
+2026-03-16 10:31:00 [http-nio-8082-exec-4] [0d714e0a-7ef7-4db1-be9e-951630242eb8] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:31:00 [http-nio-8082-exec-4] [0d714e0a-7ef7-4db1-be9e-951630242eb8] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 4
+2026-03-16 10:31:00 [http-nio-8082-exec-4] [0d714e0a-7ef7-4db1-be9e-951630242eb8] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=7ms
+2026-03-16 10:31:00 [http-nio-8082-exec-3] [b0c6077d-f344-48e2-9d39-2c9ca4786d33] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:31:00 [http-nio-8082-exec-3] [b0c6077d-f344-48e2-9d39-2c9ca4786d33] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=60ms
+2026-03-16 10:31:00 [http-nio-8082-exec-5] [f888ed0b-e8e8-4267-8b82-a7f653afeebe] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:31:00 [http-nio-8082-exec-5] [f888ed0b-e8e8-4267-8b82-a7f653afeebe] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:31:00 [http-nio-8082-exec-5] [f888ed0b-e8e8-4267-8b82-a7f653afeebe] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=11ms
+2026-03-16 10:31:31 [http-nio-8082-exec-9] [d7221166-a841-4bcd-b9ec-2c52461c815e] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang khởi tạo Vai trò: ABCXYZ
+2026-03-16 10:31:31 [http-nio-8082-exec-9] [d7221166-a841-4bcd-b9ec-2c52461c815e] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Vai trò đã được khởi tạo: ABCXYZ
+2026-03-16 10:31:31 [http-nio-8082-exec-9] [d7221166-a841-4bcd-b9ec-2c52461c815e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/roles status=201 time=10ms
+2026-03-16 10:32:22 [http-nio-8082-exec-2] [96b73ce1-2ac5-47bb-a097-1550e9dcb525] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:32:22 [http-nio-8082-exec-1] [9353d5e3-a8f0-4a9f-893e-238412566576] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:32:22 [http-nio-8082-exec-2] [96b73ce1-2ac5-47bb-a097-1550e9dcb525] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 5
+2026-03-16 10:32:22 [http-nio-8082-exec-2] [96b73ce1-2ac5-47bb-a097-1550e9dcb525] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=7ms
+2026-03-16 10:32:22 [http-nio-8082-exec-1] [9353d5e3-a8f0-4a9f-893e-238412566576] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:32:22 [http-nio-8082-exec-1] [9353d5e3-a8f0-4a9f-893e-238412566576] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=6ms
+2026-03-16 10:32:22 [http-nio-8082-exec-4] [4ee1273e-ba09-4fe0-b112-55244caa7ba7] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:32:22 [http-nio-8082-exec-3] [0e557f31-94db-4cbb-82c6-ed740fc93d63] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 10:32:22 [http-nio-8082-exec-4] [4ee1273e-ba09-4fe0-b112-55244caa7ba7] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 5
+2026-03-16 10:32:22 [http-nio-8082-exec-4] [4ee1273e-ba09-4fe0-b112-55244caa7ba7] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=8ms
+2026-03-16 10:32:22 [http-nio-8082-exec-3] [0e557f31-94db-4cbb-82c6-ed740fc93d63] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 10:32:22 [http-nio-8082-exec-3] [0e557f31-94db-4cbb-82c6-ed740fc93d63] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=8ms
+2026-03-16 10:32:30 [http-nio-8082-exec-8] [a59c2a7a-adf6-44ae-905b-91c11352bbe4] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang xóa Vai trò: ROLE_ABCXYZ
+2026-03-16 10:32:30 [http-nio-8082-exec-8] [a59c2a7a-adf6-44ae-905b-91c11352bbe4] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đã xóa Vai trò : ROLE_ABCXYZ
+2026-03-16 10:32:30 [http-nio-8082-exec-8] [a59c2a7a-adf6-44ae-905b-91c11352bbe4] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/ROLE_ABCXYZ status=200 time=12ms
+2026-03-16 10:32:30 [http-nio-8082-exec-7] [5aa7b762-6c0b-4199-98b2-6e15c712f3a3] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:32:30 [http-nio-8082-exec-7] [5aa7b762-6c0b-4199-98b2-6e15c712f3a3] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 4
+2026-03-16 10:32:30 [http-nio-8082-exec-7] [5aa7b762-6c0b-4199-98b2-6e15c712f3a3] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=11ms
+2026-03-16 10:32:32 [http-nio-8082-exec-6] [5dcefea2-f7d7-4800-9bd0-220bb8b5a182] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang xóa Vai trò: ROLE_MANAGER
+2026-03-16 10:32:32 [http-nio-8082-exec-6] [5dcefea2-f7d7-4800-9bd0-220bb8b5a182] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đã xóa Vai trò : ROLE_MANAGER
+2026-03-16 10:32:32 [http-nio-8082-exec-6] [5dcefea2-f7d7-4800-9bd0-220bb8b5a182] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/ROLE_MANAGER status=200 time=13ms
+2026-03-16 10:32:32 [http-nio-8082-exec-9] [cdc75a44-1ff8-45e2-81c9-bdf369323ee5] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:32:32 [http-nio-8082-exec-9] [cdc75a44-1ff8-45e2-81c9-bdf369323ee5] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:32:32 [http-nio-8082-exec-9] [cdc75a44-1ff8-45e2-81c9-bdf369323ee5] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
+2026-03-16 10:57:34 [http-nio-8082-exec-3] [] WARN  com.rikkei.forum.security.service.JwtServiceImpl - [JWT] Token hết hạn: JWT expired 1287635 milliseconds ago at 2026-03-16T03:36:07.000Z. Current time: 2026-03-16T03:57:34.635Z. Allowed clock skew: 0 milliseconds.
+2026-03-16 10:57:34 [http-nio-8082-exec-8] [c7d1d39d-a641-49f2-adf5-326626540008] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [dcdd2210-f76d-424a-978f-01b05ddd741f]
+2026-03-16 10:57:34 [http-nio-8082-exec-8] [c7d1d39d-a641-49f2-adf5-326626540008] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
+2026-03-16 10:57:34 [http-nio-8082-exec-8] [c7d1d39d-a641-49f2-adf5-326626540008] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=68ms
+2026-03-16 10:57:34 [http-nio-8082-exec-7] [5f059aff-5fb6-4f01-9a81-72d7bd96d6dd] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang khởi tạo Vai trò: AAAA
+2026-03-16 10:57:34 [http-nio-8082-exec-7] [5f059aff-5fb6-4f01-9a81-72d7bd96d6dd] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Vai trò đã được khởi tạo: AAAA
+2026-03-16 10:57:34 [http-nio-8082-exec-7] [5f059aff-5fb6-4f01-9a81-72d7bd96d6dd] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/roles status=201 time=14ms
+2026-03-16 10:57:34 [http-nio-8082-exec-6] [dd4ed118-bcfa-4b03-b077-c4dcfd7bd27b] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:57:34 [http-nio-8082-exec-6] [dd4ed118-bcfa-4b03-b077-c4dcfd7bd27b] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 4
+2026-03-16 10:57:34 [http-nio-8082-exec-6] [dd4ed118-bcfa-4b03-b077-c4dcfd7bd27b] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
+2026-03-16 10:57:40 [http-nio-8082-exec-10] [4666a9da-8408-41c7-b837-32ff89775ab8] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang xóa Vai trò: ROLE_AAAA
+2026-03-16 10:57:40 [http-nio-8082-exec-10] [4666a9da-8408-41c7-b837-32ff89775ab8] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đã xóa Vai trò : ROLE_AAAA
+2026-03-16 10:57:40 [http-nio-8082-exec-10] [4666a9da-8408-41c7-b837-32ff89775ab8] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/ROLE_AAAA status=200 time=16ms
+2026-03-16 10:57:40 [http-nio-8082-exec-2] [acdb17aa-aa44-4801-9c10-669399a24045] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:57:40 [http-nio-8082-exec-2] [acdb17aa-aa44-4801-9c10-669399a24045] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:57:40 [http-nio-8082-exec-2] [acdb17aa-aa44-4801-9c10-669399a24045] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=8ms
+2026-03-16 10:59:26 [http-nio-8082-exec-3] [8b676959-d26e-4fe7-901c-adf30f795e0e] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang khởi tạo Vai trò: MANAGER
+2026-03-16 10:59:26 [http-nio-8082-exec-3] [8b676959-d26e-4fe7-901c-adf30f795e0e] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Vai trò đã được khởi tạo: MANAGER
+2026-03-16 10:59:26 [http-nio-8082-exec-3] [8b676959-d26e-4fe7-901c-adf30f795e0e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/roles status=201 time=30ms
+2026-03-16 10:59:26 [http-nio-8082-exec-5] [6027776a-28d6-4734-8be4-7df20fa61845] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:59:26 [http-nio-8082-exec-5] [6027776a-28d6-4734-8be4-7df20fa61845] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 4
+2026-03-16 10:59:26 [http-nio-8082-exec-5] [6027776a-28d6-4734-8be4-7df20fa61845] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=7ms
+2026-03-16 10:59:29 [http-nio-8082-exec-8] [023f14e8-f420-44f0-af73-c4b7a694d984] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang xóa Vai trò: ROLE_MANAGER
+2026-03-16 10:59:29 [http-nio-8082-exec-8] [023f14e8-f420-44f0-af73-c4b7a694d984] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đã xóa Vai trò : ROLE_MANAGER
+2026-03-16 10:59:29 [http-nio-8082-exec-8] [023f14e8-f420-44f0-af73-c4b7a694d984] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/ROLE_MANAGER status=200 time=13ms
+2026-03-16 10:59:29 [http-nio-8082-exec-7] [27fea087-6b03-4c30-97ab-dc89d0c27af4] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 10:59:29 [http-nio-8082-exec-7] [27fea087-6b03-4c30-97ab-dc89d0c27af4] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 10:59:29 [http-nio-8082-exec-7] [27fea087-6b03-4c30-97ab-dc89d0c27af4] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
+2026-03-16 11:12:00 [http-nio-8082-exec-9] [de7dd5b2-268a-4fef-ba3a-29ee0b87b5b0] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 11:12:00 [http-nio-8082-exec-10] [c87f21ab-fe79-405b-9ac2-c1c331325499] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 11:12:00 [http-nio-8082-exec-9] [de7dd5b2-268a-4fef-ba3a-29ee0b87b5b0] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 11:12:00 [http-nio-8082-exec-9] [de7dd5b2-268a-4fef-ba3a-29ee0b87b5b0] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
+2026-03-16 11:12:00 [http-nio-8082-exec-10] [c87f21ab-fe79-405b-9ac2-c1c331325499] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 11:12:00 [http-nio-8082-exec-10] [c87f21ab-fe79-405b-9ac2-c1c331325499] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=15ms
+2026-03-16 11:12:00 [http-nio-8082-exec-2] [ab0903b8-5efe-4bb0-ab7e-2c9c39548cd3] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 11:12:00 [http-nio-8082-exec-2] [ab0903b8-5efe-4bb0-ab7e-2c9c39548cd3] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 11:12:00 [http-nio-8082-exec-2] [ab0903b8-5efe-4bb0-ab7e-2c9c39548cd3] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
+2026-03-16 11:12:00 [http-nio-8082-exec-1] [70a4d250-eb90-4e62-ab41-d3bf19be32cf] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 11:12:00 [http-nio-8082-exec-1] [70a4d250-eb90-4e62-ab41-d3bf19be32cf] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 11:12:00 [http-nio-8082-exec-1] [70a4d250-eb90-4e62-ab41-d3bf19be32cf] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=8ms
+2026-03-16 11:12:03 [http-nio-8082-exec-4] [a5c41edd-6a15-42ca-9ce3-2b055c4b318f] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 11:12:03 [http-nio-8082-exec-3] [2fd702b5-35c6-40f0-aba0-77f00ce412a3] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 11:12:03 [http-nio-8082-exec-4] [a5c41edd-6a15-42ca-9ce3-2b055c4b318f] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 11:12:03 [http-nio-8082-exec-4] [a5c41edd-6a15-42ca-9ce3-2b055c4b318f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=7ms
+2026-03-16 11:12:03 [http-nio-8082-exec-3] [2fd702b5-35c6-40f0-aba0-77f00ce412a3] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 11:12:03 [http-nio-8082-exec-3] [2fd702b5-35c6-40f0-aba0-77f00ce412a3] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=7ms
+2026-03-16 11:12:03 [http-nio-8082-exec-5] [f1e101df-132a-4629-9886-b0b0585daa68] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 11:12:03 [http-nio-8082-exec-5] [f1e101df-132a-4629-9886-b0b0585daa68] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 11:12:03 [http-nio-8082-exec-5] [f1e101df-132a-4629-9886-b0b0585daa68] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=8ms
+2026-03-16 11:12:03 [http-nio-8082-exec-8] [cda4b609-053a-4dce-a627-6b96bcb4143c] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 11:12:03 [http-nio-8082-exec-8] [cda4b609-053a-4dce-a627-6b96bcb4143c] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 11:12:03 [http-nio-8082-exec-8] [cda4b609-053a-4dce-a627-6b96bcb4143c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=9ms
+2026-03-16 13:35:32 [http-nio-8082-exec-9] [] WARN  com.rikkei.forum.security.service.JwtServiceImpl - [JWT] Token hết hạn: JWT expired 5878885 milliseconds ago at 2026-03-16T04:57:34.000Z. Current time: 2026-03-16T06:35:32.885Z. Allowed clock skew: 0 milliseconds.
+2026-03-16 13:35:32 [http-nio-8082-exec-10] [] WARN  com.rikkei.forum.security.service.JwtServiceImpl - [JWT] Token hết hạn: JWT expired 5878898 milliseconds ago at 2026-03-16T04:57:34.000Z. Current time: 2026-03-16T06:35:32.898Z. Allowed clock skew: 0 milliseconds.
+2026-03-16 13:35:32 [http-nio-8082-exec-1] [f8367622-112b-4474-96b7-e58f6c8e7c43] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [dcdd2210-f76d-424a-978f-01b05ddd741f]
+2026-03-16 13:35:32 [http-nio-8082-exec-1] [f8367622-112b-4474-96b7-e58f6c8e7c43] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
+2026-03-16 13:35:32 [http-nio-8082-exec-1] [f8367622-112b-4474-96b7-e58f6c8e7c43] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=77ms
+2026-03-16 13:35:33 [http-nio-8082-exec-4] [70a192be-14e3-42b2-b0b6-a6888296fe84] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-16 13:35:33 [http-nio-8082-exec-4] [70a192be-14e3-42b2-b0b6-a6888296fe84] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 0 danh mục
+2026-03-16 13:35:33 [http-nio-8082-exec-4] [70a192be-14e3-42b2-b0b6-a6888296fe84] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=54ms
+2026-03-16 13:35:33 [http-nio-8082-exec-3] [f173aac9-2c5d-4d25-86cc-39fbb4789cea] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-16 13:35:33 [http-nio-8082-exec-3] [f173aac9-2c5d-4d25-86cc-39fbb4789cea] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 0 danh mục
+2026-03-16 13:35:33 [http-nio-8082-exec-3] [f173aac9-2c5d-4d25-86cc-39fbb4789cea] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=4ms
+2026-03-16 13:37:31 [http-nio-8082-exec-9] [66ee314b-a032-47ee-827c-78aa338f65e9] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang tạo danh mục: name=Thể thao, slug=the-thao
+2026-03-16 13:37:31 [http-nio-8082-exec-9] [66ee314b-a032-47ee-827c-78aa338f65e9] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã tạo danh mục thành công: id=1
+2026-03-16 13:37:31 [http-nio-8082-exec-9] [66ee314b-a032-47ee-827c-78aa338f65e9] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/categories status=201 time=130ms
+2026-03-16 13:37:31 [http-nio-8082-exec-10] [35414a02-bf23-4ec6-9c50-0cc85874d67f] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-16 13:37:31 [http-nio-8082-exec-10] [35414a02-bf23-4ec6-9c50-0cc85874d67f] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-16 13:37:31 [http-nio-8082-exec-10] [35414a02-bf23-4ec6-9c50-0cc85874d67f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=5ms
+2026-03-16 13:38:34 [http-nio-8082-exec-4] [0605dafe-cfa6-4281-b3d3-daddc4c2deae] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 13:38:34 [http-nio-8082-exec-4] [0605dafe-cfa6-4281-b3d3-daddc4c2deae] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 13:38:34 [http-nio-8082-exec-4] [0605dafe-cfa6-4281-b3d3-daddc4c2deae] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=10ms
+2026-03-16 13:38:34 [http-nio-8082-exec-3] [75538ed7-21f3-414b-9b54-2de3d0f053a3] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 13:38:34 [http-nio-8082-exec-3] [75538ed7-21f3-414b-9b54-2de3d0f053a3] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 13:38:34 [http-nio-8082-exec-3] [75538ed7-21f3-414b-9b54-2de3d0f053a3] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
+2026-03-16 13:38:39 [http-nio-8082-exec-7] [59d08a80-896d-432e-927a-b288e38f42b9] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/ROLE_ADMIN status=403 time=18ms
+2026-03-16 13:38:52 [http-nio-8082-exec-8] [77e4145a-2776-43ce-8807-60cb1dbb1a06] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-16 13:38:52 [http-nio-8082-exec-8] [77e4145a-2776-43ce-8807-60cb1dbb1a06] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-16 13:38:52 [http-nio-8082-exec-8] [77e4145a-2776-43ce-8807-60cb1dbb1a06] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=4ms
+2026-03-16 13:38:52 [http-nio-8082-exec-6] [f9523204-aa96-4fc7-99b8-526ecf54307f] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-16 13:38:52 [http-nio-8082-exec-6] [f9523204-aa96-4fc7-99b8-526ecf54307f] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-16 13:38:52 [http-nio-8082-exec-6] [f9523204-aa96-4fc7-99b8-526ecf54307f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=5ms
+2026-03-16 13:38:53 [http-nio-8082-exec-9] [303e1af1-341f-4c66-99cf-a0f603cc2fb1] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 13:38:53 [http-nio-8082-exec-9] [303e1af1-341f-4c66-99cf-a0f603cc2fb1] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 13:38:53 [http-nio-8082-exec-9] [303e1af1-341f-4c66-99cf-a0f603cc2fb1] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=3ms
+2026-03-16 13:38:53 [http-nio-8082-exec-10] [a8bf8658-c667-47ac-ba52-094ebbc3f022] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 13:38:53 [http-nio-8082-exec-10] [a8bf8658-c667-47ac-ba52-094ebbc3f022] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 13:38:53 [http-nio-8082-exec-10] [a8bf8658-c667-47ac-ba52-094ebbc3f022] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=4ms
+2026-03-16 13:38:54 [http-nio-8082-exec-1] [3248f757-7fcb-4af7-a95f-64643c1be088] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-16 13:38:54 [http-nio-8082-exec-1] [3248f757-7fcb-4af7-a95f-64643c1be088] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-16 13:38:54 [http-nio-8082-exec-1] [3248f757-7fcb-4af7-a95f-64643c1be088] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=5ms
+2026-03-16 13:38:54 [http-nio-8082-exec-2] [237188cf-fad1-43dd-b6b9-8180049dec83] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-16 13:38:54 [http-nio-8082-exec-2] [237188cf-fad1-43dd-b6b9-8180049dec83] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-16 13:38:54 [http-nio-8082-exec-2] [237188cf-fad1-43dd-b6b9-8180049dec83] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=3ms
+2026-03-16 13:56:08 [http-nio-8082-exec-7] [1fa3517c-ca5c-4b9a-b421-bb6470dd9802] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 13:56:08 [http-nio-8082-exec-7] [1fa3517c-ca5c-4b9a-b421-bb6470dd9802] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 13:56:08 [http-nio-8082-exec-7] [1fa3517c-ca5c-4b9a-b421-bb6470dd9802] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=31ms
+2026-03-16 13:56:33 [http-nio-8082-exec-8] [3fa06874-8edd-4e50-b62d-33a01c0dd756] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 13:56:33 [http-nio-8082-exec-8] [3fa06874-8edd-4e50-b62d-33a01c0dd756] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 13:56:33 [http-nio-8082-exec-8] [3fa06874-8edd-4e50-b62d-33a01c0dd756] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=8ms
+2026-03-16 13:56:33 [http-nio-8082-exec-6] [56ee1795-1413-470e-8039-ef02e539db59] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 13:56:33 [http-nio-8082-exec-6] [56ee1795-1413-470e-8039-ef02e539db59] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 13:56:33 [http-nio-8082-exec-6] [56ee1795-1413-470e-8039-ef02e539db59] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=11ms
+2026-03-16 13:57:03 [http-nio-8082-exec-9] [fa15459a-a9fe-4ece-841a-47a31090b98a] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 13:57:03 [http-nio-8082-exec-9] [fa15459a-a9fe-4ece-841a-47a31090b98a] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 13:57:03 [http-nio-8082-exec-9] [fa15459a-a9fe-4ece-841a-47a31090b98a] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=8ms
+2026-03-16 13:57:03 [http-nio-8082-exec-10] [20880f9d-e02a-4ce9-813c-29af30e88088] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 13:57:03 [http-nio-8082-exec-10] [20880f9d-e02a-4ce9-813c-29af30e88088] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 13:57:03 [http-nio-8082-exec-10] [20880f9d-e02a-4ce9-813c-29af30e88088] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
+2026-03-16 13:57:04 [http-nio-8082-exec-1] [2dc624c2-d296-44be-81ff-554c433959bb] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-16 13:57:04 [http-nio-8082-exec-1] [2dc624c2-d296-44be-81ff-554c433959bb] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-16 13:57:04 [http-nio-8082-exec-1] [2dc624c2-d296-44be-81ff-554c433959bb] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=10ms
+2026-03-16 13:57:04 [http-nio-8082-exec-1] [b1043306-2826-4744-9d49-0e9277d7a4d7] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-16 13:57:04 [http-nio-8082-exec-1] [b1043306-2826-4744-9d49-0e9277d7a4d7] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-16 13:57:04 [http-nio-8082-exec-1] [b1043306-2826-4744-9d49-0e9277d7a4d7] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=7ms
+2026-03-16 13:57:05 [http-nio-8082-exec-4] [52c57812-217a-41ac-afd2-7143f7934748] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 13:57:05 [http-nio-8082-exec-4] [52c57812-217a-41ac-afd2-7143f7934748] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 13:57:05 [http-nio-8082-exec-4] [52c57812-217a-41ac-afd2-7143f7934748] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
+2026-03-16 13:57:05 [http-nio-8082-exec-3] [20e8249b-6a51-4b23-b641-5192d60955ed] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 13:57:05 [http-nio-8082-exec-3] [20e8249b-6a51-4b23-b641-5192d60955ed] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 13:57:05 [http-nio-8082-exec-3] [20e8249b-6a51-4b23-b641-5192d60955ed] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=7ms
+2026-03-16 14:03:44 [http-nio-8082-exec-8] [51ddcb48-2781-43e2-be78-106abee80efa] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 14:03:44 [http-nio-8082-exec-8] [51ddcb48-2781-43e2-be78-106abee80efa] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 14:03:44 [http-nio-8082-exec-8] [51ddcb48-2781-43e2-be78-106abee80efa] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=10ms
+2026-03-16 14:03:44 [http-nio-8082-exec-6] [3062445e-1312-4f1e-8e89-c0719bfb711d] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 14:03:44 [http-nio-8082-exec-6] [3062445e-1312-4f1e-8e89-c0719bfb711d] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 14:03:44 [http-nio-8082-exec-6] [3062445e-1312-4f1e-8e89-c0719bfb711d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=11ms
+2026-03-16 14:03:46 [http-nio-8082-exec-9] [35609552-0032-4e99-bc47-4426ed1edd21] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 14:03:46 [http-nio-8082-exec-9] [35609552-0032-4e99-bc47-4426ed1edd21] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 14:03:46 [http-nio-8082-exec-9] [35609552-0032-4e99-bc47-4426ed1edd21] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=8ms
+2026-03-16 14:03:46 [http-nio-8082-exec-10] [62d40641-07d8-425a-aa43-820605b5361a] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 14:03:46 [http-nio-8082-exec-10] [62d40641-07d8-425a-aa43-820605b5361a] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 14:03:46 [http-nio-8082-exec-10] [62d40641-07d8-425a-aa43-820605b5361a] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=8ms
+2026-03-16 14:08:37 [http-nio-8082-exec-4] [e52ed9ef-b29f-4dfd-a6ae-6671874d1a64] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 14:08:37 [http-nio-8082-exec-4] [e52ed9ef-b29f-4dfd-a6ae-6671874d1a64] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 14:08:37 [http-nio-8082-exec-4] [e52ed9ef-b29f-4dfd-a6ae-6671874d1a64] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=21ms
+2026-03-16 14:08:37 [http-nio-8082-exec-3] [01bcc077-1f7d-47d2-8001-1dad30017115] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-16 14:08:37 [http-nio-8082-exec-3] [01bcc077-1f7d-47d2-8001-1dad30017115] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-16 14:08:37 [http-nio-8082-exec-3] [01bcc077-1f7d-47d2-8001-1dad30017115] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=13ms
+2026-03-16 14:09:32 [http-nio-8082-exec-7] [057b6e51-3b49-4514-8c40-9c1ba4023760] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 14:09:32 [http-nio-8082-exec-7] [057b6e51-3b49-4514-8c40-9c1ba4023760] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 14:09:32 [http-nio-8082-exec-7] [057b6e51-3b49-4514-8c40-9c1ba4023760] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=8ms
+2026-03-16 14:09:32 [http-nio-8082-exec-5] [c4a66440-f755-49a3-b453-df56dfe6fc66] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 14:09:32 [http-nio-8082-exec-5] [c4a66440-f755-49a3-b453-df56dfe6fc66] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 14:09:32 [http-nio-8082-exec-5] [c4a66440-f755-49a3-b453-df56dfe6fc66] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=7ms
+2026-03-16 14:09:32 [http-nio-8082-exec-8] [7eb93152-bbf5-4021-b390-34337c031bd3] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-16 14:09:32 [http-nio-8082-exec-8] [7eb93152-bbf5-4021-b390-34337c031bd3] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-16 14:09:32 [http-nio-8082-exec-8] [7eb93152-bbf5-4021-b390-34337c031bd3] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=6ms
+2026-03-16 14:09:32 [http-nio-8082-exec-6] [f5c37a03-27c8-4fd5-8f78-cd52164d4019] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-16 14:09:32 [http-nio-8082-exec-6] [f5c37a03-27c8-4fd5-8f78-cd52164d4019] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-16 14:09:32 [http-nio-8082-exec-6] [f5c37a03-27c8-4fd5-8f78-cd52164d4019] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=7ms
+2026-03-16 14:09:35 [http-nio-8082-exec-9] [9333db3a-e559-40dd-8241-91e5e7479d88] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 14:09:35 [http-nio-8082-exec-9] [9333db3a-e559-40dd-8241-91e5e7479d88] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 14:09:35 [http-nio-8082-exec-9] [9333db3a-e559-40dd-8241-91e5e7479d88] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
+2026-03-16 14:09:35 [http-nio-8082-exec-10] [42d6ff50-3d17-4996-8353-c4ad34a57913] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-16 14:09:35 [http-nio-8082-exec-10] [42d6ff50-3d17-4996-8353-c4ad34a57913] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 3
+2026-03-16 14:09:35 [http-nio-8082-exec-10] [42d6ff50-3d17-4996-8353-c4ad34a57913] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
+2026-03-16 14:09:37 [http-nio-8082-exec-1] [cd7a0f72-07d9-4b34-8ecb-a2c4fb8c8964] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-16 14:09:37 [http-nio-8082-exec-1] [cd7a0f72-07d9-4b34-8ecb-a2c4fb8c8964] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-16 14:09:37 [http-nio-8082-exec-1] [cd7a0f72-07d9-4b34-8ecb-a2c4fb8c8964] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=6ms
+2026-03-16 14:09:37 [http-nio-8082-exec-2] [d2d23d66-6027-4348-8517-250d7d2bc9b5] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-16 14:09:37 [http-nio-8082-exec-2] [d2d23d66-6027-4348-8517-250d7d2bc9b5] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-16 14:09:37 [http-nio-8082-exec-2] [d2d23d66-6027-4348-8517-250d7d2bc9b5] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=6ms
+2026-03-16 14:09:38 [http-nio-8082-exec-3] [c1cd3955-f25f-4ad3-a4fd-6ace4c153893] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/logout status=200 time=108ms
+2026-03-16 14:09:55 [http-nio-8082-exec-7] [85ed998d-21f1-4279-b4b1-1559ef688e2b] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: null
+2026-03-16 14:09:55 [http-nio-8082-exec-5] [d79ce264-e2db-4013-b0f0-136815abdc64] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: null
+2026-03-16 14:10:02 [http-nio-8082-exec-8] [85e5f368-00b9-40ed-b5f3-e03c07efcf43] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: null
+2026-03-16 14:10:02 [http-nio-8082-exec-6] [614255f0-3753-46b9-b3b9-969af10aa030] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: null
+2026-03-16 14:19:55 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 2236 (G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT\build\classes\java\main started by AD in G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT)
+2026-03-16 14:19:55 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-16 14:19:56 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
