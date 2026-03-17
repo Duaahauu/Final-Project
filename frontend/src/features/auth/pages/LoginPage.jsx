@@ -1,3 +1,4 @@
+import React from 'react';
 import { UserOutlined, MessageOutlined, StarOutlined } from '@ant-design/icons';
 import { UserLoginForm } from '../components/UserLoginForm';
 
@@ -54,14 +55,14 @@ export const LoginPage = () => (
           {/* Stats card */}
           <div className="flex items-center justify-around rounded-2xl border border-white/10 bg-white/5 p-4">
             {stats.map(({ icon, number, label }, i) => (
-              <>
-                {i > 0 && <div key={`d${i}`} className="h-7 w-px bg-white/10" />}
-                <div key={label} className="flex flex-col items-center gap-1">
+              <React.Fragment key={label}>
+                {i > 0 && <div className="h-7 w-px bg-white/10" />}
+                <div className="flex flex-col items-center gap-1">
                   <span className="text-base leading-none text-white/70">{icon}</span>
                   <span className="text-xl font-extrabold leading-none text-white">{number}</span>
                   <span className="text-center text-[11px] leading-tight text-white/40">{label}</span>
                 </div>
-              </>
+              </React.Fragment>
             ))}
           </div>
         </div>

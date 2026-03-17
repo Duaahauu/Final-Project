@@ -35,6 +35,12 @@ export const forumApi = {
     return response.data;
   },
 
+  // ── CATEGORIES ─────────────────────────────────────────────────────────
+  getCategories: async () => {
+    const response = await axiosInstance.get('/categories');
+    return response.data;
+  },
+
   createSubforum: async (subforumData) => {
     // subforumData: { name, description, detail }
     const response = await axiosInstance.post('/subforums', subforumData);

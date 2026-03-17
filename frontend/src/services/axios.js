@@ -49,7 +49,7 @@ axiosInstance.interceptors.response.use(
         if (
             error.response?.status === 401 &&
             !originalRequest._retry &&
-            !originalRequest.url.includes('/auth/refresh-token')
+            !originalRequest.url.includes('/auth/refresh')
         ) {
             if (isRefreshing) {
                 // Nếu đang refresh thì đưa request vào hàng đợi
@@ -66,9 +66,14 @@ axiosInstance.interceptors.response.use(
 
             try {
                 // Gọi API refresh token (refresh token gửi qua httpOnly cookie tự động)
-                const response = await axiosInstance.post('/auth/refresh-token');
-                const newAccessToken = response.data.token;
+                const response = await axiosInstance.post('/auth/refresh');
+                const newAccessToken =
+                    response.data.token ||
+                    response.data.accessToken ||
+                    response.data.data?.token ||
+                    response.data.data?.accessToken;
 
+                if (!newAccessToken) throw new Error('Refresh token response missing token field');
                 Cookies.set('accessToken', newAccessToken, { expires: 7 });
                 axiosInstance.defaults.headers.common.Authorization = `Bearer ${newAccessToken}`;
                 originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;

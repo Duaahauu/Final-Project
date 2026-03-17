@@ -7,8 +7,10 @@ import {
   votePost,
   fetchSubforums,
   createSubforum,
+  fetchCategories,
   setFilter,
 } from '../store/forumSlice';
+import { fetchProfile } from '../store/authslice';
 import {
   HomeOutlined,
   SearchOutlined,
@@ -59,6 +61,57 @@ const CATEGORIES = [
   { icon: <SolutionOutlined />, color: 'text-orange-400', bg: 'bg-orange-500/20', label: 'Career' },
 ];
 
+/* ─── mapping helpers: backend → display ─── */
+
+const SUBFORUM_BG_COLORS = [
+  'bg-green-600','bg-pink-500','bg-orange-400','bg-yellow-500',
+  'bg-purple-500','bg-blue-500','bg-red-500','bg-teal-500',
+];
+const SUBFORUM_ICONS = [
+  <GlobalOutlined />, <StarOutlined />, <ThunderboltOutlined />,
+  <MobileOutlined />, <RocketOutlined />, <TeamOutlined />,
+];
+
+function mapSubforum(sub, idx) {
+  const name = sub.name ?? sub.label ?? '';
+  return {
+    id: sub.id,
+    icon: SUBFORUM_ICONS[idx % SUBFORUM_ICONS.length],
+    bg: SUBFORUM_BG_COLORS[idx % SUBFORUM_BG_COLORS.length],
+    label: name.startsWith('f/') ? name : `f/${name}`,
+    members: sub.memberCount != null
+      ? `${Number(sub.memberCount).toLocaleString()} members`
+      : sub.members ?? '1 member',
+  };
+}
+
+const CATEGORY_PRESETS = {
+  Development: { icon: <LaptopOutlined />,       color: 'text-blue-400',   bg: 'bg-blue-500/20'   },
+  Design:      { icon: <BgColorsOutlined />,      color: 'text-pink-400',   bg: 'bg-pink-500/20'   },
+  Technology:  { icon: <ThunderboltOutlined />,   color: 'text-yellow-400', bg: 'bg-yellow-500/20' },
+  Career:      { icon: <SolutionOutlined />,      color: 'text-orange-400', bg: 'bg-orange-500/20' },
+};
+const CATEGORY_FALLBACK_COLORS = [
+  { color: 'text-blue-400',   bg: 'bg-blue-500/20'   },
+  { color: 'text-pink-400',   bg: 'bg-pink-500/20'   },
+  { color: 'text-yellow-400', bg: 'bg-yellow-500/20' },
+  { color: 'text-orange-400', bg: 'bg-orange-500/20' },
+  { color: 'text-green-400',  bg: 'bg-green-500/20'  },
+];
+
+function mapCategory(cat, idx) {
+  const name = cat.name ?? cat.label ?? '';
+  const preset = CATEGORY_PRESETS[name] ?? {};
+  const fallback = CATEGORY_FALLBACK_COLORS[idx % CATEGORY_FALLBACK_COLORS.length];
+  return {
+    id: cat.id,
+    icon: preset.icon ?? <GlobalOutlined />,
+    color: preset.color ?? fallback.color,
+    bg: preset.bg ?? fallback.bg,
+    label: name,
+  };
+}
+
 const POSTS = [
   {
     id: 1,
@@ -108,10 +161,6 @@ const CreatePostModal = ({ onClose, onOpenCreateSubforum, communities, onSubmit,
   const searchRef = useRef(null);
 
   useEffect(() => {
-    if (defaultCommunity) setCommunity(defaultCommunity);
-  }, [defaultCommunity]);
-
-  useEffect(() => {
     const handler = (e) => {
       if (subRef.current && !subRef.current.contains(e.target)) setShowCommunity(false);
     };
@@ -133,19 +182,9 @@ const CreatePostModal = ({ onClose, onOpenCreateSubforum, communities, onSubmit,
     if (!title.trim() || !community) return;
     const sel = communities.find(c => c.label === community);
     onSubmit({
-      id: Date.now(),
-      community,
-      communityColor: sel?.bg ?? 'bg-gray-500',
-      author: 'u/minhtuan99',
-      karma: '12.4k karma',
-      timeAgo: 'Vừa xong',
-      badge: null,
-      votes: 1,
-      voted: 'up',
       title: title.trim(),
-      excerpt: content.trim() || '',
-      image: null,
-      comments: 0,
+      content: content.trim(),
+      subForumId: sel?.id ?? null,
     });
     onClose();
   };
@@ -332,17 +371,27 @@ const CreatePostModal = ({ onClose, onOpenCreateSubforum, communities, onSubmit,
 
 /* ══════════════════════ CREATE SUBFORUM MODAL ══════════════════════ */
 
-const BG_OPTIONS = ['bg-blue-500','bg-green-600','bg-pink-500','bg-purple-500','bg-orange-400','bg-yellow-500','bg-red-500','bg-teal-500'];
-
-const CreateSubforumModal = ({ onClose, onSubmit }) => {
+const CreateSubforumModal = ({ onClose, onSubmit, categories = [] }) => {
   const [name, setName] = useState('');
   const [desc, setDesc] = useState('');
-  const [detail, setDetail] = useState('');
+  const [categoryId, setCategoryId] = useState(null);
+
+  // slug tự sinh từ name: chữ thường, thay _ thành -
+  const slug = name.trim().replace(/_/g, '-').toLowerCase();
+
+  const hasCategories = categories.length > 0;
+  const canSubmit = name.trim() && (!hasCategories || categoryId != null);
 
   const handleSubmit = () => {
-    if (!name.trim()) return;
-    const bg = BG_OPTIONS[Math.floor(Math.random() * BG_OPTIONS.length)];
-    onSubmit({ label: `f/${name}`, bg, members: '1 member', icon: <GlobalOutlined /> });
+    if (!canSubmit) return;
+    // Gửi đúng theo SubForumRequest DTO của BE
+    const payload = {
+      name: name.trim(),
+      slug,
+      description: desc.trim() || undefined,
+      categoryId: categoryId ?? undefined,
+    };
+    onSubmit(payload);
     onClose();
   };
 
@@ -364,6 +413,31 @@ const CreateSubforumModal = ({ onClose, onSubmit }) => {
         </div>
 
         <div className="p-5">
+          {/* Category selector — chỉ hiện khi DB có data */}
+          {hasCategories && (
+            <div className="mb-4">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#818384]">
+                Danh mục
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {categories.map(({ id, name: catName }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setCategoryId(id)}
+                    className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
+                      categoryId === id
+                        ? 'border-[#ff4500] bg-[#ff4500]/15 text-white'
+                        : 'border-[#343536] bg-[#272729] text-[#d7dadc] hover:border-[#818384]'
+                    }`}
+                  >
+                    {catName}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Subforum name */}
           <div className="mb-4">
             <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#818384]">
@@ -398,20 +472,6 @@ const CreateSubforumModal = ({ onClose, onSubmit }) => {
             <p className="mt-1 text-right text-xs text-[#818384]">{desc.length}/120</p>
           </div>
 
-          {/* Detail */}
-          <div className="mb-6">
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#818384]">
-              Giới thiệu chi tiết
-            </label>
-            <textarea
-              placeholder="Mục đích, nội dung được phép đăng, đối tượng thành viên..."
-              value={detail}
-              onChange={e => setDetail(e.target.value)}
-              rows={4}
-              className="w-full resize-none rounded-lg border border-[#343536] bg-[#272729] px-4 py-3 text-sm leading-relaxed text-white outline-none placeholder:text-[#818384] focus:border-[#818384]"
-            />
-          </div>
-
           {/* Actions */}
           <div className="flex justify-end gap-3">
             <button
@@ -422,7 +482,7 @@ const CreateSubforumModal = ({ onClose, onSubmit }) => {
             </button>
             <button
               onClick={handleSubmit}
-              disabled={!name.trim()}
+              disabled={!canSubmit}
               className="rounded-full bg-[#ff4500] px-6 py-2 text-sm font-bold text-white transition-all hover:bg-[#e03d00] disabled:cursor-not-allowed disabled:opacity-40"
             >
               Tạo subforum
@@ -544,7 +604,7 @@ const Navbar = ({ onCreatePost }) => {
 
 /* ═══════════════════════ LEFT SIDEBAR ═══════════════════════ */
 
-const LeftSidebar = () => {
+const LeftSidebar = ({ categories }) => {
   const [active, setActive] = useState('Trang chủ');
   return (
     <aside className="w-[220px] flex-shrink-0">
@@ -571,11 +631,11 @@ const LeftSidebar = () => {
         </div>
 
         {/* Categories */}
-        {CATEGORIES.map(({ icon, color, bg, label }) => {
+        {categories.map(({ id, icon, color, bg, label }) => {
           const on = active === label;
           return (
             <button
-              key={label}
+              key={id ?? label}
               onClick={() => setActive(label)}
               className={`flex w-full items-center gap-3 rounded-lg px-4 py-2.5 text-left transition-colors ${
                 on ? 'bg-[#2d2d2e]' : 'hover:bg-[#2d2d2e]'
@@ -838,22 +898,30 @@ const FILTER_TABS = [
 
 export const UserForum = () => {
   const dispatch = useDispatch();
-  const { posts: reduxPosts, subforums, activeFilter, loading, submitting } =
+  const { posts: reduxPosts, subforums, categories: reduxCategories, activeFilter, loading, submitting } =
     useSelector((state) => state.forum);
+  const { user } = useSelector((state) => state.auth);
 
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showSubforumModal, setShowSubforumModal] = useState(false);
   const [selectedPost, setSelectedPost] = useState(null);
   const [defaultCommunity, setDefaultCommunity] = useState(null);
 
-  // Dùng dữ liệu từ Redux nếu có, fallback về mock data khi API chưa sẵn sàng
+  // Map backend data → display format; fallback về mock data nếu API chưa sẵn sàng
   const posts = reduxPosts.length > 0 ? reduxPosts : POSTS;
-  const communities = subforums.length > 0 ? subforums : COMMUNITIES;
+  const communities = subforums.length > 0
+    ? subforums.map(mapSubforum)
+    : COMMUNITIES;
+  const displayCategories = reduxCategories.length > 0
+    ? reduxCategories.map(mapCategory)
+    : CATEGORIES;
 
   // Load dữ liệu khi mount
   useEffect(() => {
     dispatch(fetchPosts(activeFilter));
     dispatch(fetchSubforums());
+    dispatch(fetchCategories());
+    if (!user) dispatch(fetchProfile());
   }, [dispatch, activeFilter]);
 
   const handleFilterChange = (key) => {
@@ -862,7 +930,8 @@ export const UserForum = () => {
 
   const handleCreatePost = async (postData) => {
     try {
-      await dispatch(createPost(postData)).unwrap();
+      // Gửi đúng theo PostRequest DTO: subForumId, authorId, title, content
+      await dispatch(createPost({ ...postData, authorId: user?.id })).unwrap();
       setShowCreateModal(false);
       setDefaultCommunity(null);
     } catch {
@@ -889,7 +958,7 @@ export const UserForum = () => {
       <Navbar onCreatePost={() => setShowCreateModal(true)} />
 
       <div className="flex w-full gap-6 px-8 py-5">
-        <LeftSidebar />
+        <LeftSidebar categories={displayCategories} />
 
         <main className="flex min-w-0 flex-1 flex-col gap-3 px-2">
           <div className="flex items-center gap-1 rounded-lg border border-[#343536] bg-[#1e1e1f] px-2 py-2">
@@ -948,6 +1017,7 @@ export const UserForum = () => {
         <CreateSubforumModal
           onClose={() => setShowSubforumModal(false)}
           onSubmit={handleCreateSubforum}
+          categories={reduxCategories}
           submitting={submitting}
         />
       )}

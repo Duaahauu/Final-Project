@@ -4,8 +4,8 @@ import {
   ConfigProvider, Card,
 } from 'antd';
 import { MailOutlined, LockOutlined, ArrowLeftOutlined } from '@ant-design/icons';
-import { Link } from 'react-router-dom';
-import { loginThunk } from '../store/authSlice';
+import { Link, useNavigate } from 'react-router-dom';
+import { loginThunk, fetchProfile } from '../store/authSlice';
 
 const { Title, Text } = Typography;
 
@@ -60,7 +60,18 @@ const labelStyle = {
 
 export const UserLoginForm = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { loading, error } = useSelector((state) => state.auth);
+
+  const onFinish = async (values) => {
+    try {
+      await dispatch(loginThunk(values)).unwrap();
+      await dispatch(fetchProfile()).unwrap();
+      navigate('/forum');
+    } catch {
+      // lỗi đã được xử lý trong Redux state (error)
+    }
+  };
 
   return (
     <ConfigProvider theme={theme}>
@@ -75,7 +86,7 @@ export const UserLoginForm = () => {
           Nhập thông tin tài khoản của bạn để tiếp tục
         </Text>
 
-        <Form onFinish={(values) => dispatch(loginThunk(values))} layout="vertical">
+        <Form onFinish={onFinish} layout="vertical">
           <Form.Item
             label={<span style={labelStyle}><MailOutlined style={{ color: '#888' }} /> Email / Username</span>}
             name="email"

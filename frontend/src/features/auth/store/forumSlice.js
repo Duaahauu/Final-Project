@@ -39,6 +39,20 @@ export const votePost = createAsyncThunk(
   }
 );
 
+// ── CATEGORIES ───────────────────────────────────────────────────────────────
+
+export const fetchCategories = createAsyncThunk(
+  'forum/fetchCategories',
+  async (_, { rejectWithValue }) => {
+    try {
+      const data = await forumApi.getCategories();
+      return data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data?.message || 'Không thể tải categories');
+    }
+  }
+);
+
 // ── SUBFORUMS ────────────────────────────────────────────────────────────
 
 export const fetchSubforums = createAsyncThunk(
@@ -98,6 +112,7 @@ const forumSlice = createSlice({
   initialState: {
     posts: [],
     subforums: [],
+    categories: [],
     comments: {},        // { [postId]: [...] }
     activeFilter: 'hot',
     loading: false,
@@ -148,6 +163,11 @@ const forumSlice = createSlice({
         const { id, voteType } = action.payload;
         const post = state.posts.find((p) => p.id === id);
         if (post) post.voted = voteType;
+      })
+
+      // FETCH CATEGORIES
+      .addCase(fetchCategories.fulfilled, (state, action) => {
+        state.categories = action.payload;
       })
 
       // FETCH SUBFORUMS
