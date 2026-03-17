@@ -2,6 +2,7 @@ package com.rikkei.forum.modules.user.controller;
 
 import com.rikkei.forum.modules.auth.service.service.AuthService;
 import com.rikkei.forum.modules.user.dto.response.UserResponse;
+import com.rikkei.forum.modules.user.service.service.UserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -17,10 +18,13 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class UserController {
 
-    private final AuthService authService;
+    private final UserService userService;
 
+    // Xem Hồ sơ của người khác
+    // throw error nếu:
+    // + xem Hồ sơ của bản thân (gọi /auth/me)
     @GetMapping("/{userId}")
     public ResponseEntity<UserResponse> getProfile(@PathVariable Long userId) {
-        return ResponseEntity.ok(authService.getMe(userId));
+        return ResponseEntity.ok(userService.getProfile(userId));
     }
 }
