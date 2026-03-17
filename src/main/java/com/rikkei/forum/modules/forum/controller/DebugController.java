@@ -98,7 +98,7 @@ public class DebugController {
                     .name("Lập trình")
                     .slug("lap-trinh-" + System.currentTimeMillis())
                     .description("Thảo luận về lập trình")
-                    .sortOrder(true).isActive(true).build();
+                    .build();
             category = categoryRepository.save(category);
             result.put("categoryId", category.getId());
 
@@ -107,7 +107,7 @@ public class DebugController {
                     .name("Java")
                     .slug("java-" + System.currentTimeMillis())
                     .description("Thảo luận về Java")
-                    .sortOrder(true).isActive(true).build();
+                    .isActive(true).build();
             subForum = subForumRepository.save(subForum);
             result.put("subForumId", subForum.getId());
 

@@ -34,14 +34,6 @@ public class Category {
     @Column(name = "icon_url", length = 500)
     private String iconUrl;
 
-    @Column(name = "sort_order", nullable = false)
-    @Builder.Default
-    private Boolean sortOrder = true;
-
-    @Column(name = "is_active", nullable = false)
-    @Builder.Default
-    private Boolean isActive = true;
-
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
