@@ -124,6 +124,12 @@ public enum ErrorCode {
             "forum.post_deleted"
     ),
 
+    // ===================== USER =======================
+    USER_GET_ADMIN_PROFILE(
+            HttpStatus.FORBIDDEN,
+            "user.get_admin_profile"
+    ),
+
     // Placeholder Error Code nếu chưa xác định được lỗi.
     INVALID_REQUEST(HttpStatus.BAD_REQUEST, "Invalid request data"),
     INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "Unexpected error");
