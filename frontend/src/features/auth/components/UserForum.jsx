@@ -10,7 +10,7 @@ import {
   fetchCategories,
   setFilter,
 } from '../store/forumSlice';
-import { fetchProfile } from '../store/authslice';
+import { logoutUser } from '../store/authslice';
 import {
   HomeOutlined,
   SearchOutlined,
@@ -61,56 +61,7 @@ const CATEGORIES = [
   { icon: <SolutionOutlined />, color: 'text-orange-400', bg: 'bg-orange-500/20', label: 'Career' },
 ];
 
-/* ─── mapping helpers: backend → display ─── */
-
-const SUBFORUM_BG_COLORS = [
-  'bg-green-600','bg-pink-500','bg-orange-400','bg-yellow-500',
-  'bg-purple-500','bg-blue-500','bg-red-500','bg-teal-500',
-];
-const SUBFORUM_ICONS = [
-  <GlobalOutlined />, <StarOutlined />, <ThunderboltOutlined />,
-  <MobileOutlined />, <RocketOutlined />, <TeamOutlined />,
-];
-
-function mapSubforum(sub, idx) {
-  const name = sub.name ?? sub.label ?? '';
-  return {
-    id: sub.id,
-    icon: SUBFORUM_ICONS[idx % SUBFORUM_ICONS.length],
-    bg: SUBFORUM_BG_COLORS[idx % SUBFORUM_BG_COLORS.length],
-    label: name.startsWith('f/') ? name : `f/${name}`,
-    members: sub.memberCount != null
-      ? `${Number(sub.memberCount).toLocaleString()} members`
-      : sub.members ?? '1 member',
-  };
-}
-
-const CATEGORY_PRESETS = {
-  Development: { icon: <LaptopOutlined />,       color: 'text-blue-400',   bg: 'bg-blue-500/20'   },
-  Design:      { icon: <BgColorsOutlined />,      color: 'text-pink-400',   bg: 'bg-pink-500/20'   },
-  Technology:  { icon: <ThunderboltOutlined />,   color: 'text-yellow-400', bg: 'bg-yellow-500/20' },
-  Career:      { icon: <SolutionOutlined />,      color: 'text-orange-400', bg: 'bg-orange-500/20' },
-};
-const CATEGORY_FALLBACK_COLORS = [
-  { color: 'text-blue-400',   bg: 'bg-blue-500/20'   },
-  { color: 'text-pink-400',   bg: 'bg-pink-500/20'   },
-  { color: 'text-yellow-400', bg: 'bg-yellow-500/20' },
-  { color: 'text-orange-400', bg: 'bg-orange-500/20' },
-  { color: 'text-green-400',  bg: 'bg-green-500/20'  },
-];
-
-function mapCategory(cat, idx) {
-  const name = cat.name ?? cat.label ?? '';
-  const preset = CATEGORY_PRESETS[name] ?? {};
-  const fallback = CATEGORY_FALLBACK_COLORS[idx % CATEGORY_FALLBACK_COLORS.length];
-  return {
-    id: cat.id,
-    icon: preset.icon ?? <GlobalOutlined />,
-    color: preset.color ?? fallback.color,
-    bg: preset.bg ?? fallback.bg,
-    label: name,
-  };
-}
+import { mapSubforum, mapCategory } from '../../../utils/forumMappers';
 
 const POSTS = [
   {
@@ -498,6 +449,7 @@ const CreateSubforumModal = ({ onClose, onSubmit, categories = [] }) => {
 
 const Navbar = ({ onCreatePost }) => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [showUserMenu, setShowUserMenu] = useState(false);
   const menuRef = useRef(null);
 
@@ -508,6 +460,10 @@ const Navbar = ({ onCreatePost }) => {
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);
   }, []);
+
+  const handleLogout = () => {
+    dispatch(logoutUser()).finally(() => navigate('/login'));
+  };
 
   const USER_MENU = [
     { icon: <UserOutlined />, label: 'Trang cá nhân', color: 'text-[#d7dadc]' },
@@ -585,7 +541,7 @@ const Navbar = ({ onCreatePost }) => {
                     ) : (
                       <button
                         key={item.label}
-                        onClick={() => item.label === 'Đăng xuất' && navigate('/login')}
+                        onClick={() => item.label === 'Đăng xuất' && handleLogout()}
                         className={`flex w-full items-center gap-3 px-4 py-2.5 text-sm font-medium transition-colors hover:bg-[#2d2d2e] ${item.color}`}
                       >
                         {item.icon} {item.label}
@@ -921,7 +877,6 @@ export const UserForum = () => {
     dispatch(fetchPosts(activeFilter));
     dispatch(fetchSubforums());
     dispatch(fetchCategories());
-    if (!user) dispatch(fetchProfile());
   }, [dispatch, activeFilter]);
 
   const handleFilterChange = (key) => {

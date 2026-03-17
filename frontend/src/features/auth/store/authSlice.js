@@ -1,19 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { userapi } from "../api/userapi";
-import Cookies from "js-cookie"; // Import thư viện cookie
-
-// Xử lý đăng ký:
-export const registerUser = createAsyncThunk(
-  "auth/register",
-  async (userData, { rejectWithValue }) => {
-    try {
-      const data = await userapi.register(userData);
-      return data;
-    } catch (error) {
-      return rejectWithValue(error.response?.data?.message || "Đăng ký thất bại");
-    }
-  }
-);
+import { setAxiosToken } from "../../../services/axios";
 
 // Lấy thông tin user hiện tại:
 export const fetchProfile = createAsyncThunk(
@@ -28,12 +15,27 @@ export const fetchProfile = createAsyncThunk(
   }
 );
 
+// Đăng xuất — BE xóa httpOnly cookies server-side:
+export const logoutUser = createAsyncThunk(
+  "auth/logout",
+  async (_, { rejectWithValue }) => {
+    try {
+      await userapi.logout();
+      setAxiosToken(null);
+    } catch (error) {
+      setAxiosToken(null);
+      return rejectWithValue(error.response?.data?.message);
+    }
+  }
+);
+
 // Xử lý đăng nhập:
 export const loginThunk = createAsyncThunk(
   "auth/login",
   async (credentials, { rejectWithValue }) => {
     try {
       const data = await userapi.login(credentials);
+      setAxiosToken(data?.accessToken ?? null);
       return data;
     } catch (error) {
       return rejectWithValue(
@@ -43,60 +45,51 @@ export const loginThunk = createAsyncThunk(
   }
 );
 
+// Xử lý đăng ký:
+export const registerUser = createAsyncThunk(
+  "auth/register",
+  async (userData, { rejectWithValue }) => {
+    try {
+      const data = await userapi.register(userData);
+      return data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data?.message || "Đăng ký thất bại");
+    }
+  }
+);
+
 const authSlice = createSlice({
   name: "auth",
   initialState: {
     user: null,
-    token: Cookies.get("accessToken") || null,
-    isAuthenticated: !!Cookies.get("accessToken"),
+    isAuthenticated: false,
+    sessionLoading: true, // true khi app đang check session lần đầu
     loading: false,
     error: null,
   },
   reducers: {
     logout(state) {
       state.user = null;
-      state.token = null;
       state.isAuthenticated = false;
-      // Xóa cookie khi logout
-      Cookies.remove("accessToken");
     },
   },
   extraReducers: (builder) => {
     builder
-      // LOGIN
+      // LOGIN — server tự set httpOnly cookie, FE chỉ cần đánh dấu đã login
       .addCase(loginThunk.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
-      .addCase(loginThunk.fulfilled, (state, action) => {
+      .addCase(loginThunk.fulfilled, (state) => {
         state.loading = false;
-        const token =
-          action.payload.token ||
-          action.payload.accessToken ||
-          action.payload.data?.token ||
-          action.payload.data?.accessToken;
-        state.token = token;
         state.isAuthenticated = true;
-        if (token) {
-          Cookies.set("accessToken", token, { expires: 7 });
-          // Decode JWT để lấy user ID ngay (Spring Security dùng "sub" = userId)
-          try {
-            const jwtPayload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
-            if (jwtPayload.sub != null) {
-              state.user = { id: Number(jwtPayload.sub) };
-            }
-          } catch { /* ignore nếu decode lỗi */ }
-        }
-        // Override bằng full user data nếu login response có sẵn
-        const user = action.payload.user || action.payload.data?.user || null;
-        if (user) state.user = user;
       })
       .addCase(loginThunk.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
-      
-      // REGISTER (Bổ sung thêm để quản lý loading khi đăng ký)
+
+      // REGISTER
       .addCase(registerUser.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -109,10 +102,28 @@ const authSlice = createSlice({
         state.error = action.payload;
       })
 
-      // FETCH PROFILE — handle flat { id, ... } hoặc wrapped { data: { id, ... } }
+      // LOGOUT — xóa state sau khi BE clear cookies
+      .addCase(logoutUser.fulfilled, (state) => {
+        state.user = null;
+        state.isAuthenticated = false;
+      })
+      .addCase(logoutUser.rejected, (state) => {
+        // Dù BE lỗi vẫn clear state FE
+        state.user = null;
+        state.isAuthenticated = false;
+      })
+
+      // FETCH PROFILE — lấy user data sau login, cũng xác nhận session còn hợp lệ
       .addCase(fetchProfile.fulfilled, (state, action) => {
         const payload = action.payload;
         state.user = payload?.id != null ? payload : (payload?.data ?? payload);
+        state.isAuthenticated = true;
+        state.sessionLoading = false;
+      })
+      .addCase(fetchProfile.rejected, (state) => {
+        state.user = null;
+        state.isAuthenticated = false;
+        state.sessionLoading = false;
       });
   },
 });

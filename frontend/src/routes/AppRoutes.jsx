@@ -7,16 +7,23 @@ import { ForumPage } from '../features/auth/pages/ForumPage';
 import { GuestForumPage } from '../features/auth/pages/GuestForumPage';
 
 const PrivateRoute = ({ children }) => {
-  const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
+  const { isAuthenticated, sessionLoading } = useSelector((state) => state.auth);
+  if (sessionLoading) return null; // Chờ check session xong mới quyết định
   return isAuthenticated ? children : <Navigate to="/login" replace />;
+};
+
+const PublicRoute = ({ children }) => {
+  const { isAuthenticated, sessionLoading } = useSelector((state) => state.auth);
+  if (sessionLoading) return null;
+  return isAuthenticated ? <Navigate to="/forum" replace /> : children;
 };
 
 export const AppRoutes = () => {
   return (
     <Routes>
       <Route element={<AuthLayout />}>
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
+        <Route path="/register" element={<PublicRoute><RegisterPage /></PublicRoute>} />
       </Route>
 
       <Route
