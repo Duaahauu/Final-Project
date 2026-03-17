@@ -22,7 +22,7 @@ public class SubForum {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
 
@@ -34,10 +34,6 @@ public class SubForum {
 
     @Column(columnDefinition = "TEXT")
     private String description;
-
-    @Column(name = "sort_order", nullable = false)
-    @Builder.Default
-    private Boolean sortOrder = true;
 
     @Column(name = "is_active", nullable = false)
     @Builder.Default
