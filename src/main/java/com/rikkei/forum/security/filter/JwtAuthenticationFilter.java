@@ -90,7 +90,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String contextPath = request.getContextPath();
         String path = uri.substring(contextPath.length());
 
-        return path.startsWith("/auth/") && !path.startsWith("/auth/me");
+        return (path.startsWith("/auth/") || path.startsWith("/admin/login")) && !path.startsWith("/auth/me");
     }
 
     // Helper methods
