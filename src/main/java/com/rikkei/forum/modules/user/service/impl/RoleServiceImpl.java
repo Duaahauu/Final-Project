@@ -5,6 +5,7 @@ import com.rikkei.forum.common.mapper.RoleMapper;
 import com.rikkei.forum.exception.ApiException;
 import com.rikkei.forum.exception.ErrorCode;
 import com.rikkei.forum.modules.user.dto.request.RoleRequest;
+import com.rikkei.forum.modules.user.dto.request.RoleUpdateRequest;
 import com.rikkei.forum.modules.user.dto.response.RoleResponse;
 import com.rikkei.forum.modules.user.entity.Role;
 import com.rikkei.forum.modules.user.entity.User;
@@ -72,6 +73,19 @@ public class RoleServiceImpl implements RoleService {
 
     @Override
     @Transactional
+    public RoleResponse update(String name, RoleUpdateRequest request) {
+        Role role = roleRepository.findByName(name)
+                .orElseThrow(() -> {
+                    log.warn("Không tìm thấy Vai trò: {}", name);
+                    return new ApiException(ErrorCode.ROLE_NOT_FOUND);
+                });
+
+        role.setDescription(request.description());
+        return roleMapper.toResponse(roleRepository.save(role));
+    }
+
+    @Override
+    @Transactional
     public void deleteRole(String name) {
         if (isSystemRole(name)) {
             throw new ApiException(ErrorCode.ROLE_DELETED_NOT_ALLOWED);
@@ -125,7 +139,8 @@ public class RoleServiceImpl implements RoleService {
     /**
      * Hàm bổ trợ để trả về Role thay cho RoleResponse. <br/>
      * Nếu sử dụng để trả response cho client, sử dụng {@link #find(String)}.
-     * */
+     *
+     */
     @Override
     @Transactional(readOnly = true)
     public Role findRole(String name) {

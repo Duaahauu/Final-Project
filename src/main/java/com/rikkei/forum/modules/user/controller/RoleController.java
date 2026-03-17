@@ -1,6 +1,7 @@
 package com.rikkei.forum.modules.user.controller;
 
 import com.rikkei.forum.modules.user.dto.request.RoleRequest;
+import com.rikkei.forum.modules.user.dto.request.RoleUpdateRequest;
 import com.rikkei.forum.modules.user.dto.response.RoleResponse;
 import com.rikkei.forum.modules.user.service.service.RoleService;
 import jakarta.validation.Valid;
@@ -38,6 +39,12 @@ public class RoleController {
     public ResponseEntity<RoleResponse> createRole(@RequestBody @Valid RoleRequest request) {
         RoleResponse role = roleService.create(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(role);
+    }
+
+    // PUT /admin/roles/{id} — Cập nhật role
+    @PutMapping("/{name}")
+    public ResponseEntity<RoleResponse> updateRole(@PathVariable String name, @RequestBody RoleUpdateRequest request) {
+        return ResponseEntity.ok(roleService.update(name, request));
     }
 
     // DELETE /admin/roles/{id} — Xóa role

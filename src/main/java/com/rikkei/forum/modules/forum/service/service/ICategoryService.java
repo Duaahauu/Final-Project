@@ -9,5 +9,6 @@ public interface ICategoryService {
     List<CategoryResponse> getAllCategories();
     CategoryResponse getCategoryById(Long id);
     CategoryResponse createCategory(CategoryRequest request);
+    CategoryResponse updateCategory(Long id, CategoryRequest request);
     void deleteCategory(Long id);
 }

@@ -124,6 +124,9 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public UserResponse getMe(Long userId) {
         log.info("Đang lấy thông tin người dùng theo ID: {}", userId);
+        if (userId == null) {
+            throw new ApiException(ErrorCode.USER_NOT_FOUND);
+        }
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> {
                     log.error("Không tìm thấy người dùng theo ID: {}", userId);

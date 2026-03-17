@@ -41,7 +41,7 @@ public class SubForumServiceImpl implements ISubForumService {
     @Transactional(readOnly = true)
     public List<SubForumResponse> getSubForumsByCategoryId(Long categoryId) {
         log.info("Đang lấy danh sách chuyên mục con theo danh mục: categoryId={}", categoryId);
-        List<SubForumResponse> responses = subForumRepository.findByCategoryIdOrderBySortOrderAsc(categoryId)
+        List<SubForumResponse> responses = subForumRepository.findByCategoryId(categoryId)
                 .stream()
                 .map(this::toResponse)
                 .collect(Collectors.toList());
@@ -79,7 +79,6 @@ public class SubForumServiceImpl implements ISubForumService {
                 .name(request.getName())
                 .slug(request.getSlug())
                 .description(request.getDescription())
-                .sortOrder(request.getSortOrder() != null ? request.getSortOrder() : true)
                 .isActive(request.getIsActive() != null ? request.getIsActive() : true)
                 .build();
 
@@ -108,7 +107,6 @@ public class SubForumServiceImpl implements ISubForumService {
                 .name(subForum.getName())
                 .slug(subForum.getSlug())
                 .description(subForum.getDescription())
-                .sortOrder(subForum.getSortOrder())
                 .isActive(subForum.getIsActive())
                 .createdAt(subForum.getCreatedAt())
                 .build();
