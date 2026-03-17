@@ -79,7 +79,8 @@ public class AuthServiceImpl implements AuthService {
         log.info("Người dùng: {} đã đăng ký thành công. Đang yêu cầu xác thực email.", request.getEmail());
 
         return new RegisterResponse(
-                "Đăng ký thành công. Hãy xác thực email của bạn."
+                "Đăng ký thành công. Hãy xác thực email của bạn.",
+                true
         );
     }
 

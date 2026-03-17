@@ -39,7 +39,11 @@ public class SecurityConfig {
             "/sub-forums/",
 
             // posts
-            "/posts/"
+            "/posts/",
+
+            // categories (public để hiển thị cho user mới đăng ký)
+            "/categories",
+            "/categories/**"
 
     };
 
@@ -67,7 +71,7 @@ public class SecurityConfig {
                 )
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint(authenticationEntryPoint)
-                        .accessDeniedHandler(accessDeniedHandler)
+                        .accessDeniedHandler(accessDeniedHandler)       
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
 

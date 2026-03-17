@@ -124,6 +124,12 @@ public enum ErrorCode {
             "forum.post_deleted"
     ),
 
+    // ===================== SURVEY =======================
+    SURVEY_ALREADY_SUBMITTED(
+            HttpStatus.CONFLICT,
+            "survey.already_submitted"
+    ),
+
     // Placeholder Error Code nếu chưa xác định được lỗi.
     INVALID_REQUEST(HttpStatus.BAD_REQUEST, "Invalid request data"),
     INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "Unexpected error");
