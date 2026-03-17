@@ -125,10 +125,6 @@ public enum ErrorCode {
     ),
 
     // ===================== USER =======================
-    USER_GET_ADMIN_PROFILE(
-            HttpStatus.FORBIDDEN,
-            "user.get_admin_profile"
-    ),
 
     // ===================== SURVEY =======================
     SURVEY_ALREADY_SUBMITTED(
