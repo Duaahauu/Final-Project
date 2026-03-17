@@ -1,15 +1,19 @@
 server:
-  port: 8080
+  port: 8082
   servlet:
     context-path: /api
 
 spring:
   application:
     name: forum
+  messages:
+    basename: messages
+    encoding: UTF-8
+
   datasource:
     url: jdbc:mysql://localhost:3306/forum_db # mọi người đặt tên db là forum_db để thống nhất luôn nhé
     username: root
-    password: Pubgmobilebc123@ # mật khẩu này tùy thuộc vào DB của mọi người nhé
+    password: Pubgmobilebc123@
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
@@ -21,4 +25,36 @@ spring:
     properties:
       hibernate:
         format_sql: true
-        dialect: org.hibernate.dialect.MySQL8Dialect
+        dialect: org.hibernate.dialect.MySQLDialect
+
+cors:
+  allowed-origins:
+    - ${FRONTEND_URL:http://localhost:5173}
+    - ${FRONTEND_URL_ALT:http://localhost:3000}
+  allowed-methods:
+    - GET
+    - POST
+    - PUT
+    - PATCH
+    - DELETE
+    - OPTIONS
+  allowed-headers:
+    - Authorization
+    - Content-Type
+    - Accept
+    - X-Requested-With
+    - Origin
+  exposed-headers:
+    - Authorization
+    - X-Total-Count
+  allow-credentials: true
+  max-age: 3600
+
+jwt:
+  # Secret 256-bit (generated). KHÔNG commit key này lên production!
+  secret: "cY6/cMw6/xvUTAet9JeIQw2LvGzdp3pzs3nCpUzXJBY="
+  # Access Token: 1 giờ (ms)
+  access-token-expiration: 3600000
+  # Refresh Token: 30 ngày (ms)
+  refresh-token-expiration: 2592000000
+  issuer: forum-viet

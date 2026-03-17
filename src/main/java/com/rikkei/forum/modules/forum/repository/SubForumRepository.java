@@ -1,0 +1,25 @@
+package com.rikkei.forum.modules.forum.repository;
+
+import com.rikkei.forum.modules.forum.model.entity.SubForum;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface SubForumRepository extends JpaRepository<SubForum, Long> {
+
+    @Query("SELECT sf FROM SubForum sf JOIN FETCH sf.category WHERE sf.category.id = :categoryId")
+    List<SubForum> findByCategoryId(@Param("categoryId") Long categoryId);
+
+    @Query("SELECT sf FROM SubForum sf JOIN FETCH sf.category")
+    List<SubForum> findAllWithCategory();
+
+    @Query("SELECT sf FROM SubForum sf JOIN FETCH sf.category WHERE sf.id = :id")
+    Optional<SubForum> findByIdWithCategory(@Param("id") Long id);
+
+    boolean existsBySlug(String slug);
+}
