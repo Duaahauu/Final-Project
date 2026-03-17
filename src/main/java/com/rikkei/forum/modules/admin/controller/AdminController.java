@@ -3,7 +3,7 @@ package com.rikkei.forum.modules.admin.controller;
 import com.rikkei.forum.modules.admin.service.service.AdminService;
 import com.rikkei.forum.modules.auth.dto.request.LoginRequest;
 import com.rikkei.forum.modules.auth.dto.response.LoginResponse;
-import com.rikkei.forum.modules.auth.dto.response.UserResponse;
+import com.rikkei.forum.modules.user.dto.response.UserResponse;
 import com.rikkei.forum.modules.auth.service.service.AuthService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
