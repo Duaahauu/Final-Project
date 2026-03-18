@@ -129,6 +129,10 @@ public enum ErrorCode {
             HttpStatus.CONFLICT,
             "survey.already_submitted"
     ),
+    SURVEY_NOT_FOUND(
+            HttpStatus.NOT_FOUND,
+            "survey.not_found"
+    ),
 
     // Placeholder Error Code nếu chưa xác định được lỗi.
     INVALID_REQUEST(HttpStatus.BAD_REQUEST, "Invalid request data"),
