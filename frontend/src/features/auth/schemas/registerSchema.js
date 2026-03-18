@@ -17,14 +17,14 @@ export const registerRules = {
     { required: true, message: 'Vui lòng nhập mật khẩu' },
     { min: 8, message: 'Mật khẩu phải từ 8 ký tự' },
   ],
-  confirmPassword: ({ getFieldValue }) => [
+  confirmPassword: [
     { required: true, message: 'Vui lòng xác nhận mật khẩu' },
-    {
+    ({ getFieldValue }) => ({
       validator(_, value) {
         if (!value || getFieldValue('password') === value) return Promise.resolve();
         return Promise.reject(new Error('Mật khẩu không khớp!'));
       },
-    },
+    }),
   ],
   agreement: [
     {

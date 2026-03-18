@@ -1,20 +1,27 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
+import { Spin } from 'antd';
 import { AuthLayout } from '../layout/Authlayout';
 import { LoginPage } from '../features/auth/pages/LoginPage';
 import { RegisterPage } from '../features/auth/pages/RegisterPage';
 import { ForumPage } from '../features/forum/pages/ForumPage';
 import { GuestForumPage } from '../features/forum/pages/GuestForumPage';
 
+const Loading = () => (
+  <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
+    <Spin size="large" />
+  </div>
+);
+
 const PrivateRoute = ({ children }) => {
   const { isAuthenticated, sessionLoading } = useSelector((state) => state.auth);
-  if (sessionLoading) return null; // Chờ check session xong mới quyết định
+  if (sessionLoading) return <Loading />;
   return isAuthenticated ? children : <Navigate to="/login" replace />;
 };
 
 const PublicRoute = ({ children }) => {
   const { isAuthenticated, sessionLoading } = useSelector((state) => state.auth);
-  if (sessionLoading) return null;
+  if (sessionLoading) return <Loading />;
   return isAuthenticated ? <Navigate to="/forum" replace /> : children;
 };
 
