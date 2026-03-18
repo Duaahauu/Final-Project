@@ -127,7 +127,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         response.setContentType("application/json");
         response.getWriter().write("""
                 {
-                  "code": "ACCESS_TOKEN_EXPIRED"
+                  "code": "ACCESS_TOKEN_EXPIRED",
+                  "message": "Phiên đăng nhập hết hạn"
                 }
                 """);
     }
