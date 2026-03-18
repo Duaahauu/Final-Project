@@ -510,7 +510,6 @@ Cookie: accessToken={{authorAccessToken}}
 {
   "title": "Updated title",
   "content": "Updated content by author",
-  "tags": ["java", "spring"],
   "attachmentUrls": ["https://example.com/a.png", "https://example.com/b.pdf"]
 }
 > {%
@@ -518,7 +517,6 @@ Cookie: accessToken={{authorAccessToken}}
     client.assert(response.status === 200);
     client.assert(response.body.title === "Updated title");
     client.assert(response.body.content === "Updated content by author");
-    client.assert(Array.isArray(response.body.tags) && response.body.tags.length === 2);
     client.assert(Array.isArray(response.body.attachmentUrls) && response.body.attachmentUrls.length === 2);
     client.assert(response.body.status === client.global.get("postStatusBeforeEdit"));
   });

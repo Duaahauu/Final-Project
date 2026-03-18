@@ -17,7 +17,6 @@ public class PostResponse {
     private Long authorId;
     private String title;
     private String content;
-    private List<String> tags;
     private List<String> attachmentUrls;
     private String status;
     private Integer viewCount;

@@ -38,15 +38,6 @@ public class Post {
 
     @ElementCollection
     @CollectionTable(
-            name = "post_tags",
-            joinColumns = @JoinColumn(name = "post_id")
-    )
-    @Column(name = "tag", length = 100)
-    @Builder.Default
-    private List<String> tags = new ArrayList<>();
-
-    @ElementCollection
-    @CollectionTable(
             name = "post_attachments",
             joinColumns = @JoinColumn(name = "post_id")
     )

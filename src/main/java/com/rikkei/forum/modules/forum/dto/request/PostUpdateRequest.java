@@ -19,7 +19,5 @@ public class PostUpdateRequest {
 
     private String content;
 
-    private List<String> tags;
-
     private List<String> attachmentUrls;
 }

@@ -141,9 +141,6 @@ public class PostServiceImpl implements IPostService {
         if (request.getContent() != null) {
             post.setContent(request.getContent());
         }
-        if (request.getTags() != null) {
-            post.setTags(request.getTags());
-        }
         if (request.getAttachmentUrls() != null) {
             post.setAttachmentUrls(request.getAttachmentUrls());
         }
@@ -161,7 +158,6 @@ public class PostServiceImpl implements IPostService {
                 .authorId(post.getAuthorId())
                 .title(post.getTitle())
                 .content(post.getContent())
-                .tags(post.getTags())
                 .attachmentUrls(post.getAttachmentUrls())
                 .status(post.getStatus().name())
                 .viewCount(post.getViewCount())
