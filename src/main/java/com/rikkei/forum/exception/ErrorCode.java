@@ -129,6 +129,10 @@ public enum ErrorCode {
         HttpStatus.FORBIDDEN,
         "user.get_admin_profile"
     ),
+    SURVEY_NOT_FOUND(
+            HttpStatus.NOT_FOUND,
+            "survey.not_found"
+    ),
 
     // Placeholder Error Code nếu chưa xác định được lỗi.
     INVALID_REQUEST(HttpStatus.BAD_REQUEST, "Invalid request data"),

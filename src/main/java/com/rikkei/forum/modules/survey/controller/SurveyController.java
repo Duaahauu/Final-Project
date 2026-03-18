@@ -23,4 +23,12 @@ public class SurveyController {
             @RequestBody SurveyRequest request) {
         return ResponseEntity.ok(surveyService.submit(userId, request));
     }
+
+    @PreAuthorize("hasRole('USER')")
+    @PutMapping("/update")
+    public ResponseEntity<SurveyResponse> update(
+            @AuthenticationPrincipal Long userId,
+            @RequestBody SurveyRequest request) {
+        return ResponseEntity.ok(surveyService.update(userId, request));
+    }
 }
