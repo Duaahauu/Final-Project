@@ -1,5 +1,6 @@
 package com.rikkei.forum.modules.forum.service.impl;
 
+import com.rikkei.forum.common.mapper.CategoryMapper;
 import com.rikkei.forum.exception.ApiException;
 import com.rikkei.forum.exception.ErrorCode;
 import com.rikkei.forum.modules.forum.dto.request.CategoryRequest;
@@ -21,6 +22,7 @@ import java.util.stream.Collectors;
 public class CategoryServiceImpl implements ICategoryService {
 
     private final CategoryRepository categoryRepository;
+    private final CategoryMapper categoryMapper;
 
     @Override
     @Transactional(readOnly = true)
@@ -79,14 +81,7 @@ public class CategoryServiceImpl implements ICategoryService {
             return new ApiException(ErrorCode.FORUM_CATEGORY_NOT_FOUND);
         });
 
-        Category updated = Category
-                .builder()
-                .name(category.getName())
-                .slug(category.getSlug())
-                .description(category.getDescription())
-                .iconUrl(category.getIconUrl())
-                .build();
-
+        Category updated = categoryMapper.updateCategory(category, request);
         return toResponse(categoryRepository.save(updated));
     }
 
