@@ -12,10 +12,10 @@ import java.util.Optional;
 @Repository
 public interface SubForumRepository extends JpaRepository<SubForum, Long> {
 
-    @Query("SELECT sf FROM SubForum sf JOIN FETCH sf.category WHERE sf.category.id = :categoryId ORDER BY sf.sortOrder ASC")
-    List<SubForum> findByCategoryIdOrderBySortOrderAsc(@Param("categoryId") Long categoryId);
+    @Query("SELECT sf FROM SubForum sf JOIN FETCH sf.category WHERE sf.category.id = :categoryId")
+    List<SubForum> findByCategoryId(@Param("categoryId") Long categoryId);
 
-    @Query("SELECT sf FROM SubForum sf JOIN FETCH sf.category ORDER BY sf.sortOrder ASC")
+    @Query("SELECT sf FROM SubForum sf JOIN FETCH sf.category")
     List<SubForum> findAllWithCategory();
 
     @Query("SELECT sf FROM SubForum sf JOIN FETCH sf.category WHERE sf.id = :id")

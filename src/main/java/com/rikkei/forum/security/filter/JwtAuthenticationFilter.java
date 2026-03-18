@@ -43,13 +43,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         if (!jwtService.verifySignature(token)) {
-            filterChain.doFilter(request, response);
+            writeJWTFilterErrorResponses(response);
             return;
         }
 
         if (invalidTokenService.isInvalid(token)) {
             log.warn("[JWT Filter] Token đã bị vô hiệu hóa | path: {}", request.getRequestURI());
-            filterChain.doFilter(request, response);
+            writeJWTFilterErrorResponses(response);
             return;
         }
 
@@ -84,6 +84,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
+        String uri = request.getRequestURI();
+        String contextPath = request.getContextPath();
+        String path = uri.substring(contextPath.length());
+
+        return path.startsWith("/auth/") && !path.startsWith("/auth/me");
+    }
+
     // Helper methods
 
     private String extractCookie(HttpServletRequest request) {
@@ -101,6 +110,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         return null;
     }
 
+    private void writeJWTFilterErrorResponses(HttpServletResponse response) throws IOException {
+        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        response.setContentType("application/json");
+        response.getWriter().write("""
+                {
+                  "code": "ACCESS_TOKEN_EXPIRED"
+                }
+                """);
+    }
 
 }
 

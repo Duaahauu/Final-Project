@@ -9,7 +9,7 @@ import com.rikkei.forum.modules.forum.model.entity.Post;
 import com.rikkei.forum.modules.forum.model.entity.SubForum;
 import com.rikkei.forum.modules.forum.repository.PostRepository;
 import com.rikkei.forum.modules.forum.repository.SubForumRepository;
-import com.rikkei.forum.modules.forum.service.IPostService;
+import com.rikkei.forum.modules.forum.service.service.IPostService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

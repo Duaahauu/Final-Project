@@ -1,7 +1,10 @@
-package com.rikkei.forum.modules.auth.controller;
+package com.rikkei.forum.modules.user.controller;
 
-import com.rikkei.forum.modules.user.entity.Role;
-import com.rikkei.forum.modules.auth.service.service.RoleService;
+import com.rikkei.forum.modules.user.dto.request.RoleRequest;
+import com.rikkei.forum.modules.user.dto.request.RoleUpdateRequest;
+import com.rikkei.forum.modules.user.dto.response.RoleResponse;
+import com.rikkei.forum.modules.user.service.service.RoleService;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -16,25 +19,32 @@ import java.util.List;
 @RestController
 @RequestMapping("/admin/roles")
 @RequiredArgsConstructor
-@PreAuthorize("hasRole('ROLE_ADMIN')")
+@PreAuthorize("hasRole('ADMIN')")
 public class RoleController {
 
     private final RoleService roleService;
 
     // GET /admin/roles — Lấy danh sách tất cả role
     @GetMapping
-    public ResponseEntity<List<Role>> getAllRoles() {
-        List<Role> roles = roleService.getAllRoles();
-        ResponseEntity<List<Role>> response = ResponseEntity.ok(roles);
+    public ResponseEntity<List<RoleResponse>> getAllRoles() {
+        log.info("Hiển thị danh sách các Vai trò");
+        List<RoleResponse> roles = roleService.getAllRoles();
+        ResponseEntity<List<RoleResponse>> response = ResponseEntity.ok(roles);
         log.info("Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: {}", roles.size());
         return response;
     }
 
     // POST /admin/roles — Tạo role mới
     @PostMapping
-    public ResponseEntity<Role> createRole(@RequestParam @NotBlank String name) {
-        Role role = roleService.create(name);
+    public ResponseEntity<RoleResponse> createRole(@RequestBody @Valid RoleRequest request) {
+        RoleResponse role = roleService.create(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(role);
+    }
+
+    // PUT /admin/roles/{id} — Cập nhật role
+    @PutMapping("/{name}")
+    public ResponseEntity<RoleResponse> updateRole(@PathVariable String name, @RequestBody RoleUpdateRequest request) {
+        return ResponseEntity.ok(roleService.update(name, request));
     }
 
     // DELETE /admin/roles/{id} — Xóa role

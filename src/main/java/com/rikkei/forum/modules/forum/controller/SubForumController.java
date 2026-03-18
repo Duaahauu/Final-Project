@@ -2,7 +2,7 @@ package com.rikkei.forum.modules.forum.controller;
 
 import com.rikkei.forum.modules.forum.dto.request.SubForumRequest;
 import com.rikkei.forum.modules.forum.dto.response.SubForumResponse;
-import com.rikkei.forum.modules.forum.service.ISubForumService;
+import com.rikkei.forum.modules.forum.service.service.ISubForumService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/sub-forums")
+@RequestMapping("/subforums")
 @RequiredArgsConstructor
 public class SubForumController {
 

@@ -155,10 +155,10 @@
 2026-03-10 16:49:23 [main] [] DEBUG com.rikkei.forum.security.filter.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
 2026-03-10 16:49:23 [main] [] DEBUG com.rikkei.forum.logging.CorrelationIdFilter - Filter 'correlationIdFilter' configured for use
 2026-03-10 16:49:23 [main] [] DEBUG com.rikkei.forum.logging.RequestLoggingFilter - Filter 'requestLoggingFilter' configured for use
-2026-03-10 16:49:23 [main] [] INFO  com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Đã tạo vai trò: ROLE_MODERATOR
-2026-03-10 16:49:23 [main] [] INFO  com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Đã tạo vai trò: ROLE_ADMIN
-2026-03-10 16:49:23 [main] [] INFO  com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Đang tìm kiếm Vai trò: ROLE_ADMIN
-2026-03-10 16:49:24 [main] [] INFO  com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Đã tạo tài khoản admin: admin@forum.vn
+2026-03-10 16:49:23 [main] [] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đã tạo vai trò: ROLE_MODERATOR
+2026-03-10 16:49:23 [main] [] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đã tạo vai trò: ROLE_ADMIN
+2026-03-10 16:49:23 [main] [] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang tìm kiếm Vai trò: ROLE_ADMIN
+2026-03-10 16:49:24 [main] [] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đã tạo tài khoản admin: admin@forum.vn
 2026-03-10 16:49:24 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 4.756 seconds (process running for 5.08)
 2026-03-10 16:49:42 [http-nio-8082-exec-1] [] DEBUG com.rikkei.forum.security.filter.JwtAuthenticationFilter - [JWT Filter] Xác thực userId=5 | path: /api/auth/login
 2026-03-10 16:49:42 [http-nio-8082-exec-1] [206666d6-e82b-4a34-8149-03127df0c010] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang khởi tạo access token và refresh token cho người dùng: admin@forum.vn
@@ -166,16 +166,16 @@
 2026-03-10 16:49:50 [http-nio-8082-exec-2] [] DEBUG com.rikkei.forum.security.filter.JwtAuthenticationFilter - [JWT Filter] Xác thực userId=8 | path: /api/admin/roles
 2026-03-10 16:49:50 [http-nio-8082-exec-2] [e5389449-6ffe-452e-bd9c-959c914ef667] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=17ms
 2026-03-10 16:50:18 [http-nio-8082-exec-8] [] DEBUG com.rikkei.forum.security.filter.JwtAuthenticationFilter - [JWT Filter] Xác thực userId=8 | path: /api/admin/roles
-2026-03-10 16:50:18 [http-nio-8082-exec-8] [5df8e041-6463-4742-98da-bf52ce82782c] INFO  com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Đang tìm kiếm Vai trò: ADMIN
-2026-03-10 16:50:18 [http-nio-8082-exec-8] [5df8e041-6463-4742-98da-bf52ce82782c] WARN  com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Không tìm thấy Vai trò: ADMIN, đang khởi tạo...
+2026-03-10 16:50:18 [http-nio-8082-exec-8] [5df8e041-6463-4742-98da-bf52ce82782c] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang tìm kiếm Vai trò: ADMIN
+2026-03-10 16:50:18 [http-nio-8082-exec-8] [5df8e041-6463-4742-98da-bf52ce82782c] WARN  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Không tìm thấy Vai trò: ADMIN, đang khởi tạo...
 2026-03-10 16:50:18 [http-nio-8082-exec-8] [5df8e041-6463-4742-98da-bf52ce82782c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/roles status=201 time=30ms
 2026-03-10 16:51:01 [http-nio-8082-exec-4] [] DEBUG com.rikkei.forum.security.filter.JwtAuthenticationFilter - [JWT Filter] Xác thực userId=8 | path: /api/admin/roles/4
-2026-03-10 16:51:01 [http-nio-8082-exec-4] [4cdcab60-c347-4419-93d4-18f8fd24369c] INFO  com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Đang tìm kiếm Vai trò theo ID: 4
-2026-03-10 16:51:01 [http-nio-8082-exec-4] [4cdcab60-c347-4419-93d4-18f8fd24369c] INFO  com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Đang xóa Vai trò: ADMIN
+2026-03-10 16:51:01 [http-nio-8082-exec-4] [4cdcab60-c347-4419-93d4-18f8fd24369c] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang tìm kiếm Vai trò theo ID: 4
+2026-03-10 16:51:01 [http-nio-8082-exec-4] [4cdcab60-c347-4419-93d4-18f8fd24369c] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang xóa Vai trò: ADMIN
 2026-03-10 16:51:01 [http-nio-8082-exec-4] [4cdcab60-c347-4419-93d4-18f8fd24369c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/4 status=204 time=19ms
 2026-03-10 16:51:02 [http-nio-8082-exec-5] [] DEBUG com.rikkei.forum.security.filter.JwtAuthenticationFilter - [JWT Filter] Xác thực userId=8 | path: /api/admin/roles/4
-2026-03-10 16:51:02 [http-nio-8082-exec-5] [9ec47543-f34c-4ebd-afd6-79ea94e5d062] INFO  com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Đang tìm kiếm Vai trò theo ID: 4
-2026-03-10 16:51:02 [http-nio-8082-exec-5] [9ec47543-f34c-4ebd-afd6-79ea94e5d062] ERROR com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Không tìm thấy Vai trò theo ID: 4
+2026-03-10 16:51:02 [http-nio-8082-exec-5] [9ec47543-f34c-4ebd-afd6-79ea94e5d062] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang tìm kiếm Vai trò theo ID: 4
+2026-03-10 16:51:02 [http-nio-8082-exec-5] [9ec47543-f34c-4ebd-afd6-79ea94e5d062] ERROR com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Không tìm thấy Vai trò theo ID: 4
 2026-03-10 16:51:02 [http-nio-8082-exec-5] [9ec47543-f34c-4ebd-afd6-79ea94e5d062] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/4 status=404 time=16ms
 2026-03-10 16:53:24 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 30464 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei)
 2026-03-10 16:53:24 [main] [] DEBUG com.rikkei.forum.ForumApplication - Running with Spring Boot v3.5.11, Spring v6.2.16
@@ -184,7 +184,7 @@
 2026-03-10 16:53:27 [main] [] DEBUG com.rikkei.forum.security.filter.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
 2026-03-10 16:53:27 [main] [] DEBUG com.rikkei.forum.logging.CorrelationIdFilter - Filter 'correlationIdFilter' configured for use
 2026-03-10 16:53:27 [main] [] DEBUG com.rikkei.forum.logging.RequestLoggingFilter - Filter 'requestLoggingFilter' configured for use
-2026-03-10 16:53:27 [main] [] INFO  com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Tài khoản admin đã tồn tại, bỏ qua.
+2026-03-10 16:53:27 [main] [] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Tài khoản admin đã tồn tại, bỏ qua.
 2026-03-10 16:53:28 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 4.673 seconds (process running for 5.005)
 2026-03-10 16:53:51 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 7124 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei)
 2026-03-10 16:53:51 [main] [] DEBUG com.rikkei.forum.ForumApplication - Running with Spring Boot v3.5.11, Spring v6.2.16
@@ -193,7 +193,7 @@
 2026-03-10 16:53:54 [main] [] DEBUG com.rikkei.forum.security.filter.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
 2026-03-10 16:53:54 [main] [] DEBUG com.rikkei.forum.logging.CorrelationIdFilter - Filter 'correlationIdFilter' configured for use
 2026-03-10 16:53:54 [main] [] DEBUG com.rikkei.forum.logging.RequestLoggingFilter - Filter 'requestLoggingFilter' configured for use
-2026-03-10 16:53:54 [main] [] INFO  com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Tài khoản admin đã tồn tại, bỏ qua.
+2026-03-10 16:53:54 [main] [] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Tài khoản admin đã tồn tại, bỏ qua.
 2026-03-10 16:53:55 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 4.596 seconds (process running for 4.907)
 2026-03-10 16:54:05 [http-nio-8082-exec-1] [] DEBUG com.rikkei.forum.security.filter.JwtAuthenticationFilter - [JWT Filter] Xác thực userId=8 | path: /api/swagger-ui/index.html
 2026-03-10 16:54:05 [http-nio-8082-exec-1] [4c08e895-5572-461e-93bf-71f4d7397d7b] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.html status=200 time=23ms
@@ -218,17 +218,17 @@
 2026-03-10 16:54:11 [http-nio-8082-exec-10] [586edd39-f764-4862-9961-cb2ec4411af3] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 8
 2026-03-10 16:54:11 [http-nio-8082-exec-10] [586edd39-f764-4862-9961-cb2ec4411af3] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=49ms
 2026-03-10 16:54:41 [http-nio-8082-exec-1] [] DEBUG com.rikkei.forum.security.filter.JwtAuthenticationFilter - [JWT Filter] Xác thực userId=8 | path: /api/admin/roles
-2026-03-10 16:54:41 [http-nio-8082-exec-1] [77ac302f-b1f9-4de9-9286-7f8063af5859] INFO  com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Đang tìm kiếm Vai trò: ADMIN
+2026-03-10 16:54:41 [http-nio-8082-exec-1] [77ac302f-b1f9-4de9-9286-7f8063af5859] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang tìm kiếm Vai trò: ADMIN
 2026-03-10 16:54:41 [http-nio-8082-exec-1] [77ac302f-b1f9-4de9-9286-7f8063af5859] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/roles status=201 time=55ms
 2026-03-10 16:55:33 [http-nio-8082-exec-5] [] DEBUG com.rikkei.forum.security.filter.JwtAuthenticationFilter - [JWT Filter] Xác thực userId=8 | path: /api/admin/roles
-2026-03-10 16:55:33 [http-nio-8082-exec-5] [595e2a9a-6640-40d0-8f50-0c1e5889f85c] INFO  com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Đang tìm kiếm Vai trò: New
-2026-03-10 16:55:33 [http-nio-8082-exec-5] [595e2a9a-6640-40d0-8f50-0c1e5889f85c] WARN  com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Không tìm thấy Vai trò: New, đang khởi tạo...
+2026-03-10 16:55:33 [http-nio-8082-exec-5] [595e2a9a-6640-40d0-8f50-0c1e5889f85c] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang tìm kiếm Vai trò: New
+2026-03-10 16:55:33 [http-nio-8082-exec-5] [595e2a9a-6640-40d0-8f50-0c1e5889f85c] WARN  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Không tìm thấy Vai trò: New, đang khởi tạo...
 2026-03-10 16:55:33 [http-nio-8082-exec-5] [595e2a9a-6640-40d0-8f50-0c1e5889f85c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/roles status=201 time=29ms
 2026-03-10 16:56:09 [http-nio-8082-exec-8] [] DEBUG com.rikkei.forum.security.filter.JwtAuthenticationFilter - [JWT Filter] Xác thực userId=8 | path: /api/admin/roles/5
-2026-03-10 16:56:09 [http-nio-8082-exec-8] [4fc90fc1-5489-477f-ac1d-0a77fd4b25f4] INFO  com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Đang tìm kiếm Vai trò theo ID: 5
-2026-03-10 16:56:09 [http-nio-8082-exec-8] [4fc90fc1-5489-477f-ac1d-0a77fd4b25f4] INFO  com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Đang xóa Vai trò: ROLE_New
+2026-03-10 16:56:09 [http-nio-8082-exec-8] [4fc90fc1-5489-477f-ac1d-0a77fd4b25f4] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang tìm kiếm Vai trò theo ID: 5
+2026-03-10 16:56:09 [http-nio-8082-exec-8] [4fc90fc1-5489-477f-ac1d-0a77fd4b25f4] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang xóa Vai trò: ROLE_New
 2026-03-10 16:56:09 [http-nio-8082-exec-8] [4fc90fc1-5489-477f-ac1d-0a77fd4b25f4] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/5 status=204 time=15ms
 2026-03-10 16:56:10 [http-nio-8082-exec-7] [] DEBUG com.rikkei.forum.security.filter.JwtAuthenticationFilter - [JWT Filter] Xác thực userId=8 | path: /api/admin/roles/5
-2026-03-10 16:56:10 [http-nio-8082-exec-7] [877d9adb-c71e-4043-bd13-75869daf6811] INFO  com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Đang tìm kiếm Vai trò theo ID: 5
-2026-03-10 16:56:10 [http-nio-8082-exec-7] [877d9adb-c71e-4043-bd13-75869daf6811] ERROR com.rikkei.forum.modules.auth.service.impl.RoleServiceImpl - Không tìm thấy Vai trò theo ID: 5
+2026-03-10 16:56:10 [http-nio-8082-exec-7] [877d9adb-c71e-4043-bd13-75869daf6811] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang tìm kiếm Vai trò theo ID: 5
+2026-03-10 16:56:10 [http-nio-8082-exec-7] [877d9adb-c71e-4043-bd13-75869daf6811] ERROR com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Không tìm thấy Vai trò theo ID: 5
 2026-03-10 16:56:10 [http-nio-8082-exec-7] [877d9adb-c71e-4043-bd13-75869daf6811] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/5 status=404 time=11ms

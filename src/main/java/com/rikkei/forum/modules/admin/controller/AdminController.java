@@ -22,6 +22,7 @@ import java.util.stream.Collectors;
 @RequestMapping("/admin")
 @Slf4j
 @RequiredArgsConstructor
+@PreAuthorize("hasRole('ADMIN')")
 public class AdminController {
 
     private final AdminService adminService;
@@ -39,6 +40,7 @@ public class AdminController {
         return ResponseEntity.ok(users);
     }
 
+    @PreAuthorize("permitAll()")
     @PostMapping("/login")
     public ResponseEntity<LoginResponse>  login (
             @Valid @RequestBody LoginRequest request,
@@ -48,8 +50,8 @@ public class AdminController {
         String deviceInfo = servletRequest.getHeader("User-Agent");
 
         LoginResponse tokens = adminService.login(request, ipAddress, deviceInfo);
-        authService.createCookie(tokens.accessToken(), response, "/admin");
-        authService.createRefreshCookie(tokens.refreshToken(), response, "/admin");
+        authService.createCookie(tokens.accessToken(), response);
+        authService.createRefreshCookie(tokens.refreshToken(), response);
         return ResponseEntity.ok(tokens);
 
     }
