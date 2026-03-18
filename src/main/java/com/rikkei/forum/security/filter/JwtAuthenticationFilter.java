@@ -1,5 +1,6 @@
 package com.rikkei.forum.security.filter;
 
+import com.rikkei.forum.config.properties.EndpointProperties;
 import com.rikkei.forum.security.service.InvalidTokenService;
 import com.rikkei.forum.security.service.JwtService;
 import jakarta.servlet.FilterChain;
@@ -13,6 +14,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
+import org.springframework.util.AntPathMatcher;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -29,6 +31,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
     private final InvalidTokenService invalidTokenService;
+
+    private final EndpointProperties endpointProperties;
+    private final AntPathMatcher pathMatcher = new AntPathMatcher();
 
     @Override
     protected void doFilterInternal(
@@ -90,7 +95,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String contextPath = request.getContextPath();
         String path = uri.substring(contextPath.length());
 
-        return path.startsWith("/auth/") && !path.startsWith("/auth/me");
+        if (path.startsWith("/auth/me")) {
+            return false;
+        }
+
+        return endpointProperties
+                .getPublicEndpoints()
+                .stream()
+                .anyMatch(pattern -> pathMatcher.match(pattern, path));
     }
 
     // Helper methods
@@ -115,7 +127,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         response.setContentType("application/json");
         response.getWriter().write("""
                 {
-                  "code": "ACCESS_TOKEN_EXPIRED"
+                  "code": "ACCESS_TOKEN_EXPIRED",
+                  "message": "Phiên đăng nhập hết hạn"
                 }
                 """);
     }

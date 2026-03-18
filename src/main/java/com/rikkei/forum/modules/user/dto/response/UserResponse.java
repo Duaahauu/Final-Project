@@ -1,4 +1,4 @@
-package com.rikkei.forum.modules.auth.dto.response;
+package com.rikkei.forum.modules.user.dto.response;
 
 import com.rikkei.forum.modules.user.entity.Role;
 import com.rikkei.forum.modules.user.entity.User;

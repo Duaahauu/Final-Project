@@ -56,4 +56,36 @@ public class SurveyServiceImpl implements SurveyService {
 
         return new SurveyResponse(userId, request.skipped(), selectedIds, survey.getCompletedAt());
     }
+
+    @Override
+    @Transactional
+    public SurveyResponse update(Long userId, SurveyRequest request) {
+        UserSurvey survey = userSurveyRepository.findByUserId(userId)
+                .orElseThrow(() -> {
+                    log.warn("Không tìm thấy khảo sát của người dùng ID {}", userId);
+                    return new ApiException(ErrorCode.SURVEY_NOT_FOUND);
+                });
+
+        Set<Category> selectedCategories = survey.getCategories();
+
+        if (!request.skipped()) {
+            if (request.categoryIds() != null && !request.categoryIds().isEmpty()) {
+                selectedCategories = new HashSet<>(categoryRepository.findAllById(request.categoryIds()));
+            } else {
+                selectedCategories = new HashSet<>();
+            }
+            survey.setCategories(selectedCategories);
+        }
+
+        survey.setSkipped(request.skipped());
+
+        userSurveyRepository.save(survey);
+        log.info("Người dùng ID {} đã cập nhật khảo sát", userId);
+
+        List<Long> selectedIds = selectedCategories.stream()
+                .map(Category::getId)
+                .toList();
+
+        return new SurveyResponse(userId, request.skipped(), selectedIds, survey.getCompletedAt());
+    }
 }
