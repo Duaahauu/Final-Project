@@ -1,5 +1,6 @@
 package com.rikkei.forum.modules.survey.controller;
 
+import com.rikkei.forum.modules.survey.dto.response.StatusResponse;
 import com.rikkei.forum.modules.survey.dto.request.SurveyRequest;
 import com.rikkei.forum.modules.survey.dto.response.SurveyResponse;
 import com.rikkei.forum.modules.survey.service.service.SurveyService;
@@ -30,5 +31,12 @@ public class SurveyController {
             @AuthenticationPrincipal Long userId,
             @RequestBody SurveyRequest request) {
         return ResponseEntity.ok(surveyService.update(userId, request));
+    }
+
+    @PreAuthorize("hasRole('USER')")
+    @GetMapping("/status")
+    public ResponseEntity<StatusResponse> getStatus(
+            @AuthenticationPrincipal Long userId) {
+        return ResponseEntity.ok(surveyService.getStatus(userId));
     }
 }

@@ -5,6 +5,7 @@ import com.rikkei.forum.exception.ErrorCode;
 import com.rikkei.forum.modules.forum.model.entity.Category;
 import com.rikkei.forum.modules.forum.repository.CategoryRepository;
 import com.rikkei.forum.modules.survey.dto.request.SurveyRequest;
+import com.rikkei.forum.modules.survey.dto.response.StatusResponse;
 import com.rikkei.forum.modules.survey.dto.response.SurveyResponse;
 import com.rikkei.forum.modules.survey.entity.UserSurvey;
 import com.rikkei.forum.modules.survey.repository.UserSurveyRepository;
@@ -87,5 +88,12 @@ public class SurveyServiceImpl implements SurveyService {
                 .toList();
 
         return new SurveyResponse(userId, request.skipped(), selectedIds, survey.getCompletedAt());
+    }
+
+    @Override
+    public StatusResponse getStatus(Long userId) {
+        StatusResponse response = new StatusResponse();
+        response.setStatus(userSurveyRepository.existsByUserId(userId));
+        return response;
     }
 }
