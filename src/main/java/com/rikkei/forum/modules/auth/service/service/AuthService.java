@@ -4,7 +4,8 @@ import com.rikkei.forum.modules.auth.dto.request.LoginRequest;
 import com.rikkei.forum.modules.auth.dto.request.RegisterRequest;
 import com.rikkei.forum.modules.auth.dto.response.LoginResponse;
 import com.rikkei.forum.modules.auth.dto.response.RegisterResponse;
-import com.rikkei.forum.modules.auth.dto.response.UserResponse;
+import com.rikkei.forum.modules.user.dto.response.UserProfileResponse;
+import com.rikkei.forum.modules.user.dto.response.UserResponse;
 import jakarta.servlet.http.HttpServletResponse;
 
 public interface AuthService {
@@ -13,7 +14,7 @@ public interface AuthService {
 
     LoginResponse login(LoginRequest request, String ipAddress, String deviceInfo);
 
-    UserResponse getMe(Long userId);
+    UserProfileResponse getMe(Long userId);
 
     void createCookie(String token, HttpServletResponse response);
 

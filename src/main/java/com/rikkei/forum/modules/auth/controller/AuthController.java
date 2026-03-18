@@ -7,7 +7,7 @@ import com.rikkei.forum.modules.auth.dto.request.RegisterRequest;
 import com.rikkei.forum.modules.auth.dto.response.LoginResponse;
 import com.rikkei.forum.modules.auth.dto.response.RefreshTokenResponse;
 import com.rikkei.forum.modules.auth.dto.response.RegisterResponse;
-import com.rikkei.forum.modules.auth.dto.response.UserResponse;
+import com.rikkei.forum.modules.user.dto.response.UserResponse;
 import com.rikkei.forum.modules.auth.service.service.AuthService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

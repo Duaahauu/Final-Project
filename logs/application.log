@@ -1,276 +1,4 @@
-2026-03-17 09:07:08 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 14476 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
-2026-03-17 09:07:08 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
-2026-03-17 09:07:11 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-17 09:07:15 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 7.603 seconds (process running for 8.165)
-2026-03-17 09:07:31 [http-nio-8082-exec-2] [b6c4a515-793c-459e-9369-d30252b170b1] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng đang đăng nhập: tiidun28@gmail.com
-2026-03-17 09:07:31 [http-nio-8082-exec-2] [b6c4a515-793c-459e-9369-d30252b170b1] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang khởi tạo access token và refresh token cho người dùng: tiidun28@gmail.com
-2026-03-17 09:07:31 [http-nio-8082-exec-2] [b6c4a515-793c-459e-9369-d30252b170b1] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng: tiidun28@gmail.com đã đăng nhập thành công.
-2026-03-17 09:07:31 [http-nio-8082-exec-2] [b6c4a515-793c-459e-9369-d30252b170b1] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/login status=200 time=611ms
-2026-03-17 09:07:31 [http-nio-8082-exec-5] [353b0f80-b3dd-44c6-9185-062f5bd3c453] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:07:31 [http-nio-8082-exec-4] [fc626549-47a4-434c-be0c-dbaafe774265] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=5ms
-2026-03-17 09:07:31 [http-nio-8082-exec-5] [353b0f80-b3dd-44c6-9185-062f5bd3c453] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đã truy xuất 1 bài đăng
-2026-03-17 09:07:31 [http-nio-8082-exec-5] [353b0f80-b3dd-44c6-9185-062f5bd3c453] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts status=200 time=21ms
-2026-03-17 09:07:31 [http-nio-8082-exec-3] [ecf5e7c1-836a-4ad5-80eb-82e0d234038f] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:07:31 [http-nio-8082-exec-3] [ecf5e7c1-836a-4ad5-80eb-82e0d234038f] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đã truy xuất 1 bài đăng
-2026-03-17 09:07:31 [http-nio-8082-exec-3] [ecf5e7c1-836a-4ad5-80eb-82e0d234038f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts status=200 time=8ms
-2026-03-17 09:07:31 [http-nio-8082-exec-6] [0441e6f8-f455-4b80-8005-50bf72dc4acd] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=2ms
-2026-03-17 09:07:31 [http-nio-8082-exec-7] [48969cfd-ab35-4862-946d-38ee2486da1f] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [15152f79-d8a3-4bf4-8fe2-f00ee34a1c67]
-2026-03-17 09:07:31 [http-nio-8082-exec-7] [48969cfd-ab35-4862-946d-38ee2486da1f] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:07:31 [http-nio-8082-exec-7] [48969cfd-ab35-4862-946d-38ee2486da1f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=24ms
-2026-03-17 09:07:31 [http-nio-8082-exec-10] [] WARN  com.rikkei.forum.security.service.JwtServiceImpl - [JWT] Token không hợp lệ: Invalid compact JWT string: Compact JWSs must contain exactly 2 period characters, and compact JWEs must contain exactly 4.  Found: 0
-2026-03-17 09:07:31 [http-nio-8082-exec-1] [] WARN  com.rikkei.forum.security.service.JwtServiceImpl - [JWT] Token không hợp lệ: Invalid compact JWT string: Compact JWSs must contain exactly 2 period characters, and compact JWEs must contain exactly 4.  Found: 0
-2026-03-17 09:07:31 [http-nio-8082-exec-5] [6857a30c-b425-4afa-a9c9-7a5c8e8876b0] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [15152f79-d8a3-4bf4-8fe2-f00ee34a1c67]
-2026-03-17 09:07:31 [http-nio-8082-exec-5] [6857a30c-b425-4afa-a9c9-7a5c8e8876b0] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:07:31 [http-nio-8082-exec-5] [6857a30c-b425-4afa-a9c9-7a5c8e8876b0] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=7ms
-2026-03-17 09:07:31 [http-nio-8082-exec-4] [] WARN  com.rikkei.forum.security.service.JwtServiceImpl - [JWT] Token không hợp lệ: Invalid compact JWT string: Compact JWSs must contain exactly 2 period characters, and compact JWEs must contain exactly 4.  Found: 0
-2026-03-17 09:07:41 [http-nio-8082-exec-6] [] WARN  com.rikkei.forum.security.service.JwtServiceImpl - [JWT] Token không hợp lệ: Invalid compact JWT string: Compact JWSs must contain exactly 2 period characters, and compact JWEs must contain exactly 4.  Found: 0
-2026-03-17 09:07:41 [http-nio-8082-exec-7] [357a2e92-0a45-4632-81f7-04b65a277bc2] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [15152f79-d8a3-4bf4-8fe2-f00ee34a1c67]
-2026-03-17 09:07:41 [http-nio-8082-exec-7] [357a2e92-0a45-4632-81f7-04b65a277bc2] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:07:41 [http-nio-8082-exec-7] [357a2e92-0a45-4632-81f7-04b65a277bc2] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=9ms
-2026-03-17 09:07:41 [http-nio-8082-exec-8] [] WARN  com.rikkei.forum.security.service.JwtServiceImpl - [JWT] Token không hợp lệ: Invalid compact JWT string: Compact JWSs must contain exactly 2 period characters, and compact JWEs must contain exactly 4.  Found: 0
-2026-03-17 09:11:02 [http-nio-8082-exec-4] [cdbc7119-3485-4193-b12a-5b320dc2023e] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng đang đăng nhập: tiidun28@gmail.com
-2026-03-17 09:11:02 [http-nio-8082-exec-4] [cdbc7119-3485-4193-b12a-5b320dc2023e] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang khởi tạo access token và refresh token cho người dùng: tiidun28@gmail.com
-2026-03-17 09:11:02 [http-nio-8082-exec-4] [cdbc7119-3485-4193-b12a-5b320dc2023e] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng: tiidun28@gmail.com đã đăng nhập thành công.
-2026-03-17 09:11:02 [http-nio-8082-exec-4] [cdbc7119-3485-4193-b12a-5b320dc2023e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/login status=200 time=88ms
-2026-03-17 09:11:02 [http-nio-8082-exec-3] [a8458aae-304e-4a0b-9a3e-ea1480ff9a41] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:11:02 [http-nio-8082-exec-3] [a8458aae-304e-4a0b-9a3e-ea1480ff9a41] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đã truy xuất 1 bài đăng
-2026-03-17 09:11:02 [http-nio-8082-exec-6] [98050072-b815-4898-bd51-6ea8b55ae061] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=4ms
-2026-03-17 09:11:02 [http-nio-8082-exec-3] [a8458aae-304e-4a0b-9a3e-ea1480ff9a41] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts status=200 time=6ms
-2026-03-17 09:11:02 [http-nio-8082-exec-7] [4d5e09ce-ff5d-44fa-959c-4dccae78f7d1] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:11:02 [http-nio-8082-exec-8] [18012023-54e2-4c43-b14f-1d70c411ed90] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=1ms
-2026-03-17 09:11:02 [http-nio-8082-exec-7] [4d5e09ce-ff5d-44fa-959c-4dccae78f7d1] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đã truy xuất 1 bài đăng
-2026-03-17 09:11:02 [http-nio-8082-exec-7] [4d5e09ce-ff5d-44fa-959c-4dccae78f7d1] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts status=200 time=6ms
-2026-03-17 09:11:02 [http-nio-8082-exec-1] [862ce77a-0d60-42c2-9668-ea3c41f85605] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [bbd6068d-dbe1-433a-81d5-31009a3fa1c5]
-2026-03-17 09:11:02 [http-nio-8082-exec-1] [862ce77a-0d60-42c2-9668-ea3c41f85605] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:11:02 [http-nio-8082-exec-1] [862ce77a-0d60-42c2-9668-ea3c41f85605] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=7ms
-2026-03-17 09:11:02 [http-nio-8082-exec-10] [2ca83275-ee50-4a0a-969a-2d4d890f1742] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=1ms
-2026-03-17 09:11:02 [http-nio-8082-exec-9] [2255ec46-c196-44ce-91f9-a1440c537ad9] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=1ms
-2026-03-17 09:11:02 [http-nio-8082-exec-2] [74c891d2-aa32-495e-9a80-67c364588d35] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [bbd6068d-dbe1-433a-81d5-31009a3fa1c5]
-2026-03-17 09:11:02 [http-nio-8082-exec-2] [74c891d2-aa32-495e-9a80-67c364588d35] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:11:02 [http-nio-8082-exec-2] [74c891d2-aa32-495e-9a80-67c364588d35] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=7ms
-2026-03-17 09:11:02 [http-nio-8082-exec-5] [dbc664cf-5163-48be-aba9-b6436ce44161] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=1ms
-2026-03-17 09:11:19 [http-nio-8082-exec-4] [9e1a49f4-5a13-438a-a698-151e0e69369a] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng đang đăng nhập: tiidun28@gmail.com
-2026-03-17 09:11:19 [http-nio-8082-exec-4] [9e1a49f4-5a13-438a-a698-151e0e69369a] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang khởi tạo access token và refresh token cho người dùng: tiidun28@gmail.com
-2026-03-17 09:11:19 [http-nio-8082-exec-4] [9e1a49f4-5a13-438a-a698-151e0e69369a] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng: tiidun28@gmail.com đã đăng nhập thành công.
-2026-03-17 09:11:19 [http-nio-8082-exec-4] [9e1a49f4-5a13-438a-a698-151e0e69369a] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/login status=200 time=102ms
-2026-03-17 09:11:19 [http-nio-8082-exec-3] [834314d4-a9f5-45a5-ae6b-c7b045b859cb] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:11:19 [http-nio-8082-exec-6] [fb9b528e-b6e5-43e3-82e7-6baa55caea53] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=3ms
-2026-03-17 09:11:19 [http-nio-8082-exec-3] [834314d4-a9f5-45a5-ae6b-c7b045b859cb] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đã truy xuất 1 bài đăng
-2026-03-17 09:11:19 [http-nio-8082-exec-3] [834314d4-a9f5-45a5-ae6b-c7b045b859cb] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts status=200 time=6ms
-2026-03-17 09:11:19 [http-nio-8082-exec-8] [1b285c72-7c7b-4e27-8906-7685c8246b5f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=1ms
-2026-03-17 09:11:19 [http-nio-8082-exec-7] [ba38c014-548c-484a-87c4-75f4926bc7e7] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:11:19 [http-nio-8082-exec-7] [ba38c014-548c-484a-87c4-75f4926bc7e7] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đã truy xuất 1 bài đăng
-2026-03-17 09:11:19 [http-nio-8082-exec-7] [ba38c014-548c-484a-87c4-75f4926bc7e7] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts status=200 time=7ms
-2026-03-17 09:11:19 [http-nio-8082-exec-1] [65422707-2b40-4d6f-b142-7c45f9055e6d] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [d335cc06-932a-406d-aa83-88c3baeff841]
-2026-03-17 09:11:19 [http-nio-8082-exec-1] [65422707-2b40-4d6f-b142-7c45f9055e6d] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:11:19 [http-nio-8082-exec-1] [65422707-2b40-4d6f-b142-7c45f9055e6d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=14ms
-2026-03-17 09:11:19 [http-nio-8082-exec-10] [018275c5-b779-4e52-82b8-25a688c82df8] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=1ms
-2026-03-17 09:11:19 [http-nio-8082-exec-9] [d4718739-90f9-4404-98e3-7a38eab2074d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=2ms
-2026-03-17 09:11:19 [http-nio-8082-exec-2] [34435584-29d6-483c-9bdf-cc414cd943f4] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [d335cc06-932a-406d-aa83-88c3baeff841]
-2026-03-17 09:11:19 [http-nio-8082-exec-2] [34435584-29d6-483c-9bdf-cc414cd943f4] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:11:19 [http-nio-8082-exec-2] [34435584-29d6-483c-9bdf-cc414cd943f4] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=11ms
-2026-03-17 09:11:19 [http-nio-8082-exec-5] [85b74c7e-4a77-4604-8777-7e4dde81d7e6] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=3ms
-2026-03-17 09:11:30 [http-nio-8082-exec-4] [faa397b3-cfb7-4834-9f99-86490b5bb9ab] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng đang đăng nhập: tiidun28@gmail.com
-2026-03-17 09:11:30 [http-nio-8082-exec-4] [faa397b3-cfb7-4834-9f99-86490b5bb9ab] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang khởi tạo access token và refresh token cho người dùng: tiidun28@gmail.com
-2026-03-17 09:11:30 [http-nio-8082-exec-4] [faa397b3-cfb7-4834-9f99-86490b5bb9ab] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng: tiidun28@gmail.com đã đăng nhập thành công.
-2026-03-17 09:11:30 [http-nio-8082-exec-4] [faa397b3-cfb7-4834-9f99-86490b5bb9ab] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/login status=200 time=90ms
-2026-03-17 09:11:30 [http-nio-8082-exec-6] [6129bf47-c796-4904-9c60-4fb488e65519] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:11:31 [http-nio-8082-exec-3] [71adb478-771e-4378-b799-ca0a3a9e3c2b] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=3ms
-2026-03-17 09:11:31 [http-nio-8082-exec-6] [6129bf47-c796-4904-9c60-4fb488e65519] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đã truy xuất 1 bài đăng
-2026-03-17 09:11:31 [http-nio-8082-exec-6] [6129bf47-c796-4904-9c60-4fb488e65519] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts status=200 time=7ms
-2026-03-17 09:11:31 [http-nio-8082-exec-1] [f2ad320f-a3ca-4924-b2fc-3b6ed486726c] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [936628e5-41e8-4153-a036-59416a28a107]
-2026-03-17 09:11:31 [http-nio-8082-exec-8] [de5b1359-2a49-4060-bbf1-5f1e1239a83e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=1ms
-2026-03-17 09:11:31 [http-nio-8082-exec-7] [598c12c4-da3e-436d-8362-c5059653774e] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:11:31 [http-nio-8082-exec-7] [598c12c4-da3e-436d-8362-c5059653774e] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đã truy xuất 1 bài đăng
-2026-03-17 09:11:31 [http-nio-8082-exec-1] [f2ad320f-a3ca-4924-b2fc-3b6ed486726c] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:11:31 [http-nio-8082-exec-7] [598c12c4-da3e-436d-8362-c5059653774e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts status=200 time=5ms
-2026-03-17 09:11:31 [http-nio-8082-exec-1] [f2ad320f-a3ca-4924-b2fc-3b6ed486726c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=13ms
-2026-03-17 09:11:31 [http-nio-8082-exec-10] [a2825f13-ba8a-4577-8dad-0612eb315004] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=1ms
-2026-03-17 09:11:31 [http-nio-8082-exec-9] [d2d70d37-b30f-4b2a-838a-12645b900da2] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=1ms
-2026-03-17 09:11:31 [http-nio-8082-exec-2] [288a5251-8197-4b62-b74e-521f195b5ab1] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [936628e5-41e8-4153-a036-59416a28a107]
-2026-03-17 09:11:31 [http-nio-8082-exec-2] [288a5251-8197-4b62-b74e-521f195b5ab1] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:11:31 [http-nio-8082-exec-2] [288a5251-8197-4b62-b74e-521f195b5ab1] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=8ms
-2026-03-17 09:11:31 [http-nio-8082-exec-5] [9923d30b-5ea3-4992-812a-6021ae4dc831] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=1ms
-2026-03-17 09:11:35 [http-nio-8082-exec-4] [5339a27f-9be1-410e-9783-6e66f1b1d85c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/posts status=400 time=21ms
-2026-03-17 09:16:11 [http-nio-8082-exec-8] [bb860111-02f5-4126-aa08-ef9d894be750] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng đang đăng nhập: tiidun28@gmail.com
-2026-03-17 09:16:11 [http-nio-8082-exec-8] [bb860111-02f5-4126-aa08-ef9d894be750] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang khởi tạo access token và refresh token cho người dùng: tiidun28@gmail.com
-2026-03-17 09:16:11 [http-nio-8082-exec-8] [bb860111-02f5-4126-aa08-ef9d894be750] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng: tiidun28@gmail.com đã đăng nhập thành công.
-2026-03-17 09:16:11 [http-nio-8082-exec-8] [bb860111-02f5-4126-aa08-ef9d894be750] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/login status=200 time=117ms
-2026-03-17 09:16:11 [http-nio-8082-exec-7] [d4f1219f-a448-4fc5-921d-0db734279ec7] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:16:11 [http-nio-8082-exec-7] [d4f1219f-a448-4fc5-921d-0db734279ec7] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đã truy xuất 1 bài đăng
-2026-03-17 09:16:11 [http-nio-8082-exec-7] [d4f1219f-a448-4fc5-921d-0db734279ec7] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts status=200 time=8ms
-2026-03-17 09:16:11 [http-nio-8082-exec-1] [2c66bed8-678a-415a-b895-37f449c06c81] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=6ms
-2026-03-17 09:16:11 [http-nio-8082-exec-10] [da2991b7-dd7e-40b5-8cf3-fe9ec6fb1bb9] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:16:11 [http-nio-8082-exec-10] [da2991b7-dd7e-40b5-8cf3-fe9ec6fb1bb9] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đã truy xuất 1 bài đăng
-2026-03-17 09:16:11 [http-nio-8082-exec-10] [da2991b7-dd7e-40b5-8cf3-fe9ec6fb1bb9] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts status=200 time=7ms
-2026-03-17 09:16:11 [http-nio-8082-exec-9] [df2b51fa-240d-485f-9acd-bd71a44f27f7] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=1ms
-2026-03-17 09:16:11 [http-nio-8082-exec-2] [4fbfaab8-f976-4a27-9d1e-c3db3e977984] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [9e176f58-3a1b-41af-89d5-ed6ed5211de1]
-2026-03-17 09:16:12 [http-nio-8082-exec-2] [4fbfaab8-f976-4a27-9d1e-c3db3e977984] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:16:12 [http-nio-8082-exec-2] [4fbfaab8-f976-4a27-9d1e-c3db3e977984] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=16ms
-2026-03-17 09:16:12 [http-nio-8082-exec-5] [249e9e56-8498-408a-a649-40642f1cb35a] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=2ms
-2026-03-17 09:16:12 [http-nio-8082-exec-4] [9e876d07-b356-459d-8265-fa38a0c4f7e9] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=4ms
-2026-03-17 09:16:12 [http-nio-8082-exec-3] [c49574ca-fd59-4e56-bb6f-b85913d38d47] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [9e176f58-3a1b-41af-89d5-ed6ed5211de1]
-2026-03-17 09:16:12 [http-nio-8082-exec-3] [c49574ca-fd59-4e56-bb6f-b85913d38d47] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:16:12 [http-nio-8082-exec-3] [c49574ca-fd59-4e56-bb6f-b85913d38d47] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=11ms
-2026-03-17 09:16:12 [http-nio-8082-exec-6] [0d93f74a-ae35-46d3-a61e-42211b047975] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=404 time=2ms
-2026-03-17 09:16:38 [http-nio-8082-exec-7] [1591b9f2-3c85-4533-bc99-1fecac5d7220] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/subforums status=404 time=2ms
-2026-03-17 09:16:38 [http-nio-8082-exec-1] [1907d632-d946-4633-b8b1-a467cc95eb43] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [9e176f58-3a1b-41af-89d5-ed6ed5211de1]
-2026-03-17 09:16:38 [http-nio-8082-exec-1] [1907d632-d946-4633-b8b1-a467cc95eb43] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:16:38 [http-nio-8082-exec-1] [1907d632-d946-4633-b8b1-a467cc95eb43] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=6ms
-2026-03-17 09:16:38 [http-nio-8082-exec-10] [1e966e73-3032-49af-9203-3d34771f7f4b] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/subforums status=404 time=1ms
-2026-03-17 09:17:22 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 26904 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
-2026-03-17 09:17:22 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
-2026-03-17 09:17:24 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-17 09:17:27 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 5.736 seconds (process running for 6.138)
-2026-03-17 09:17:33 [http-nio-8082-exec-1] [84fb28e9-fc1f-466d-bf45-870115db47b1] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/subforums status=400 time=113ms
-2026-03-17 09:18:37 [http-nio-8082-exec-5] [f949bbd7-d404-4a9d-a480-dda0ff615ab3] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:18:37 [http-nio-8082-exec-5] [f949bbd7-d404-4a9d-a480-dda0ff615ab3] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đã lấy 1 chuyên mục con
-2026-03-17 09:18:37 [http-nio-8082-exec-5] [f949bbd7-d404-4a9d-a480-dda0ff615ab3] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=200 time=50ms
-2026-03-17 09:33:03 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 20756 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
-2026-03-17 09:33:03 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
-2026-03-17 09:33:05 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-17 09:33:10 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 7.196 seconds (process running for 7.613)
-2026-03-17 09:33:46 [http-nio-8082-exec-2] [9abf6e0e-1961-4e69-84e4-199cb6d39d76] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng đang đăng nhập: tiidun28@gmail.com
-2026-03-17 09:33:46 [http-nio-8082-exec-2] [9abf6e0e-1961-4e69-84e4-199cb6d39d76] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang khởi tạo access token và refresh token cho người dùng: tiidun28@gmail.com
-2026-03-17 09:33:46 [http-nio-8082-exec-2] [9abf6e0e-1961-4e69-84e4-199cb6d39d76] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng: tiidun28@gmail.com đã đăng nhập thành công.
-2026-03-17 09:33:46 [http-nio-8082-exec-2] [9abf6e0e-1961-4e69-84e4-199cb6d39d76] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/login status=200 time=513ms
-2026-03-17 09:33:47 [http-nio-8082-exec-4] [d903a7b7-6ce7-47c4-9c9d-53a8b83e3ecd] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:33:47 [http-nio-8082-exec-5] [9db89fdb-d7f1-4cf3-b391-dbcd060ef236] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
-2026-03-17 09:33:47 [http-nio-8082-exec-3] [76a4fee9-4f5a-4fe0-85fe-ebfc62633478] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:33:47 [http-nio-8082-exec-3] [76a4fee9-4f5a-4fe0-85fe-ebfc62633478] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đã truy xuất 1 bài đăng
-2026-03-17 09:33:47 [http-nio-8082-exec-5] [9db89fdb-d7f1-4cf3-b391-dbcd060ef236] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 2 danh mục
-2026-03-17 09:33:47 [http-nio-8082-exec-4] [d903a7b7-6ce7-47c4-9c9d-53a8b83e3ecd] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đã lấy 1 chuyên mục con
-2026-03-17 09:33:47 [http-nio-8082-exec-5] [9db89fdb-d7f1-4cf3-b391-dbcd060ef236] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=48ms
-2026-03-17 09:33:47 [http-nio-8082-exec-4] [d903a7b7-6ce7-47c4-9c9d-53a8b83e3ecd] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=200 time=47ms
-2026-03-17 09:33:47 [http-nio-8082-exec-3] [76a4fee9-4f5a-4fe0-85fe-ebfc62633478] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts status=200 time=48ms
-2026-03-17 09:33:47 [http-nio-8082-exec-8] [cf8fa13f-3b7d-4754-bd10-a1eb62bb25e2] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:33:47 [http-nio-8082-exec-6] [15df3cd0-ed14-4140-a260-7cbe31eb4d8b] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
-2026-03-17 09:33:47 [http-nio-8082-exec-7] [59774cfb-0d5a-42b8-9553-bf9f27514a3d] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:33:47 [http-nio-8082-exec-6] [15df3cd0-ed14-4140-a260-7cbe31eb4d8b] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 2 danh mục
-2026-03-17 09:33:47 [http-nio-8082-exec-8] [cf8fa13f-3b7d-4754-bd10-a1eb62bb25e2] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đã lấy 1 chuyên mục con
-2026-03-17 09:33:47 [http-nio-8082-exec-8] [cf8fa13f-3b7d-4754-bd10-a1eb62bb25e2] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/subforums status=200 time=7ms
-2026-03-17 09:33:47 [http-nio-8082-exec-7] [59774cfb-0d5a-42b8-9553-bf9f27514a3d] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đã truy xuất 1 bài đăng
-2026-03-17 09:33:47 [http-nio-8082-exec-6] [15df3cd0-ed14-4140-a260-7cbe31eb4d8b] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=8ms
-2026-03-17 09:33:47 [http-nio-8082-exec-7] [59774cfb-0d5a-42b8-9553-bf9f27514a3d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts status=200 time=8ms
-2026-03-17 09:33:52 [http-nio-8082-exec-10] [89a0d678-35bc-4783-9e62-a567ef52a649] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/posts status=400 time=25ms
-2026-03-17 09:44:57 [http-nio-8082-exec-6] [a0787326-e1a8-49b6-9704-9ec52e5064ae] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng đang đăng nhập: tiidun28@gmail.com
-2026-03-17 09:44:57 [http-nio-8082-exec-6] [a0787326-e1a8-49b6-9704-9ec52e5064ae] WARN  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng: tiidun28@gmail.com đăng nhập sai email
-2026-03-17 09:44:57 [http-nio-8082-exec-6] [a0787326-e1a8-49b6-9704-9ec52e5064ae] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/login status=401 time=15ms
-2026-03-17 09:44:57 [http-nio-8082-exec-7] [799f3df1-b23f-490e-981c-e644949a4c71] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [b0b5251e-2606-4125-a4d6-47946d117f6a]
-2026-03-17 09:44:57 [http-nio-8082-exec-7] [799f3df1-b23f-490e-981c-e644949a4c71] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=401 time=14ms
-2026-03-17 09:45:03 [http-nio-8082-exec-9] [b303f9ee-5ca5-40f5-81f0-2c171395ae13] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng đang đăng nhập: tiidun28@gmail.com
-2026-03-17 09:45:03 [http-nio-8082-exec-9] [b303f9ee-5ca5-40f5-81f0-2c171395ae13] WARN  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng: tiidun28@gmail.com đăng nhập sai email
-2026-03-17 09:45:03 [http-nio-8082-exec-9] [b303f9ee-5ca5-40f5-81f0-2c171395ae13] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/login status=401 time=8ms
-2026-03-17 09:45:03 [http-nio-8082-exec-10] [0228154d-01f5-45c9-8558-6869d685acbd] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [b0b5251e-2606-4125-a4d6-47946d117f6a]
-2026-03-17 09:45:03 [http-nio-8082-exec-10] [0228154d-01f5-45c9-8558-6869d685acbd] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=401 time=5ms
-2026-03-17 09:45:28 [http-nio-8082-exec-2] [4b614241-3cce-4c42-a8c2-d5e4912f1842] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng đang đăng nhập: tiidun28@gmail.com
-2026-03-17 09:45:28 [http-nio-8082-exec-2] [4b614241-3cce-4c42-a8c2-d5e4912f1842] WARN  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng: tiidun28@gmail.com đăng nhập sai email
-2026-03-17 09:45:28 [http-nio-8082-exec-2] [4b614241-3cce-4c42-a8c2-d5e4912f1842] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/login status=401 time=8ms
-2026-03-17 09:45:28 [http-nio-8082-exec-1] [1f8f6110-760f-44e2-874b-d71776be3424] WARN  com.rikkei.forum.modules.auth.controller.AuthController - Refresh token không tồn tại
-2026-03-17 09:45:28 [http-nio-8082-exec-1] [1f8f6110-760f-44e2-874b-d71776be3424] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=401 time=2ms
-2026-03-17 09:46:14 [http-nio-8082-exec-5] [ebd0498d-b112-4f37-a7f0-e6d8b74bb389] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng đang đăng kí: tiidun28@gmail.com
-2026-03-17 09:46:14 [http-nio-8082-exec-5] [ebd0498d-b112-4f37-a7f0-e6d8b74bb389] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đăng ký người dùng với Vai trò: ROLE_USER
-2026-03-17 09:46:14 [http-nio-8082-exec-5] [ebd0498d-b112-4f37-a7f0-e6d8b74bb389] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng: tiidun28@gmail.com đã đăng ký thành công. Đang yêu cầu xác thực email.
-2026-03-17 09:46:14 [http-nio-8082-exec-5] [ebd0498d-b112-4f37-a7f0-e6d8b74bb389] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/register status=201 time=144ms
-2026-03-17 09:46:17 [http-nio-8082-exec-3] [e069a7ce-9023-4b02-8557-945e79f884c2] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng đang đăng nhập: tiidun28@gmail.com
-2026-03-17 09:46:17 [http-nio-8082-exec-3] [e069a7ce-9023-4b02-8557-945e79f884c2] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang khởi tạo access token và refresh token cho người dùng: tiidun28@gmail.com
-2026-03-17 09:46:17 [http-nio-8082-exec-3] [e069a7ce-9023-4b02-8557-945e79f884c2] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng: tiidun28@gmail.com đã đăng nhập thành công.
-2026-03-17 09:46:17 [http-nio-8082-exec-3] [e069a7ce-9023-4b02-8557-945e79f884c2] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/login status=200 time=92ms
-2026-03-17 09:46:17 [http-nio-8082-exec-8] [5b864a69-e478-4df5-88bd-f8b56304ac5a] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:46:17 [http-nio-8082-exec-6] [ff635a29-4828-447f-ba09-9f9035148232] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:46:17 [http-nio-8082-exec-7] [876592ed-3c68-44b0-b232-7a6a156baf1a] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
-2026-03-17 09:46:17 [http-nio-8082-exec-7] [876592ed-3c68-44b0-b232-7a6a156baf1a] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
-2026-03-17 09:46:17 [http-nio-8082-exec-7] [876592ed-3c68-44b0-b232-7a6a156baf1a] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=5ms
-2026-03-17 09:46:17 [http-nio-8082-exec-9] [14bff992-0910-4e09-a55f-c0d0aab3597d] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
-2026-03-17 09:46:17 [http-nio-8082-exec-9] [14bff992-0910-4e09-a55f-c0d0aab3597d] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
-2026-03-17 09:46:17 [http-nio-8082-exec-9] [14bff992-0910-4e09-a55f-c0d0aab3597d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=6ms
-2026-03-17 09:46:17 [http-nio-8082-exec-1] [852d3f56-4ce8-481c-a7ba-86f189e47ddc] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [7ef42af4-8ca6-445d-820c-b8789f94e3e1]
-2026-03-17 09:46:17 [http-nio-8082-exec-2] [a0499b1a-0025-45a9-b6d6-dac4b655ec45] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:46:17 [http-nio-8082-exec-10] [1c3d0580-f4e5-481a-8589-74827013e2df] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:46:18 [http-nio-8082-exec-1] [852d3f56-4ce8-481c-a7ba-86f189e47ddc] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:46:18 [http-nio-8082-exec-1] [852d3f56-4ce8-481c-a7ba-86f189e47ddc] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=28ms
-2026-03-17 09:46:18 [http-nio-8082-exec-9] [53bb2b68-4339-41fe-8a58-4dfae11c23ec] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:46:18 [http-nio-8082-exec-8] [36539e8f-ba57-46dd-a844-acd348197a95] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:46:18 [http-nio-8082-exec-6] [3c5133af-d643-4eff-a67f-56f15fa16d0c] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:46:18 [http-nio-8082-exec-2] [fed67c4f-b09e-4afd-b7d3-96f2fa432f1e] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:46:18 [http-nio-8082-exec-1] [25def64b-0239-4c53-b4fe-c8ecd86d8f1f] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [7ef42af4-8ca6-445d-820c-b8789f94e3e1]
-2026-03-17 09:46:18 [http-nio-8082-exec-1] [25def64b-0239-4c53-b4fe-c8ecd86d8f1f] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:46:18 [http-nio-8082-exec-1] [25def64b-0239-4c53-b4fe-c8ecd86d8f1f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=14ms
-2026-03-17 09:46:18 [http-nio-8082-exec-5] [5c18142e-6c8f-4f75-834e-95441e4fa284] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:46:18 [http-nio-8082-exec-4] [8846671a-0ebc-4f2a-9826-932ad8f3016c] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:46:18 [http-nio-8082-exec-3] [1195a1f0-b482-4927-9b28-b5574878d081] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [7ef42af4-8ca6-445d-820c-b8789f94e3e1]
-2026-03-17 09:46:18 [http-nio-8082-exec-7] [9935dc23-18e2-40c2-a2f4-c2151c83858b] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:46:18 [http-nio-8082-exec-3] [1195a1f0-b482-4927-9b28-b5574878d081] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:46:18 [http-nio-8082-exec-3] [1195a1f0-b482-4927-9b28-b5574878d081] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=17ms
-2026-03-17 09:46:18 [http-nio-8082-exec-9] [2d1a6fef-6312-4796-9d77-41bd8048bf66] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [7ef42af4-8ca6-445d-820c-b8789f94e3e1]
-2026-03-17 09:46:18 [http-nio-8082-exec-8] [21e9dc8f-5aeb-4482-bcfb-d6a8c3a20048] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:46:18 [http-nio-8082-exec-9] [2d1a6fef-6312-4796-9d77-41bd8048bf66] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:46:18 [http-nio-8082-exec-9] [2d1a6fef-6312-4796-9d77-41bd8048bf66] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=11ms
-2026-03-17 09:46:18 [http-nio-8082-exec-6] [5aaddc96-3eba-4bcc-b454-8cc00c12774a] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:46:42 [http-nio-8082-exec-10] [e3c501cb-9621-4e30-997a-e85c3c51e833] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/subforums status=400 time=5ms
-2026-03-17 09:46:57 [http-nio-8082-exec-1] [af38503c-caa1-428e-a085-7a280f733084] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng đang đăng nhập: tiidun28@gmail.com
-2026-03-17 09:46:57 [http-nio-8082-exec-1] [af38503c-caa1-428e-a085-7a280f733084] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang khởi tạo access token và refresh token cho người dùng: tiidun28@gmail.com
-2026-03-17 09:46:57 [http-nio-8082-exec-1] [af38503c-caa1-428e-a085-7a280f733084] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng: tiidun28@gmail.com đã đăng nhập thành công.
-2026-03-17 09:46:57 [http-nio-8082-exec-1] [af38503c-caa1-428e-a085-7a280f733084] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/login status=200 time=92ms
-2026-03-17 09:46:57 [http-nio-8082-exec-5] [cbe356cc-374e-4f00-ae07-3f3590c59034] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:46:57 [http-nio-8082-exec-3] [f7a7377f-0dd9-4085-ba3d-f8501e023cb6] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
-2026-03-17 09:46:57 [http-nio-8082-exec-4] [97c8da99-513d-4b47-99c5-b802a57f8500] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:46:57 [http-nio-8082-exec-3] [f7a7377f-0dd9-4085-ba3d-f8501e023cb6] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
-2026-03-17 09:46:57 [http-nio-8082-exec-3] [f7a7377f-0dd9-4085-ba3d-f8501e023cb6] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=5ms
-2026-03-17 09:46:57 [http-nio-8082-exec-3] [30734cf9-ddfc-4d8a-9c0f-8d2a3f9d6c62] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
-2026-03-17 09:46:57 [http-nio-8082-exec-7] [fb6917ca-800b-4cb1-9c90-8bbb3f707eeb] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:46:57 [http-nio-8082-exec-9] [e1c6d162-ccfe-4581-bd27-30fc6145533c] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:46:57 [http-nio-8082-exec-3] [30734cf9-ddfc-4d8a-9c0f-8d2a3f9d6c62] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
-2026-03-17 09:46:57 [http-nio-8082-exec-3] [30734cf9-ddfc-4d8a-9c0f-8d2a3f9d6c62] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=5ms
-2026-03-17 09:46:57 [http-nio-8082-exec-8] [50fb7471-f892-4e45-b064-4bb399ff8cc5] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [37f068a3-ed81-410f-8ee9-50effc4fbd0a]
-2026-03-17 09:46:58 [http-nio-8082-exec-8] [50fb7471-f892-4e45-b064-4bb399ff8cc5] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:46:58 [http-nio-8082-exec-8] [50fb7471-f892-4e45-b064-4bb399ff8cc5] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=9ms
-2026-03-17 09:46:58 [http-nio-8082-exec-6] [3611f8e3-36b3-4cf4-8922-9060d81f21b6] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:46:58 [http-nio-8082-exec-2] [3b33c805-526d-48f2-a4c3-dcebe0cd244c] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:46:58 [http-nio-8082-exec-4] [379fb7db-2014-44fc-b262-921d10d84166] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [37f068a3-ed81-410f-8ee9-50effc4fbd0a]
-2026-03-17 09:46:58 [http-nio-8082-exec-10] [2f2a0113-29fb-4641-bb1a-5ca1cc3fe47b] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:46:58 [http-nio-8082-exec-1] [49f05542-470e-4b5f-b580-8c31f6e70fed] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:46:58 [http-nio-8082-exec-4] [379fb7db-2014-44fc-b262-921d10d84166] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:46:58 [http-nio-8082-exec-4] [379fb7db-2014-44fc-b262-921d10d84166] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=14ms
-2026-03-17 09:46:58 [http-nio-8082-exec-5] [88562672-60f3-4ffa-9ae1-55ca7340c422] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [37f068a3-ed81-410f-8ee9-50effc4fbd0a]
-2026-03-17 09:46:58 [http-nio-8082-exec-3] [efe88027-1504-48b3-8382-5ee8b26d2c94] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:46:58 [http-nio-8082-exec-5] [88562672-60f3-4ffa-9ae1-55ca7340c422] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:46:58 [http-nio-8082-exec-5] [88562672-60f3-4ffa-9ae1-55ca7340c422] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=36ms
-2026-03-17 09:46:58 [http-nio-8082-exec-7] [27c4a9fe-5116-456f-a9c0-7e3894c786e1] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:46:58 [http-nio-8082-exec-9] [9f4257e8-41bf-4373-afa0-3215559c5f92] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:46:58 [http-nio-8082-exec-8] [51599e18-f85a-4419-9424-825fbad494d9] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [37f068a3-ed81-410f-8ee9-50effc4fbd0a]
-2026-03-17 09:46:58 [http-nio-8082-exec-8] [51599e18-f85a-4419-9424-825fbad494d9] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:46:58 [http-nio-8082-exec-8] [51599e18-f85a-4419-9424-825fbad494d9] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=10ms
-2026-03-17 09:46:58 [http-nio-8082-exec-2] [c16384a7-df3b-4050-a018-1df597b2fd7a] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:47:02 [http-nio-8082-exec-1] [7f2cc03b-5fa5-4e7d-b104-58b094aea888] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:47:02 [http-nio-8082-exec-10] [44934943-bdc0-4d78-80b3-4ba4dfe0d2d7] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:47:02 [http-nio-8082-exec-3] [d4c80a61-b114-4a4c-a60b-a65c827b8b58] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
-2026-03-17 09:47:02 [http-nio-8082-exec-3] [d4c80a61-b114-4a4c-a60b-a65c827b8b58] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
-2026-03-17 09:47:02 [http-nio-8082-exec-3] [d4c80a61-b114-4a4c-a60b-a65c827b8b58] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=4ms
-2026-03-17 09:47:02 [http-nio-8082-exec-5] [e0be1425-afac-4b09-82ad-173712987f4b] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [37f068a3-ed81-410f-8ee9-50effc4fbd0a]
-2026-03-17 09:47:02 [http-nio-8082-exec-5] [e0be1425-afac-4b09-82ad-173712987f4b] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:47:02 [http-nio-8082-exec-5] [e0be1425-afac-4b09-82ad-173712987f4b] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=8ms
-2026-03-17 09:47:02 [http-nio-8082-exec-7] [7d6fec7c-b3d1-4c36-8e67-197379bab4b9] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:47:02 [http-nio-8082-exec-9] [e45230ef-2b31-4861-b404-9cdc490e90ee] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:47:02 [http-nio-8082-exec-8] [e937510c-c424-450a-a686-03f8b5dba74c] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [37f068a3-ed81-410f-8ee9-50effc4fbd0a]
-2026-03-17 09:47:02 [http-nio-8082-exec-8] [e937510c-c424-450a-a686-03f8b5dba74c] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:47:02 [http-nio-8082-exec-8] [e937510c-c424-450a-a686-03f8b5dba74c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=8ms
-2026-03-17 09:47:02 [http-nio-8082-exec-2] [81107456-cc63-4321-ab12-16456f52643f] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:47:02 [http-nio-8082-exec-4] [f5689483-d2e1-43c5-8485-92f84eaa2bf0] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:47:02 [http-nio-8082-exec-1] [cfef7c65-36d0-44d4-b8ae-0e6fa6878204] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
-2026-03-17 09:47:02 [http-nio-8082-exec-6] [34761b09-8906-404f-a133-b0595146c18a] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:47:02 [http-nio-8082-exec-1] [cfef7c65-36d0-44d4-b8ae-0e6fa6878204] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
-2026-03-17 09:47:02 [http-nio-8082-exec-1] [cfef7c65-36d0-44d4-b8ae-0e6fa6878204] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=5ms
-2026-03-17 09:47:02 [http-nio-8082-exec-3] [ec1c0aa6-4e0d-4da6-a200-bf22e1817887] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [37f068a3-ed81-410f-8ee9-50effc4fbd0a]
-2026-03-17 09:47:02 [http-nio-8082-exec-3] [ec1c0aa6-4e0d-4da6-a200-bf22e1817887] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:47:02 [http-nio-8082-exec-3] [ec1c0aa6-4e0d-4da6-a200-bf22e1817887] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=7ms
-2026-03-17 09:47:02 [http-nio-8082-exec-5] [623cfa39-8ee4-4cf2-9549-51e145604772] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-2026-03-17 09:47:02 [http-nio-8082-exec-10] [fe069a8c-b5e4-47ef-b668-2336c4c6a580] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng.
-2026-03-17 09:47:02 [http-nio-8082-exec-7] [3251ed29-8808-4e2e-bec6-efe628f24923] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [37f068a3-ed81-410f-8ee9-50effc4fbd0a]
-2026-03-17 09:47:02 [http-nio-8082-exec-7] [3251ed29-8808-4e2e-bec6-efe628f24923] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
-2026-03-17 09:47:02 [http-nio-8082-exec-7] [3251ed29-8808-4e2e-bec6-efe628f24923] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=7ms
-2026-03-17 09:47:02 [http-nio-8082-exec-9] [a5c59b61-73b0-4b4b-81ba-77d9e50859c8] INFO  com.rikkei.forum.modules.forum.service.impl.SubForumServiceImpl - Đang lấy danh sách tất cả chuyên mục con
-=======
+
 2026-03-17 09:10:53 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 15104 (G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT\build\classes\java\main started by AD in G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT)
 2026-03-17 09:10:53 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
 2026-03-17 09:10:54 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
@@ -329,6 +57,109 @@
 2026-03-17 09:28:22 [http-nio-8082-exec-4] [5f62945a-cea0-4424-939b-4c6ab6309695] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
 2026-03-17 09:28:22 [http-nio-8082-exec-4] [5f62945a-cea0-4424-939b-4c6ab6309695] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 5
 2026-03-17 09:28:22 [http-nio-8082-exec-4] [5f62945a-cea0-4424-939b-4c6ab6309695] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=7ms
+2026-03-17 10:33:46 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 1316 (G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT\build\classes\java\main started by AD in G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT)
+2026-03-17 10:33:46 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-17 10:33:47 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-17 10:33:50 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 5.183 seconds (process running for 5.785)
+2026-03-17 10:33:58 [http-nio-8082-exec-1] [] WARN  com.rikkei.forum.security.service.JwtServiceImpl - [JWT] Token hết hạn: JWT expired 1251316 milliseconds ago at 2026-03-17T03:13:07.000Z. Current time: 2026-03-17T03:33:58.316Z. Allowed clock skew: 0 milliseconds.
+2026-03-17 10:33:58 [http-nio-8082-exec-2] [] WARN  com.rikkei.forum.security.service.JwtServiceImpl - [JWT] Token hết hạn: JWT expired 1251324 milliseconds ago at 2026-03-17T03:13:07.000Z. Current time: 2026-03-17T03:33:58.324Z. Allowed clock skew: 0 milliseconds.
+2026-03-17 10:33:58 [http-nio-8082-exec-3] [e02d0bed-cd5a-42f5-9317-1bdf1ff82e23] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đang tạo access token mới dựa trên refresh token đang có: [3cace5a1-e440-4110-be01-b9ad4c763c9b]
+2026-03-17 10:33:58 [http-nio-8082-exec-3] [e02d0bed-cd5a-42f5-9317-1bdf1ff82e23] INFO  com.rikkei.forum.modules.auth.controller.AuthController - Đã tạo 1 access token!
+2026-03-17 10:33:58 [http-nio-8082-exec-3] [e02d0bed-cd5a-42f5-9317-1bdf1ff82e23] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/refresh status=200 time=223ms
+2026-03-17 10:33:58 [http-nio-8082-exec-5] [8e5b5535-fc1e-407b-923f-265f2e961551] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-17 10:33:58 [http-nio-8082-exec-5] [8e5b5535-fc1e-407b-923f-265f2e961551] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-17 10:33:58 [http-nio-8082-exec-5] [8e5b5535-fc1e-407b-923f-265f2e961551] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=50ms
+2026-03-17 10:33:58 [http-nio-8082-exec-6] [0afa687f-8d4f-4bbe-adf7-777601d77e52] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-17 10:33:58 [http-nio-8082-exec-6] [0afa687f-8d4f-4bbe-adf7-777601d77e52] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-17 10:33:58 [http-nio-8082-exec-6] [0afa687f-8d4f-4bbe-adf7-777601d77e52] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=12ms
+2026-03-17 10:34:12 [http-nio-8082-exec-8] [5c64285a-c9fc-4d05-b5a1-2713796624de] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/logout status=200 time=64ms
+2026-03-17 10:38:17 [http-nio-8082-exec-10] [8afb3cbe-379a-445e-8e21-22e994a2bc28] INFO  com.rikkei.forum.modules.admin.service.impl.AdminServiceImpl - Quản trị viên đang đăng nhập: user_test@test.com
+2026-03-17 10:38:17 [http-nio-8082-exec-10] [8afb3cbe-379a-445e-8e21-22e994a2bc28] WARN  com.rikkei.forum.modules.admin.service.impl.AdminServiceImpl - Người dùng user_test@test.com không có quyền ADMIN
+2026-03-17 10:38:18 [http-nio-8082-exec-10] [8afb3cbe-379a-445e-8e21-22e994a2bc28] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/login status=403 time=152ms
+2026-03-17 10:38:24 [http-nio-8082-exec-3] [b504fd1f-98db-4a82-b653-7887ade85a3c] INFO  com.rikkei.forum.modules.admin.service.impl.AdminServiceImpl - Quản trị viên đang đăng nhập: user_test@test.com
+2026-03-17 10:38:24 [http-nio-8082-exec-3] [b504fd1f-98db-4a82-b653-7887ade85a3c] WARN  com.rikkei.forum.modules.admin.service.impl.AdminServiceImpl - Người dùng user_test@test.com không có quyền ADMIN
+2026-03-17 10:38:24 [http-nio-8082-exec-3] [b504fd1f-98db-4a82-b653-7887ade85a3c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/login status=403 time=89ms
+2026-03-17 10:38:59 [http-nio-8082-exec-5] [b259d71b-26bb-4173-a63d-7161c89145f5] INFO  com.rikkei.forum.modules.admin.service.impl.AdminServiceImpl - Quản trị viên đang đăng nhập: admin_test2@forum.vn
+2026-03-17 10:38:59 [http-nio-8082-exec-5] [b259d71b-26bb-4173-a63d-7161c89145f5] INFO  com.rikkei.forum.modules.admin.service.impl.AdminServiceImpl - Đang khởi tạo access token và refresh token cho Quản trị viên: admin_test2@forum.vn
+2026-03-17 10:38:59 [http-nio-8082-exec-5] [b259d71b-26bb-4173-a63d-7161c89145f5] INFO  com.rikkei.forum.modules.admin.service.impl.AdminServiceImpl - Quản trị viên: admin_test2@forum.vn đã đăng nhập thành công.
+2026-03-17 10:38:59 [http-nio-8082-exec-5] [b259d71b-26bb-4173-a63d-7161c89145f5] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/admin/login status=200 time=93ms
+2026-03-17 10:38:59 [http-nio-8082-exec-6] [7d51dbae-a56b-47d3-9a49-0f1b7f453aaf] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 13
+2026-03-17 10:38:59 [http-nio-8082-exec-6] [7d51dbae-a56b-47d3-9a49-0f1b7f453aaf] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 13
+2026-03-17 10:38:59 [http-nio-8082-exec-6] [7d51dbae-a56b-47d3-9a49-0f1b7f453aaf] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=10ms
+2026-03-17 10:39:17 [http-nio-8082-exec-7] [d359ff2b-f401-490b-8eba-8bcce8adbd3b] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-17 10:39:17 [http-nio-8082-exec-7] [d359ff2b-f401-490b-8eba-8bcce8adbd3b] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-17 10:39:17 [http-nio-8082-exec-7] [d359ff2b-f401-490b-8eba-8bcce8adbd3b] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=15ms
+2026-03-17 10:39:17 [http-nio-8082-exec-8] [a14f1d97-7eac-4750-a40b-63a54dcf7d6b] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-17 10:39:17 [http-nio-8082-exec-8] [a14f1d97-7eac-4750-a40b-63a54dcf7d6b] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-17 10:39:17 [http-nio-8082-exec-8] [a14f1d97-7eac-4750-a40b-63a54dcf7d6b] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=7ms
+2026-03-17 10:39:22 [http-nio-8082-exec-4] [c3285209-c8eb-4061-9883-82fb34d14061] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-17 10:39:22 [http-nio-8082-exec-4] [c3285209-c8eb-4061-9883-82fb34d14061] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 5
+2026-03-17 10:39:22 [http-nio-8082-exec-4] [c3285209-c8eb-4061-9883-82fb34d14061] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=14ms
+2026-03-17 10:39:22 [http-nio-8082-exec-4] [cead7990-5057-4a5f-a268-8ec5e2b2ad43] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-17 10:39:22 [http-nio-8082-exec-4] [cead7990-5057-4a5f-a268-8ec5e2b2ad43] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 5
+2026-03-17 10:39:22 [http-nio-8082-exec-4] [cead7990-5057-4a5f-a268-8ec5e2b2ad43] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
+2026-03-17 10:39:39 [http-nio-8082-exec-10] [0750a941-dbee-4340-bcb2-d9bc0f88ba05] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đang xóa Vai trò: ROLE_COOK
+2026-03-17 10:39:39 [http-nio-8082-exec-10] [0750a941-dbee-4340-bcb2-d9bc0f88ba05] INFO  com.rikkei.forum.modules.user.service.impl.RoleServiceImpl - Đã xóa Vai trò : ROLE_COOK
+2026-03-17 10:39:39 [http-nio-8082-exec-10] [0750a941-dbee-4340-bcb2-d9bc0f88ba05] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/ROLE_COOK status=200 time=43ms
+2026-03-17 10:39:39 [http-nio-8082-exec-3] [583fbd7f-2e3b-409c-a169-fa47cab364f1] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-17 10:39:39 [http-nio-8082-exec-3] [583fbd7f-2e3b-409c-a169-fa47cab364f1] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 4
+2026-03-17 10:39:39 [http-nio-8082-exec-3] [583fbd7f-2e3b-409c-a169-fa47cab364f1] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=5ms
+2026-03-17 10:39:42 [http-nio-8082-exec-5] [fb45337c-c284-44b9-a644-c9c4de74b7b8] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-17 10:39:42 [http-nio-8082-exec-5] [fb45337c-c284-44b9-a644-c9c4de74b7b8] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-17 10:39:42 [http-nio-8082-exec-5] [fb45337c-c284-44b9-a644-c9c4de74b7b8] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=7ms
+2026-03-17 10:39:42 [http-nio-8082-exec-6] [02525a0c-ce7a-4dc5-aa09-1b4d700df179] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-17 10:39:42 [http-nio-8082-exec-6] [02525a0c-ce7a-4dc5-aa09-1b4d700df179] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-17 10:39:42 [http-nio-8082-exec-6] [02525a0c-ce7a-4dc5-aa09-1b4d700df179] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=6ms
+2026-03-17 10:39:42 [http-nio-8082-exec-7] [7191edf5-7afc-4542-a737-8d4f9989eb17] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-17 10:39:42 [http-nio-8082-exec-7] [7191edf5-7afc-4542-a737-8d4f9989eb17] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 4
+2026-03-17 10:39:42 [http-nio-8082-exec-7] [7191edf5-7afc-4542-a737-8d4f9989eb17] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=7ms
+2026-03-17 10:39:42 [http-nio-8082-exec-8] [b1faa5c5-1648-4274-8097-dcdfcffc8495] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-17 10:39:42 [http-nio-8082-exec-8] [b1faa5c5-1648-4274-8097-dcdfcffc8495] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 4
+2026-03-17 10:39:42 [http-nio-8082-exec-8] [b1faa5c5-1648-4274-8097-dcdfcffc8495] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=8ms
+2026-03-17 10:39:43 [http-nio-8082-exec-9] [34612361-32eb-4f72-949c-3c4484670dd8] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-17 10:39:43 [http-nio-8082-exec-9] [34612361-32eb-4f72-949c-3c4484670dd8] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-17 10:39:43 [http-nio-8082-exec-9] [34612361-32eb-4f72-949c-3c4484670dd8] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=8ms
+2026-03-17 10:39:43 [http-nio-8082-exec-9] [43d144a5-cdb8-47db-9dd4-89358db8e25d] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-17 10:39:43 [http-nio-8082-exec-9] [43d144a5-cdb8-47db-9dd4-89358db8e25d] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-17 10:39:43 [http-nio-8082-exec-9] [43d144a5-cdb8-47db-9dd4-89358db8e25d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=6ms
+2026-03-17 10:39:44 [http-nio-8082-exec-4] [87d2824b-d4ad-4318-aa08-aae939eee3b8] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-17 10:39:44 [http-nio-8082-exec-4] [87d2824b-d4ad-4318-aa08-aae939eee3b8] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 4
+2026-03-17 10:39:44 [http-nio-8082-exec-4] [87d2824b-d4ad-4318-aa08-aae939eee3b8] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=7ms
+2026-03-17 10:39:44 [http-nio-8082-exec-2] [f2a51061-eba9-4f94-bb6d-a141a1c3ce1e] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-17 10:39:44 [http-nio-8082-exec-2] [f2a51061-eba9-4f94-bb6d-a141a1c3ce1e] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 4
+2026-03-17 10:39:44 [http-nio-8082-exec-2] [f2a51061-eba9-4f94-bb6d-a141a1c3ce1e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=7ms
+2026-03-17 10:39:56 [http-nio-8082-exec-10] [e1299299-b8e9-4105-af46-3b5099c9a4f5] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-17 10:39:56 [http-nio-8082-exec-10] [e1299299-b8e9-4105-af46-3b5099c9a4f5] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-17 10:39:56 [http-nio-8082-exec-10] [e1299299-b8e9-4105-af46-3b5099c9a4f5] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=6ms
+2026-03-17 10:39:56 [http-nio-8082-exec-3] [deef0941-ca56-4944-a59b-ccc06c7969ed] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-17 10:39:56 [http-nio-8082-exec-3] [deef0941-ca56-4944-a59b-ccc06c7969ed] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-17 10:39:56 [http-nio-8082-exec-3] [deef0941-ca56-4944-a59b-ccc06c7969ed] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=7ms
+2026-03-17 10:40:37 [http-nio-8082-exec-6] [6b4d70bd-ca4e-4c29-b787-52b4a06f4329] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang xóa danh mục: id=1
+2026-03-17 10:40:37 [http-nio-8082-exec-6] [6b4d70bd-ca4e-4c29-b787-52b4a06f4329] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã xóa danh mục thành công: id=1
+2026-03-17 10:40:37 [http-nio-8082-exec-6] [6b4d70bd-ca4e-4c29-b787-52b4a06f4329] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/categories/1 status=200 time=37ms
+2026-03-17 10:40:37 [http-nio-8082-exec-7] [d67af9dc-91db-4822-b807-057b5516bdae] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-17 10:40:37 [http-nio-8082-exec-7] [d67af9dc-91db-4822-b807-057b5516bdae] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 0 danh mục
+2026-03-17 10:40:37 [http-nio-8082-exec-7] [d67af9dc-91db-4822-b807-057b5516bdae] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=6ms
+2026-03-17 10:41:01 [http-nio-8082-exec-9] [e5a5e98e-b72d-45ec-aeae-c8144b3f12a5] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang tạo danh mục: name=Trò chơi, slug=tro-choi
+2026-03-17 10:41:01 [http-nio-8082-exec-9] [e5a5e98e-b72d-45ec-aeae-c8144b3f12a5] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã tạo danh mục thành công: id=2
+2026-03-17 10:41:01 [http-nio-8082-exec-9] [e5a5e98e-b72d-45ec-aeae-c8144b3f12a5] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/categories status=201 time=33ms
+2026-03-17 10:41:01 [http-nio-8082-exec-4] [050b2d17-61be-4de1-8c3c-20d95516246a] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-17 10:41:01 [http-nio-8082-exec-4] [050b2d17-61be-4de1-8c3c-20d95516246a] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-17 10:41:01 [http-nio-8082-exec-4] [050b2d17-61be-4de1-8c3c-20d95516246a] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=7ms
+2026-03-17 10:41:55 [http-nio-8082-exec-2] [40e6c4a3-7f9d-4247-a7d6-56c152487a77] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-17 10:41:55 [http-nio-8082-exec-2] [40e6c4a3-7f9d-4247-a7d6-56c152487a77] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 4
+2026-03-17 10:41:55 [http-nio-8082-exec-2] [40e6c4a3-7f9d-4247-a7d6-56c152487a77] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=6ms
+2026-03-17 10:41:55 [http-nio-8082-exec-10] [528efd66-1943-430b-9f52-3556536142e3] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị danh sách các Vai trò
+2026-03-17 10:41:55 [http-nio-8082-exec-10] [528efd66-1943-430b-9f52-3556536142e3] INFO  com.rikkei.forum.modules.user.controller.RoleController - Hiển thị Vai trò thành công. Số lượng Vai trò hiện có: 4
+2026-03-17 10:41:55 [http-nio-8082-exec-10] [528efd66-1943-430b-9f52-3556536142e3] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/admin/roles status=200 time=8ms
+2026-03-17 10:42:00 [http-nio-8082-exec-5] [0477b73b-b310-49b5-8bb4-35bb2f6bf107] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/ROLE_USER status=403 time=3ms
+2026-03-17 10:42:08 [http-nio-8082-exec-7] [db7155b3-880c-45a4-982e-d3562b17e409] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP DELETE /api/admin/roles/ROLE_MODERATOR status=403 time=4ms
+2026-03-17 10:43:00 [http-nio-8082-exec-1] [aaf702d4-0fb0-462b-b5ae-0689c3637ef0] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-17 10:43:00 [http-nio-8082-exec-1] [aaf702d4-0fb0-462b-b5ae-0689c3637ef0] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-17 10:43:00 [http-nio-8082-exec-1] [aaf702d4-0fb0-462b-b5ae-0689c3637ef0] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=5ms
+2026-03-17 10:43:00 [http-nio-8082-exec-9] [d52c7315-a045-432d-b8f4-7fda35f33841] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
+2026-03-17 10:43:00 [http-nio-8082-exec-9] [d52c7315-a045-432d-b8f4-7fda35f33841] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
+2026-03-17 10:43:00 [http-nio-8082-exec-9] [d52c7315-a045-432d-b8f4-7fda35f33841] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=7ms
 
 2026-03-17 09:53:52 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 20852 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
 2026-03-17 09:53:52 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
