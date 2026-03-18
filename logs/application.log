@@ -1786,3 +1786,6 @@
 2026-03-18 14:29:29 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - No active profile set, falling back to 1 default profile: "default"
 2026-03-18 14:29:33 [Test worker] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
 2026-03-18 14:29:35 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Started ForumApplicationTests in 6.057 seconds (process running for 17.306)
+2026-03-18 14:41:46 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 27280 (C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend\build\classes\java\main started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
+2026-03-18 14:41:46 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-18 14:41:48 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
