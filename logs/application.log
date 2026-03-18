@@ -93,3 +93,13 @@
 2026-03-18 11:16:27 [http-nio-8082-exec-10] [00eca361-910f-46a3-ba42-6565a5d0077c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP PUT /api/survey/update status=200 time=69ms
 2026-03-18 11:17:55 [http-nio-8082-exec-6] [b47c00af-69c9-4fdf-8a9c-bd788a2a0200] INFO  com.rikkei.forum.modules.survey.service.impl.SurveyServiceImpl - Người dùng ID 14 đã cập nhật khảo sát
 2026-03-18 11:17:55 [http-nio-8082-exec-6] [b47c00af-69c9-4fdf-8a9c-bd788a2a0200] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP PUT /api/survey/update status=200 time=27ms
+2026-03-18 11:19:53 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 24516 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
+2026-03-18 11:19:53 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-18 11:19:55 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-18 11:19:59 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 6.354 seconds (process running for 6.79)
+2026-03-18 11:20:07 [http-nio-8082-exec-1] [1c7d7619-f42c-447c-82c7-d94241c1c997] INFO  com.rikkei.forum.modules.survey.service.impl.SurveyServiceImpl - Người dùng ID 14 đã cập nhật khảo sát
+2026-03-18 11:20:07 [http-nio-8082-exec-1] [1c7d7619-f42c-447c-82c7-d94241c1c997] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP PUT /api/survey/update status=200 time=258ms
+2026-03-18 11:20:26 [http-nio-8082-exec-2] [90408d01-94f1-448e-a079-5b35e7b0e5e4] INFO  com.rikkei.forum.modules.survey.service.impl.SurveyServiceImpl - Người dùng ID 14 đã cập nhật khảo sát
+2026-03-18 11:20:26 [http-nio-8082-exec-2] [90408d01-94f1-448e-a079-5b35e7b0e5e4] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP PUT /api/survey/update status=200 time=40ms
+2026-03-18 11:20:36 [http-nio-8082-exec-3] [10816cb4-964d-47a0-aa19-3995e7e53f4a] INFO  com.rikkei.forum.modules.survey.service.impl.SurveyServiceImpl - Người dùng ID 14 đã cập nhật khảo sát
+2026-03-18 11:20:36 [http-nio-8082-exec-3] [10816cb4-964d-47a0-aa19-3995e7e53f4a] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP PUT /api/survey/update status=200 time=15ms
