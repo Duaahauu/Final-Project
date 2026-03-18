@@ -74,3 +74,22 @@
 2026-03-18 10:54:05 [http-nio-8082-exec-10] [445b6612-d98c-41c5-808c-87571f112ce1] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/survey/submit-once status=200 time=25ms
 2026-03-18 10:54:44 [http-nio-8082-exec-9] [7aa7a9c4-c82b-4ef4-9fe6-0d51ccbb223f] INFO  com.rikkei.forum.modules.survey.service.impl.SurveyServiceImpl - Người dùng ID 14 đã cập nhật khảo sát
 2026-03-18 10:54:44 [http-nio-8082-exec-9] [7aa7a9c4-c82b-4ef4-9fe6-0d51ccbb223f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP PUT /api/survey/update status=200 time=49ms
+2026-03-18 11:16:00 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 24400 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
+2026-03-18 11:16:00 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-18 11:16:02 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-18 11:16:05 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 5.701 seconds (process running for 6.089)
+2026-03-18 11:16:06 [http-nio-8082-exec-1] [4ac51239-90dd-4fdc-b51d-626d46bab12c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.html status=200 time=28ms
+2026-03-18 11:16:06 [http-nio-8082-exec-3] [8f3a3f82-03ff-41e2-8ce8-24eb416d648a] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.css status=200 time=3ms
+2026-03-18 11:16:06 [http-nio-8082-exec-2] [07029068-72ce-409e-a454-cdc54f07d9c1] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui.css status=200 time=9ms
+2026-03-18 11:16:06 [http-nio-8082-exec-5] [2b0754b0-943b-4147-b546-87d46ca1ff88] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-standalone-preset.js status=200 time=13ms
+2026-03-18 11:16:06 [http-nio-8082-exec-8] [ae8d2026-fe66-4175-8b06-ed2ee6e83ae0] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-bundle.js status=200 time=27ms
+2026-03-18 11:16:06 [http-nio-8082-exec-6] [8c98dda1-0caa-4041-90ab-13733e4a2a5c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-initializer.js status=200 time=31ms
+2026-03-18 11:16:06 [http-nio-8082-exec-7] [dc22b19e-504a-4771-8a8a-f4295e5679b4] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs/swagger-config status=200 time=37ms
+2026-03-18 11:16:07 [http-nio-8082-exec-9] [ddbcaa1a-fcbe-46ee-a45e-e823a564ecf4] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs status=200 time=549ms
+2026-03-18 11:16:15 [http-nio-8082-exec-4] [a00e4175-b208-4eee-937d-7b8535987c20] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang lấy thông tin người dùng theo ID: 14
+2026-03-18 11:16:15 [http-nio-8082-exec-4] [a00e4175-b208-4eee-937d-7b8535987c20] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đã lấy thông tin người dùng theo ID: 14
+2026-03-18 11:16:15 [http-nio-8082-exec-4] [a00e4175-b208-4eee-937d-7b8535987c20] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/auth/me status=200 time=59ms
+2026-03-18 11:16:27 [http-nio-8082-exec-10] [00eca361-910f-46a3-ba42-6565a5d0077c] INFO  com.rikkei.forum.modules.survey.service.impl.SurveyServiceImpl - Người dùng ID 14 đã cập nhật khảo sát
+2026-03-18 11:16:27 [http-nio-8082-exec-10] [00eca361-910f-46a3-ba42-6565a5d0077c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP PUT /api/survey/update status=200 time=69ms
+2026-03-18 11:17:55 [http-nio-8082-exec-6] [b47c00af-69c9-4fdf-8a9c-bd788a2a0200] INFO  com.rikkei.forum.modules.survey.service.impl.SurveyServiceImpl - Người dùng ID 14 đã cập nhật khảo sát
+2026-03-18 11:17:55 [http-nio-8082-exec-6] [b47c00af-69c9-4fdf-8a9c-bd788a2a0200] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP PUT /api/survey/update status=200 time=27ms

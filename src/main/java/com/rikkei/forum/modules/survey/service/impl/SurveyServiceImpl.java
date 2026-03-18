@@ -66,14 +66,18 @@ public class SurveyServiceImpl implements SurveyService {
                     return new ApiException(ErrorCode.SURVEY_NOT_FOUND);
                 });
 
-        Set<Category> selectedCategories = new HashSet<>();
+        Set<Category> selectedCategories = survey.getCategories();
 
-        if (!request.skipped() && request.categoryIds() != null && !request.categoryIds().isEmpty()) {
-            selectedCategories = new HashSet<>(categoryRepository.findAllById(request.categoryIds()));
+        if (!request.skipped()) {
+            if (request.categoryIds() != null && !request.categoryIds().isEmpty()) {
+                selectedCategories = new HashSet<>(categoryRepository.findAllById(request.categoryIds()));
+            } else {
+                selectedCategories = new HashSet<>();
+            }
+            survey.setCategories(selectedCategories);
         }
 
         survey.setSkipped(request.skipped());
-        survey.setCategories(selectedCategories);
 
         userSurveyRepository.save(survey);
         log.info("Người dùng ID {} đã cập nhật khảo sát", userId);
