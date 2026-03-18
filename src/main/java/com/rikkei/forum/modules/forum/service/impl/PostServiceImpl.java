@@ -4,6 +4,7 @@ import com.rikkei.forum.exception.ApiException;
 import com.rikkei.forum.exception.ErrorCode;
 import com.rikkei.forum.common.enums.PostStatus;
 import com.rikkei.forum.modules.forum.dto.request.PostRequest;
+import com.rikkei.forum.modules.forum.dto.request.PostUpdateRequest;
 import com.rikkei.forum.modules.forum.dto.response.PostResponse;
 import com.rikkei.forum.modules.forum.model.entity.Post;
 import com.rikkei.forum.modules.forum.model.entity.SubForum;
@@ -119,6 +120,39 @@ public class PostServiceImpl implements IPostService {
         log.info("Đã xóa mềm bài đăng thành công: id={}", id);
     }
 
+    @Override
+    @Transactional
+    public PostResponse updatePost(Long id, PostUpdateRequest request, Long requesterId, boolean canEditAny) {
+        log.info("Đang chỉnh sửa bài đăng: id={}, requesterId={}, canEditAny={}", id, requesterId, canEditAny);
+
+        Post post = postRepository.findByIdWithSubForum(id)
+                .orElseThrow(() -> {
+                    log.warn("Chỉnh sửa bài đăng thất bại do không tìm thấy: id={}", id);
+                    return new ApiException(ErrorCode.FORUM_POST_NOT_FOUND);
+                });
+
+        boolean isAuthor = requesterId != null && requesterId.equals(post.getAuthorId());
+        if (!isAuthor && !canEditAny) {
+            log.warn("Từ chối chỉnh sửa bài đăng do không đủ quyền: postId={}, requesterId={}", id, requesterId);
+            throw new AccessDeniedException("FORBIDDEN");
+        }
+
+        post.setTitle(request.getTitle());
+        if (request.getContent() != null) {
+            post.setContent(request.getContent());
+        }
+        if (request.getTags() != null) {
+            post.setTags(request.getTags());
+        }
+        if (request.getAttachmentUrls() != null) {
+            post.setAttachmentUrls(request.getAttachmentUrls());
+        }
+
+        post = postRepository.save(post);
+        log.info("Đã chỉnh sửa bài đăng thành công: id={}", id);
+        return toResponse(post);
+    }
+
     private PostResponse toResponse(Post post) {
         return PostResponse.builder()
                 .id(post.getId())
@@ -127,6 +161,8 @@ public class PostServiceImpl implements IPostService {
                 .authorId(post.getAuthorId())
                 .title(post.getTitle())
                 .content(post.getContent())
+                .tags(post.getTags())
+                .attachmentUrls(post.getAttachmentUrls())
                 .status(post.getStatus().name())
                 .viewCount(post.getViewCount())
                 .commentCount(post.getCommentCount())

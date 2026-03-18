@@ -1770,3 +1770,15 @@
 2026-03-17 17:00:56 [http-nio-8082-exec-9] [87da7419-6162-476f-863f-5b49148e1a97] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng đang đăng nhập: toilatin
 2026-03-17 17:00:56 [http-nio-8082-exec-9] [87da7419-6162-476f-863f-5b49148e1a97] WARN  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng: toilatin đăng nhập sai email
 2026-03-17 17:00:56 [http-nio-8082-exec-9] [87da7419-6162-476f-863f-5b49148e1a97] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/login status=401 time=9ms
+2026-03-18 13:43:37 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Starting ForumApplicationTests using Java 17.0.12 with PID 33788 (started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
+2026-03-18 13:43:37 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-03-18 13:44:35 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Starting ForumApplicationTests using Java 17.0.12 with PID 33492 (started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
+2026-03-18 13:44:35 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-03-18 13:46:29 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Starting ForumApplicationTests using Java 17.0.12 with PID 20744 (started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
+2026-03-18 13:46:29 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-03-18 13:46:33 [Test worker] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-18 13:46:35 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Started ForumApplicationTests in 6.314 seconds (process running for 18.667)
+2026-03-18 13:47:18 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Starting ForumApplicationTests using Java 17.0.12 with PID 11792 (started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
+2026-03-18 13:47:18 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-03-18 13:47:22 [Test worker] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-18 13:47:23 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Started ForumApplicationTests in 5.652 seconds (process running for 16.846)

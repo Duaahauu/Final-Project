@@ -310,3 +310,233 @@ GET http://localhost:8082/api/posts/4
 ### 6) Verify Post đã bị soft delete (3.15)
 ### 7) Xóa Sub-Forum (2.11)
 ### 8) Xóa Category (1.9)
+
+
+### ========================
+### 5. AUTH + DELETE POST (AUTHZ TESTS)
+### ========================
+### Ghi chú:
+### - Các test script dạng `> {% ... %}` chạy được trên IntelliJ HTTP Client (tương tự Postman test).
+### - Nếu bạn dùng VS Code REST Client và không hỗ trợ script, bạn vẫn có thể chạy theo thứ tự và check status thủ công.
+### - Trước khi chạy, hãy chạy 0.2 (/debug/init) để có SubForum id=1.
+
+@password = Password@123
+
+### 5.1 Register Author (user A) (có thể lỗi 409 nếu đã tồn tại)
+POST http://localhost:8082/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "author_user",
+  "email": "author_user@example.com",
+  "password": "{{password}}",
+  "confirmPassword": "{{password}}",
+  "lastName": "Author",
+  "firstName": "User"
+}
+
+### 5.2 Register Other user (user B) (có thể lỗi 409 nếu đã tồn tại)
+POST http://localhost:8082/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "other_user",
+  "email": "other_user@example.com",
+  "password": "{{password}}",
+  "confirmPassword": "{{password}}",
+  "lastName": "Other",
+  "firstName": "User"
+}
+
+### 5.3 Login Author (user A) -> lấy accessToken
+POST http://localhost:8082/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "author_user@example.com",
+  "password": "{{password}}"
+}
+> {%
+  client.test("Login Author OK", function() {
+    client.assert(response.status === 200);
+    client.assert(!!response.body.accessToken);
+  });
+  client.global.set("authorAccessToken", response.body.accessToken);
+%}
+
+### 5.4 Get /auth/me (Author) -> lấy userId
+GET http://localhost:8082/api/auth/me
+Cookie: accessToken={{authorAccessToken}}
+> {%
+  client.test("Get Author profile OK", function() {
+    client.assert(response.status === 200);
+    client.assert(!!response.body.id);
+  });
+  client.global.set("authorId", response.body.id);
+%}
+
+### 5.5 Login Other user (user B) -> lấy accessToken
+POST http://localhost:8082/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "other_user@example.com",
+  "password": "{{password}}"
+}
+> {%
+  client.test("Login Other OK", function() {
+    client.assert(response.status === 200);
+    client.assert(!!response.body.accessToken);
+  });
+  client.global.set("otherAccessToken", response.body.accessToken);
+%}
+
+### 5.6 Get /auth/me (Other) -> lấy userId
+GET http://localhost:8082/api/auth/me
+Cookie: accessToken={{otherAccessToken}}
+> {%
+  client.test("Get Other profile OK", function() {
+    client.assert(response.status === 200);
+    client.assert(!!response.body.id);
+  });
+  client.global.set("otherId", response.body.id);
+%}
+
+### 5.7 Create Post as Author (authorId = authorId token)
+POST http://localhost:8082/api/posts
+Content-Type: application/json
+Cookie: accessToken={{authorAccessToken}}
+
+{
+  "subForumId": 1,
+  "authorId": {{authorId}},
+  "title": "Delete authz test post",
+  "content": "This post is used for delete authorization tests",
+  "status": "APPROVED"
+}
+> {%
+  client.test("Create Post OK", function() {
+    client.assert(response.status === 201);
+    client.assert(!!response.body.id);
+  });
+  client.global.set("postIdToDelete", response.body.id);
+%}
+
+### 5.8 Other user tries to delete -> expect 403
+DELETE http://localhost:8082/api/posts/{{postIdToDelete}}
+Cookie: accessToken={{otherAccessToken}}
+> {%
+  client.test("Other cannot delete (403)", function() {
+    client.assert(response.status === 403);
+  });
+%}
+
+### 5.9 Author deletes -> expect 204
+DELETE http://localhost:8082/api/posts/{{postIdToDelete}}
+Cookie: accessToken={{authorAccessToken}}
+> {%
+  client.test("Author can delete (204)", function() {
+    client.assert(response.status === 204);
+  });
+%}
+
+### 5.10 Get deleted post -> expect 404
+GET http://localhost:8082/api/posts/{{postIdToDelete}}
+Cookie: accessToken={{authorAccessToken}}
+> {%
+  client.test("Deleted post returns 404", function() {
+    client.assert(response.status === 404);
+  });
+%}
+
+### 5.11 List posts -> deleted post not present
+GET http://localhost:8082/api/posts
+Cookie: accessToken={{authorAccessToken}}
+> {%
+  client.test("Deleted post not in list", function() {
+    client.assert(response.status === 200);
+    var deletedId = Number(client.global.get("postIdToDelete"));
+    var exists = Array.isArray(response.body) && response.body.some(function(p) { return Number(p.id) === deletedId; });
+    client.assert(!exists);
+  });
+%}
+
+
+### ========================
+### 6. AUTH + EDIT POST (AUTHZ + VALIDATION)
+### ========================
+
+### 6.1 Create Post as Author (for edit tests)
+POST http://localhost:8082/api/posts
+Content-Type: application/json
+Cookie: accessToken={{authorAccessToken}}
+
+{
+  "subForumId": 1,
+  "authorId": {{authorId}},
+  "title": "Edit authz test post",
+  "content": "Original content",
+  "status": "APPROVED"
+}
+> {%
+  client.test("Create Post for edit OK", function() {
+    client.assert(response.status === 201);
+    client.assert(!!response.body.id);
+  });
+  client.global.set("postIdToEdit", response.body.id);
+  client.global.set("postStatusBeforeEdit", response.body.status);
+%}
+
+### 6.2 Other user tries to edit -> expect 403
+PUT http://localhost:8082/api/posts/{{postIdToEdit}}
+Content-Type: application/json
+Cookie: accessToken={{otherAccessToken}}
+
+{
+  "title": "Hacked title",
+  "content": "Hacked content"
+}
+> {%
+  client.test("Other cannot edit (403)", function() {
+    client.assert(response.status === 403);
+  });
+%}
+
+### 6.3 Author edits content/tags/attachments -> expect 200 + updated data
+PUT http://localhost:8082/api/posts/{{postIdToEdit}}
+Content-Type: application/json
+Cookie: accessToken={{authorAccessToken}}
+
+{
+  "title": "Updated title",
+  "content": "Updated content by author",
+  "tags": ["java", "spring"],
+  "attachmentUrls": ["https://example.com/a.png", "https://example.com/b.pdf"]
+}
+> {%
+  client.test("Author can edit (200)", function() {
+    client.assert(response.status === 200);
+    client.assert(response.body.title === "Updated title");
+    client.assert(response.body.content === "Updated content by author");
+    client.assert(Array.isArray(response.body.tags) && response.body.tags.length === 2);
+    client.assert(Array.isArray(response.body.attachmentUrls) && response.body.attachmentUrls.length === 2);
+    client.assert(response.body.status === client.global.get("postStatusBeforeEdit"));
+  });
+%}
+
+### 6.4 Send empty title -> expect 400 (validation)
+PUT http://localhost:8082/api/posts/{{postIdToEdit}}
+Content-Type: application/json
+Cookie: accessToken={{authorAccessToken}}
+
+{
+  "title": "",
+  "content": "Updated content"
+}
+> {%
+  client.test("Empty title returns 400", function() {
+    client.assert(response.status === 400);
+    client.assert(!!response.body.errors);
+    client.assert(!!response.body.errors.title);
+  });
+%}
