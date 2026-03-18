@@ -1,6 +1,7 @@
 package com.rikkei.forum.modules.auth.dto.response;
 
 public record RegisterResponse(
-        String message
+        String message,
+        boolean requiresSurvey
 ) {
 }
