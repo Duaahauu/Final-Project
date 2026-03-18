@@ -6,7 +6,8 @@ import com.rikkei.forum.modules.auth.dto.request.LoginRequest;
 import com.rikkei.forum.modules.auth.dto.request.RegisterRequest;
 import com.rikkei.forum.modules.auth.dto.response.LoginResponse;
 import com.rikkei.forum.modules.auth.dto.response.RegisterResponse;
-import com.rikkei.forum.modules.auth.dto.response.UserResponse;
+import com.rikkei.forum.modules.user.dto.response.UserProfileResponse;
+import com.rikkei.forum.modules.user.dto.response.UserResponse;
 import com.rikkei.forum.modules.user.entity.Role;
 import com.rikkei.forum.modules.user.entity.User;
 import com.rikkei.forum.modules.auth.service.service.AuthService;
@@ -123,7 +124,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public UserResponse getMe(Long userId) {
+    public UserProfileResponse getMe(Long userId) {
         log.info("Đang lấy thông tin người dùng theo ID: {}", userId);
         if (userId == null) {
             throw new ApiException(ErrorCode.USER_NOT_FOUND);
@@ -134,7 +135,7 @@ public class AuthServiceImpl implements AuthService {
                     return new ApiException(ErrorCode.USER_NOT_FOUND);
                 });
         log.info("Đã lấy thông tin người dùng theo ID: {}", userId);
-        return new UserResponse(user);
+        return new UserProfileResponse(user);
     }
 
 
