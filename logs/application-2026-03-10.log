@@ -25,7 +25,7 @@
 2026-03-10 15:29:46 [http-nio-8082-exec-5] [53abb543-5c7b-416e-a823-9d1ecba16dd7] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs status=200 time=596ms
 2026-03-10 15:30:30 [http-nio-8082-exec-9] [fe7e2ae9-79f2-4d88-8368-d5c4d6d300ed] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng đang đăng nhập: lll@gami.com
 2026-03-10 15:30:30 [http-nio-8082-exec-9] [fe7e2ae9-79f2-4d88-8368-d5c4d6d300ed] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/login status=401 time=226ms
-2026-03-10 15:42:35 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 4136 (G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT\build\classes\java\main started by AD in G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT)
+2026-03-10 15:42:35 [main] [] INFO  com.rikkei.forum.ForumAppilcation - Starting ForumApplication using Java 17.0.12 with PID 4136 (G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT\build\classes\java\main started by AD in G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT)
 2026-03-10 15:42:35 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
 2026-03-10 15:42:36 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
 2026-03-10 15:42:37 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 3.163 seconds (process running for 3.542)
