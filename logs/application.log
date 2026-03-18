@@ -160,3 +160,4 @@
 2026-03-17 10:43:00 [http-nio-8082-exec-9] [d52c7315-a045-432d-b8f4-7fda35f33841] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đang lấy danh sách tất cả danh mục
 2026-03-17 10:43:00 [http-nio-8082-exec-9] [d52c7315-a045-432d-b8f4-7fda35f33841] INFO  com.rikkei.forum.modules.forum.service.impl.CategoryServiceImpl - Đã lấy 1 danh mục
 2026-03-17 10:43:00 [http-nio-8082-exec-9] [d52c7315-a045-432d-b8f4-7fda35f33841] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/categories status=200 time=7ms
+
