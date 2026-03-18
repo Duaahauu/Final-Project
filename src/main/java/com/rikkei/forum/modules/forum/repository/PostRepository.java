@@ -20,7 +20,9 @@ public interface PostRepository extends JpaRepository<Post, Long> {
            "WHERE sf.id = :subForumId AND p.deletedAt IS NULL ORDER BY p.createdAt DESC")
     List<Post> findActivePostsBySubForumId(@Param("subForumId") Long subForumId);
 
+    Optional<Post> findByIdAndDeletedAtIsNull(Long id);
+
     @Query("SELECT p FROM Post p JOIN FETCH p.subForum sf JOIN FETCH sf.category " +
-           "WHERE p.id = :id")
+           "WHERE p.id = :id AND p.deletedAt IS NULL")
     Optional<Post> findByIdWithSubForum(@Param("id") Long id);
 }

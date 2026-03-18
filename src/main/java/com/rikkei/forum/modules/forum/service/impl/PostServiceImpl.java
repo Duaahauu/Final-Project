@@ -12,6 +12,7 @@ import com.rikkei.forum.modules.forum.repository.SubForumRepository;
 import com.rikkei.forum.modules.forum.service.service.IPostService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -59,10 +60,6 @@ public class PostServiceImpl implements IPostService {
                     log.warn("Không tìm thấy bài đăng theo id={}", id);
                     return new ApiException(ErrorCode.FORUM_POST_NOT_FOUND);
                 });
-        if (post.getDeletedAt() != null) {
-            log.warn("Bài đăng đã bị xóa: id={}, deletedAt={}", id, post.getDeletedAt());
-            throw new ApiException(ErrorCode.FORUM_POST_DELETED);
-        }
         return toResponse(post);
     }
 
@@ -106,12 +103,17 @@ public class PostServiceImpl implements IPostService {
 
     @Override
     @Transactional
-    public void deletePost(Long id) {
-        log.info("Đang xóa mềm bài đăng: id={}", id);
-        Post post = postRepository.findById(id).orElseThrow(() -> {
+    public void deletePost(Long id, Long requesterId, boolean canDeleteAny) {
+        log.info("Đang xóa mềm bài đăng: id={}, requesterId={}, canDeleteAny={}", id, requesterId, canDeleteAny);
+        Post post = postRepository.findByIdAndDeletedAtIsNull(id).orElseThrow(() -> {
             log.warn("Xóa mềm bài đăng thất bại do không tìm thấy: id={}", id);
             return new ApiException(ErrorCode.FORUM_POST_NOT_FOUND);
         });
+        boolean isAuthor = requesterId != null && requesterId.equals(post.getAuthorId());
+        if (!isAuthor && !canDeleteAny) {
+            log.warn("Từ chối xóa bài đăng do không đủ quyền: postId={}, requesterId={}", id, requesterId);
+            throw new AccessDeniedException("FORBIDDEN");
+        }
         post.setDeletedAt(LocalDateTime.now());
         postRepository.save(post);
         log.info("Đã xóa mềm bài đăng thành công: id={}", id);
