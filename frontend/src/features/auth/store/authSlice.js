@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { userapi } from "../api/userapi";
+import { userapi } from "../api/UserApi";
 import { setAxiosToken } from "../../../services/axios";
 
 // Lấy thông tin user hiện tại:

@@ -1,10 +1,10 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { AuthLayout } from '../layout/AuthLayout';
+import { AuthLayout } from '../layout/Authlayout';
 import { LoginPage } from '../features/auth/pages/LoginPage';
 import { RegisterPage } from '../features/auth/pages/RegisterPage';
-import { ForumPage } from '../features/auth/pages/ForumPage';
-import { GuestForumPage } from '../features/auth/pages/GuestForumPage';
+import { ForumPage } from '../features/forum/pages/ForumPage';
+import { GuestForumPage } from '../features/forum/pages/GuestForumPage';
 
 const PrivateRoute = ({ children }) => {
   const { isAuthenticated, sessionLoading } = useSelector((state) => state.auth);

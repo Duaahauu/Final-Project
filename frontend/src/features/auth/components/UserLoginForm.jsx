@@ -1,81 +1,21 @@
-import { useDispatch, useSelector } from 'react-redux';
 import {
   Form, Input, Button, Typography, Alert,
   ConfigProvider, Card,
 } from 'antd';
 import { MailOutlined, LockOutlined, ArrowLeftOutlined } from '@ant-design/icons';
-import { Link, useNavigate } from 'react-router-dom';
-import { loginThunk, fetchProfile } from '../store/authSlice';
+import { Link } from 'react-router-dom';
+import { useLogin } from '../hooks/useLogin';
+import { loginTheme, loginCardStyle, labelStyle } from '../constants/authStyles';
+import { loginRules } from '../schemas/loginSchema';
 
 const { Title, Text } = Typography;
 
-const theme = {
-  token: {
-    fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
-    colorPrimary: '#e84a1a',
-    borderRadius: 10,
-    controlHeight: 46,
-  },
-  components: {
-    Input: {
-      colorBorder: '#ead8ce',
-      colorBgContainer: '#ffffff',
-      hoverBorderColor: '#e84a1a',
-      activeBorderColor: '#e84a1a',
-      activeShadow: '0 0 0 3px rgba(232, 74, 26, 0.1)',
-      paddingInline: 14,
-    },
-    Button: {
-      colorPrimary: '#1a1a1a',
-      colorPrimaryHover: '#2e2e2e',
-      colorPrimaryActive: '#333333',
-      primaryShadow: 'none',
-      fontWeight: 600,
-    },
-    Form: {
-      itemMarginBottom: 16,
-    },
-  },
-};
-
-const cardStyle = {
-  width: '85%',
-  maxWidth: 520,
-  borderRadius: 24,
-  background: 'rgba(255, 255, 255, 0.92)',
-  backdropFilter: 'blur(20px)',
-  WebkitBackdropFilter: 'blur(20px)',
-  border: '1px solid rgba(255, 255, 255, 0.95)',
-  boxShadow: '0 12px 48px rgba(200, 80, 20, 0.1), 0 2px 8px rgba(0,0,0,0.04)',
-};
-
-const labelStyle = {
-  display: 'flex',
-  alignItems: 'center',
-  gap: 6,
-  fontSize: 13,
-  fontWeight: 600,
-  color: '#2a2a2a',
-};
-
 export const UserLoginForm = () => {
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
-  const { loading, error } = useSelector((state) => state.auth);
-
-  const onFinish = async (values) => {
-    try {
-      await dispatch(loginThunk(values)).unwrap();
-      await dispatch(fetchProfile()).unwrap();
-      navigate('/forum');
-    } catch {
-      // lỗi đã được xử lý trong Redux state (error)
-    }
-  };
+  const { login, loading, error } = useLogin();
 
   return (
-    <ConfigProvider theme={theme}>
-      <Card style={cardStyle} styles={{ body: { padding: '48px 52px 44px' } }}>
+    <ConfigProvider theme={loginTheme}>
+      <Card style={loginCardStyle} styles={{ body: { padding: '48px 52px 44px' } }}>
         <Text style={{ fontSize: 13, fontWeight: 600, color: '#e84a1a', display: 'block', textAlign: 'center', marginBottom: 10 }}>
           👋 Chào mừng trở lại!
         </Text>
@@ -86,11 +26,11 @@ export const UserLoginForm = () => {
           Nhập thông tin tài khoản của bạn để tiếp tục
         </Text>
 
-        <Form onFinish={onFinish} layout="vertical">
+        <Form onFinish={login} layout="vertical">
           <Form.Item
-            label={<span style={labelStyle}><MailOutlined style={{ color: '#888' }} /> Email / Username</span>}
+            label={<span style={labelStyle}><MailOutlined style={{ color: '#888' }} /> Email</span>}
             name="email"
-            rules={[{ required: true, message: 'Vui lòng nhập email!' }]}
+            rules={loginRules.email}
           >
             <Input placeholder="you@example.com" />
           </Form.Item>
@@ -98,7 +38,7 @@ export const UserLoginForm = () => {
           <Form.Item
             label={<span style={labelStyle}><LockOutlined style={{ color: '#888' }} /> Mật khẩu</span>}
             name="password"
-            rules={[{ required: true, message: 'Vui lòng nhập mật khẩu!' }]}
+            rules={loginRules.password}
           >
             <Input.Password placeholder="••••••••" />
           </Form.Item>
@@ -139,4 +79,3 @@ export const UserLoginForm = () => {
     </ConfigProvider>
   );
 };
-      

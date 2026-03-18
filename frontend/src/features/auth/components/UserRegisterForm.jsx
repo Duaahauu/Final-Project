@@ -1,95 +1,30 @@
-import { useState } from 'react';
 import {
   Form, Input, Button, Typography, Alert, Checkbox,
-  Row, Col, ConfigProvider, Card, message as antMessage,
+  Row, Col, ConfigProvider, Card,
 } from 'antd';
 import { UserOutlined, MailOutlined, LockOutlined } from '@ant-design/icons';
-import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate, Link } from 'react-router-dom';
-import { registerUser } from '../store/authSlice';
+import { Link } from 'react-router-dom';
+import { useRegister } from '../hooks/useRegister';
+import { registerTheme, registerCardStyle, labelStyle } from '../constants/authStyles';
+import { registerRules } from '../schemas/registerSchema';
 
 const { Title, Text } = Typography;
 
-const theme = {
-  token: {
-    fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
-    colorPrimary: '#e84a1a',
-    borderRadius: 10,
-    controlHeight: 40,
-  },
-  components: {
-    Input: {
-      colorBorder: '#ead8ce',
-      colorBgContainer: '#ffffff',
-      hoverBorderColor: '#e84a1a',
-      activeBorderColor: '#e84a1a',
-      activeShadow: '0 0 0 3px rgba(232, 74, 26, 0.1)',
-      paddingInline: 12,
-    },
-    Button: {
-      colorPrimary: '#1a1a1a',
-      colorPrimaryHover: '#2e2e2e',
-      colorPrimaryActive: '#333333',
-      primaryShadow: 'none',
-      fontWeight: 600,
-    },
-    Form: {
-      itemMarginBottom: 10,
-    },
-  },
-};
-
-const cardStyle = {
-  width: '88%',
-  maxWidth: 520,
-  borderRadius: 20,
-  background: 'rgba(255, 255, 255, 0.92)',
-  backdropFilter: 'blur(20px)',
-  WebkitBackdropFilter: 'blur(20px)',
-  border: '1px solid rgba(255, 255, 255, 0.95)',
-  boxShadow: '0 12px 48px rgba(200, 80, 20, 0.1), 0 2px 8px rgba(0,0,0,0.04)',
-};
-
-const labelStyle = {
-  display: 'flex',
-  alignItems: 'center',
-  gap: 6,
-  fontSize: 13,
-  fontWeight: 600,
-  color: '#2a2a2a',
-};
-
-const strengthColors = ['', '#ff4d4f', '#faad14', '#a0d911', '#52c41a'];
-
-const getStrength = (pw) => {
-  if (!pw) return 0;
-  let s = 0;
-  if (pw.length >= 8) s++;
-  if (/[A-Z]/.test(pw)) s++;
-  if (/[0-9]/.test(pw)) s++;
-  if (/[^A-Za-z0-9]/.test(pw)) s++;
-  return s;
-};
-
 export const UserRegisterForm = () => {
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
-  const { loading, error } = useSelector((state) => state.auth);
-  const [strength, setStrength] = useState(0);
-  const [messageApi, contextHolder] = antMessage.useMessage();
-
-  const onFinish = async (values) => {
-    const result = await dispatch(registerUser(values));
-    if (registerUser.fulfilled.match(result)) {
-      messageApi.success('Đăng ký thành công! Hãy đăng nhập nhé.');
-      navigate('/login');
-    }
-  };
+  const {
+    register,
+    loading,
+    error,
+    strength,
+    strengthColors,
+    onPasswordChange,
+    contextHolder,
+  } = useRegister();
 
   return (
-    <ConfigProvider theme={theme}>
+    <ConfigProvider theme={registerTheme}>
       {contextHolder}
-      <Card style={cardStyle} styles={{ body: { padding: '24px 40px 20px' } }}>
+      <Card style={registerCardStyle} styles={{ body: { padding: '24px 40px 20px' } }}>
         <Text style={{ fontSize: 12, fontWeight: 600, color: '#e84a1a', display: 'block', textAlign: 'center', marginBottom: 4 }}>
           ✨ Tham gia ngay hôm nay!
         </Text>
@@ -100,13 +35,13 @@ export const UserRegisterForm = () => {
           Điền thông tin bên dưới để bắt đầu
         </Text>
 
-        <Form onFinish={onFinish} layout="vertical">
+        <Form onFinish={register} layout="vertical">
           <Row gutter={12}>
             <Col span={12}>
               <Form.Item
                 label={<span style={labelStyle}><UserOutlined style={{ color: '#888' }} /> Họ</span>}
                 name="lastName"
-                rules={[{ required: true, message: 'Không được để trống' }]}
+                rules={registerRules.lastName}
               >
                 <Input placeholder="Nguyễn" />
               </Form.Item>
@@ -115,7 +50,7 @@ export const UserRegisterForm = () => {
               <Form.Item
                 label={<span style={labelStyle}><UserOutlined style={{ color: '#888' }} /> Tên</span>}
                 name="firstName"
-                rules={[{ required: true, message: 'Không được để trống' }]}
+                rules={registerRules.firstName}
               >
                 <Input placeholder="Minh Tuấn" />
               </Form.Item>
@@ -125,10 +60,7 @@ export const UserRegisterForm = () => {
           <Form.Item
             label={<span style={labelStyle}><UserOutlined style={{ color: '#888' }} /> Username</span>}
             name="username"
-            rules={[
-              { required: true, message: 'Vui lòng nhập username' },
-              { min: 3, message: 'Username quá ngắn' },
-            ]}
+            rules={registerRules.username}
           >
             <Input placeholder="minhtuan99" />
           </Form.Item>
@@ -136,10 +68,7 @@ export const UserRegisterForm = () => {
           <Form.Item
             label={<span style={labelStyle}><MailOutlined style={{ color: '#888' }} /> Email</span>}
             name="email"
-            rules={[
-              { required: true, message: 'Vui lòng nhập email' },
-              { type: 'email', message: 'Email không đúng định dạng' },
-            ]}
+            rules={registerRules.email}
           >
             <Input placeholder="you@example.com" />
           </Form.Item>
@@ -147,18 +76,14 @@ export const UserRegisterForm = () => {
           <Form.Item
             label={<span style={labelStyle}><LockOutlined style={{ color: '#888' }} /> Mật khẩu</span>}
             name="password"
-            rules={[
-              { required: true, message: 'Vui lòng nhập mật khẩu' },
-              { min: 8, message: 'Mật khẩu phải từ 8 ký tự' },
-            ]}
+            rules={registerRules.password}
           >
             <Input.Password
               placeholder="••••••••"
-              onChange={(e) => setStrength(getStrength(e.target.value))}
+              onChange={onPasswordChange}
             />
           </Form.Item>
 
-          {/* Password strength bars */}
           <div style={{ display: 'flex', gap: 6, margin: '-4px 0 4px' }}>
             {[1, 2, 3, 4].map((i) => (
               <div
@@ -181,15 +106,7 @@ export const UserRegisterForm = () => {
             label={<span style={labelStyle}><LockOutlined style={{ color: '#888' }} /> Xác nhận mật khẩu</span>}
             name="confirmPassword"
             dependencies={['password']}
-            rules={[
-              { required: true, message: 'Vui lòng xác nhận mật khẩu' },
-              ({ getFieldValue }) => ({
-                validator(_, value) {
-                  if (!value || getFieldValue('password') === value) return Promise.resolve();
-                  return Promise.reject(new Error('Mật khẩu không khớp!'));
-                },
-              }),
-            ]}
+            rules={registerRules.confirmPassword}
           >
             <Input.Password placeholder="Nhập lại mật khẩu" />
           </Form.Item>
@@ -197,10 +114,7 @@ export const UserRegisterForm = () => {
           <Form.Item
             name="agreement"
             valuePropName="checked"
-            rules={[{
-              validator: (_, value) =>
-                value ? Promise.resolve() : Promise.reject(new Error('Bạn phải đồng ý với điều khoản')),
-            }]}
+            rules={registerRules.agreement}
           >
             <Checkbox>
               <Text style={{ fontSize: 13, color: '#595959' }}>
