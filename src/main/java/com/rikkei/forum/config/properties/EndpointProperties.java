@@ -1,9 +1,11 @@
 package com.rikkei.forum.config.properties;
 
+import lombok.Getter;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+@Getter
 @Component
 public class EndpointProperties {
     private final List<String> publicEndpoints = List.of(
@@ -14,8 +16,4 @@ public class EndpointProperties {
             "/sub-forums/**",
             "/posts/**"
     );
-
-    public List<String> getPublicEndpoints() {
-        return publicEndpoints;
-    }
 }
