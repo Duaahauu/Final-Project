@@ -125,6 +125,10 @@ public enum ErrorCode {
     ),
 
     // ===================== USER =======================
+    USER_GET_ADMIN_PROFILE(
+        HttpStatus.FORBIDDEN,
+        "user.get_admin_profile"
+    ),
 
     // Placeholder Error Code nếu chưa xác định được lỗi.
     INVALID_REQUEST(HttpStatus.BAD_REQUEST, "Invalid request data"),

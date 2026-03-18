@@ -32,6 +32,16 @@ public class UserServiceImpl implements UserService {
                     return new ApiException(ErrorCode.USER_NOT_FOUND);
                 });
 
+        List<String> roles = user.getRoles()
+                .stream()
+                .map(Role::getName)
+                .toList();
+
+        if (roles.contains("ROLE_ADMIN")) {
+            log.warn("[Cảnh báo] Chặn Người dùng xem hồ sơ của Quản trị viên: {}", userId);
+            throw new ApiException(ErrorCode.USER_GET_ADMIN_PROFILE);
+        }
+
         log.info("Đã lấy thông tin người dùng theo ID: {}", userId);
         return new UserResponse(user);
     }
