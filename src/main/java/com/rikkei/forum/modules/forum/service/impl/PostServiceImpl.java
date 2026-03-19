@@ -112,7 +112,7 @@ public class PostServiceImpl implements IPostService {
             log.warn("Xóa bài đăng thất bại do không tìm thấy: id={}", id);
             return new ApiException(ErrorCode.FORUM_POST_NOT_FOUND);
         });
-        boolean hasDeletePermission = (requesterId != null && requesterId.equals(post.getAuthorId())) || canDeleteAny;
+        boolean hasDeletePermission = (requesterId != null && (requesterId.equals(post.getAuthorId())) || canDeleteAny);
         if (!hasDeletePermission) {
             log.warn("Từ chối xóa bài đăng do không đủ quyền: postId={}, requesterId={}", id, requesterId);
             throw new AccessDeniedException("FORBIDDEN");
