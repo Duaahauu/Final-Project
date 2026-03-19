@@ -2,6 +2,7 @@ package com.rikkei.forum.modules.user.controller;
 
 import com.rikkei.forum.modules.user.dto.request.SendFriendRequestDto;
 import com.rikkei.forum.modules.user.dto.response.FriendRequestResponse;
+import com.rikkei.forum.modules.user.dto.response.FriendResponse;
 import com.rikkei.forum.modules.user.dto.response.UserResponse;
 import com.rikkei.forum.modules.user.service.service.FriendService;
 import lombok.RequiredArgsConstructor;
@@ -27,7 +28,7 @@ public class FriendController {
     }
 
     @GetMapping
-    public ResponseEntity<List<UserResponse>> getMyFriends(@AuthenticationPrincipal Long userId) {
+    public ResponseEntity<List<FriendResponse>> getMyFriends(@AuthenticationPrincipal Long userId) {
         return ResponseEntity.ok(friendService.getListOfFriends(userId));
     }
 

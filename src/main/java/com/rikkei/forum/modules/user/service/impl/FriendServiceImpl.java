@@ -7,6 +7,7 @@ import com.rikkei.forum.exception.ApiException;
 import com.rikkei.forum.exception.ErrorCode;
 import com.rikkei.forum.modules.user.dto.request.SendFriendRequestDto;
 import com.rikkei.forum.modules.user.dto.response.FriendRequestResponse;
+import com.rikkei.forum.modules.user.dto.response.FriendResponse;
 import com.rikkei.forum.modules.user.dto.response.UserResponse;
 import com.rikkei.forum.modules.user.entity.Friend;
 import com.rikkei.forum.modules.user.entity.FriendRequest;
@@ -156,11 +157,13 @@ public class FriendServiceImpl implements FriendService {
     }
 
     @Override
-    public List<UserResponse> getListOfFriends(Long userId) {
+    @Transactional(readOnly = true)
+    public List<FriendResponse> getListOfFriends(Long userId) {
         return friendRepository
-                .findFriendsOfUser(userId)
+                .findByUser1IdOrUser2Id(userId, userId)
                 .stream()
-                .map(userMapper::toResponse)
+                .map(f -> f.getUser1().getId().equals(userId) ? f.getUser2() : f.getUser1())
+                .map(userMapper::toFriendResponse)
                 .toList();
     }
 
