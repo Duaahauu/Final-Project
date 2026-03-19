@@ -59,8 +59,8 @@ public class PostServiceImpl implements IPostService {
                     log.warn("Không tìm thấy bài đăng theo id={}", id);
                     return new ApiException(ErrorCode.FORUM_POST_NOT_FOUND);
                 });
-        if (post.getDeletedAt() != null) {
-            log.warn("Bài đăng đã bị xóa: id={}, deletedAt={}", id, post.getDeletedAt());
+        if (post.getStatus() == PostStatus.HIDDEN || post.getDeletedAt() != null) {
+            log.warn("Bài đăng đã bị ẩn: id={}, status={}, deletedAt={}", id, post.getStatus(), post.getDeletedAt());
             throw new ApiException(ErrorCode.FORUM_POST_DELETED);
         }
         return toResponse(post);
@@ -112,13 +112,14 @@ public class PostServiceImpl implements IPostService {
             log.warn("Xóa bài đăng thất bại do không tìm thấy: id={}", id);
             return new ApiException(ErrorCode.FORUM_POST_NOT_FOUND);
         });
-        boolean isAuthor = requesterId != null && requesterId.equals(post.getAuthorId());
-        if (!isAuthor && !canDeleteAny) {
+        boolean hasDeletePermission = (requesterId != null && requesterId.equals(post.getAuthorId())) || canDeleteAny;
+        if (!hasDeletePermission) {
             log.warn("Từ chối xóa bài đăng do không đủ quyền: postId={}, requesterId={}", id, requesterId);
             throw new AccessDeniedException("FORBIDDEN");
         }
-        postRepository.delete(post);
-        log.info("Đã xóa bài đăng thành công: id={}", id);
+        post.setStatus(PostStatus.HIDDEN);
+        postRepository.save(post);
+        log.info("Đã ẩn bài đăng thành công: id={}", id);
     }
 
     private PostResponse toResponse(Post post) {
