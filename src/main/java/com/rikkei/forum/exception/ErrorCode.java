@@ -127,7 +127,17 @@ public enum ErrorCode {
     // ===================== USER =======================
     USER_GET_ADMIN_PROFILE(
         HttpStatus.FORBIDDEN,
-        "user.get_admin_profile"
+        "user.get_admin_profile"),
+
+    // ===================== SURVEY =======================
+    SURVEY_ALREADY_SUBMITTED(
+            HttpStatus.CONFLICT,
+            "survey.already_submitted"
+
+    ),
+    SURVEY_NOT_FOUND(
+            HttpStatus.NOT_FOUND,
+            "survey.not_found"
     ),
 
     // Placeholder Error Code nếu chưa xác định được lỗi.

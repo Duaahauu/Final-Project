@@ -29,7 +29,7 @@ public class AdminController {
     private final AuthService authService;
     private final MessageSource messageSource;
 
-
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/users")
     public ResponseEntity<List<UserResponse>> getAllUsers() {
         log.info("Đang lấy thông tin của tất cả Người dùng...");
