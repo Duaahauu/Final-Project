@@ -14,6 +14,6 @@ public class EndpointProperties {
             "/swagger-ui/**",
             "/v3/api-docs/**",
             "/sub-forums/**",
-            "/posts/**"
+            "/uploads/**"
     );
 }

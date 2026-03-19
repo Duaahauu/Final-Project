@@ -41,9 +41,10 @@ public class Post {
             name = "post_attachments",
             joinColumns = @JoinColumn(name = "post_id")
     )
-    @Column(name = "attachment_url", columnDefinition = "TEXT")
+    @OrderColumn(name = "position")
+    @Column(name = "path", nullable = false, length = 500)
     @Builder.Default
-    private List<String> attachmentUrls = new ArrayList<>();
+    private List<String> attachments = new ArrayList<>();
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, columnDefinition = "VARCHAR(20) DEFAULT 'PENDING'")

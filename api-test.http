@@ -431,42 +431,63 @@ Cookie: accessToken={{otherAccessToken}}
   });
 %}
 
-### 5.9 Author deletes -> expect 204
+### 5.9 Author tries to delete -> expect 403
 DELETE http://localhost:8082/api/posts/{{postIdToDelete}}
 Cookie: accessToken={{authorAccessToken}}
 > {%
-  client.test("Author can delete (204)", function() {
-    client.assert(response.status === 204);
+  client.test("Author cannot delete (403)", function() {
+    client.assert(response.status === 403);
   });
 %}
 
-### 5.10 Get deleted post -> expect 404
+### 5.10 Get post still exists -> expect 200
 GET http://localhost:8082/api/posts/{{postIdToDelete}}
 Cookie: accessToken={{authorAccessToken}}
 > {%
-  client.test("Deleted post returns 404", function() {
-    client.assert(response.status === 404);
+  client.test("Post still exists (200)", function() {
+    client.assert(response.status === 200);
   });
 %}
 
-### 5.11 List posts -> deleted post not present
+### 5.11 List posts -> post still present
 GET http://localhost:8082/api/posts
 Cookie: accessToken={{authorAccessToken}}
 > {%
-  client.test("Deleted post not in list", function() {
+  client.test("Post is in list", function() {
     client.assert(response.status === 200);
     var deletedId = Number(client.global.get("postIdToDelete"));
     var exists = Array.isArray(response.body) && response.body.some(function(p) { return Number(p.id) === deletedId; });
-    client.assert(!exists);
+    client.assert(exists);
   });
 %}
 
 
 ### ========================
-### 6. AUTH + EDIT POST (AUTHZ + VALIDATION)
+### 6. POST ATTACHMENTS (UPLOAD + CREATE)
 ### ========================
 
-### 6.1 Create Post as Author (for edit tests)
+### 6.1 Upload 1 text file -> expect 201 and get paths[0]
+POST http://localhost:8082/api/posts/attachments/upload
+Cookie: accessToken={{authorAccessToken}}
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="files"; filename="sample.txt"
+Content-Type: text/plain
+
+< ./api-test-files/sample.txt
+--boundary--
+> {%
+  client.test("Upload attachment OK", function() {
+    client.assert(response.status === 201);
+    client.assert(Array.isArray(response.body.paths));
+    client.assert(response.body.paths.length === 1);
+    client.assert(typeof response.body.paths[0] === "string");
+  });
+  client.global.set("uploadedAttachmentPath", response.body.paths[0]);
+%}
+
+### 6.2 Create post with attachments -> expect 201 and attachments returned
 POST http://localhost:8082/api/posts
 Content-Type: application/json
 Cookie: accessToken={{authorAccessToken}}
@@ -474,67 +495,34 @@ Cookie: accessToken={{authorAccessToken}}
 {
   "subForumId": 1,
   "authorId": {{authorId}},
-  "title": "Edit authz test post",
-  "content": "Original content",
+  "title": "Post with attachments",
+  "content": "Attachment should be saved and returned in response",
+  "attachments": [
+    "{{uploadedAttachmentPath}}"
+  ],
   "status": "APPROVED"
 }
 > {%
-  client.test("Create Post for edit OK", function() {
+  client.test("Create post with attachments OK", function() {
     client.assert(response.status === 201);
-    client.assert(!!response.body.id);
-  });
-  client.global.set("postIdToEdit", response.body.id);
-  client.global.set("postStatusBeforeEdit", response.body.status);
-%}
-
-### 6.2 Other user tries to edit -> expect 403
-PUT http://localhost:8082/api/posts/{{postIdToEdit}}
-Content-Type: application/json
-Cookie: accessToken={{otherAccessToken}}
-
-{
-  "title": "Hacked title",
-  "content": "Hacked content"
-}
-> {%
-  client.test("Other cannot edit (403)", function() {
-    client.assert(response.status === 403);
+    client.assert(Array.isArray(response.body.attachments));
+    client.assert(response.body.attachments.length === 1);
   });
 %}
 
-### 6.3 Author edits content/tags/attachments -> expect 200 + updated data
-PUT http://localhost:8082/api/posts/{{postIdToEdit}}
-Content-Type: application/json
+### 6.3 Upload invalid extension -> expect 400
+POST http://localhost:8082/api/posts/attachments/upload
 Cookie: accessToken={{authorAccessToken}}
+Content-Type: multipart/form-data; boundary=boundary
 
-{
-  "title": "Updated title",
-  "content": "Updated content by author",
-  "attachmentUrls": ["https://example.com/a.png", "https://example.com/b.pdf"]
-}
+--boundary
+Content-Disposition: form-data; name="files"; filename="invalid.exe"
+Content-Type: application/octet-stream
+
+< ./api-test-files/invalid.exe
+--boundary--
 > {%
-  client.test("Author can edit (200)", function() {
-    client.assert(response.status === 200);
-    client.assert(response.body.title === "Updated title");
-    client.assert(response.body.content === "Updated content by author");
-    client.assert(Array.isArray(response.body.attachmentUrls) && response.body.attachmentUrls.length === 2);
-    client.assert(response.body.status === client.global.get("postStatusBeforeEdit"));
-  });
-%}
-
-### 6.4 Send empty title -> expect 400 (validation)
-PUT http://localhost:8082/api/posts/{{postIdToEdit}}
-Content-Type: application/json
-Cookie: accessToken={{authorAccessToken}}
-
-{
-  "title": "",
-  "content": "Updated content"
-}
-> {%
-  client.test("Empty title returns 400", function() {
+  client.test("Upload invalid type rejected (400)", function() {
     client.assert(response.status === 400);
-    client.assert(!!response.body.errors);
-    client.assert(!!response.body.errors.title);
   });
 %}

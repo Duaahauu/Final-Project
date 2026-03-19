@@ -15,9 +15,10 @@ public class PostResponse {
     private Long subForumId;
     private String subForumName;
     private Long authorId;
+    private String authorName;
     private String title;
     private String content;
-    private List<String> attachmentUrls;
+    private List<String> attachments;
     private String status;
     private Integer viewCount;
     private Integer commentCount;
