@@ -9,10 +9,6 @@ spring:
   messages:
     basename: messages
     encoding: UTF-8
-  servlet:
-    multipart:
-      max-file-size: 50MB
-      max-request-size: 250MB
 
   datasource:
     url: jdbc:mysql://localhost:3306/forum_db # mọi người đặt tên db là forum_db để thống nhất luôn nhé
@@ -62,9 +58,3 @@ jwt:
   # Refresh Token: 30 ngày (ms)
   refresh-token-expiration: 2592000000
   issuer: forum-viet
-
-upload:
-  dir: uploads
-  base-url: /uploads
-  max-file-size: 50MB
-  max-files-per-post: 5

@@ -7,8 +7,6 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
 @Table(name = "posts")
@@ -35,16 +33,6 @@ public class Post {
 
     @Column(columnDefinition = "LONGTEXT")
     private String content;
-
-    @ElementCollection
-    @CollectionTable(
-            name = "post_attachments",
-            joinColumns = @JoinColumn(name = "post_id")
-    )
-    @OrderColumn(name = "position")
-    @Column(name = "path", nullable = false, length = 500)
-    @Builder.Default
-    private List<String> attachments = new ArrayList<>();
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, columnDefinition = "VARCHAR(20) DEFAULT 'PENDING'")

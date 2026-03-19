@@ -123,34 +123,6 @@ public enum ErrorCode {
             HttpStatus.NOT_FOUND,
             "forum.post_deleted"
     ),
-    FORUM_POST_ATTACHMENT_EMPTY(
-            HttpStatus.BAD_REQUEST,
-            "forum.post.attachment.empty"
-    ),
-    FORUM_POST_ATTACHMENT_TOO_MANY(
-            HttpStatus.BAD_REQUEST,
-            "forum.post.attachment.too_many"
-    ),
-    FORUM_POST_ATTACHMENT_TOO_LARGE(
-            HttpStatus.BAD_REQUEST,
-            "forum.post.attachment.too_large"
-    ),
-    FORUM_POST_ATTACHMENT_INVALID_TYPE(
-            HttpStatus.BAD_REQUEST,
-            "forum.post.attachment.invalid_type"
-    ),
-    FORUM_POST_ATTACHMENT_INVALID_PATH(
-            HttpStatus.BAD_REQUEST,
-            "forum.post.attachment.invalid_path"
-    ),
-    FORUM_POST_ATTACHMENT_NOT_FOUND(
-            HttpStatus.BAD_REQUEST,
-            "forum.post.attachment.not_found"
-    ),
-    FORUM_POST_ATTACHMENT_STORE_FAILED(
-            HttpStatus.INTERNAL_SERVER_ERROR,
-            "forum.post.attachment.store_failed"
-    ),
 
     // ===================== USER =======================
     USER_GET_ADMIN_PROFILE(

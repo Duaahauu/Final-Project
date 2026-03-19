@@ -431,98 +431,32 @@ Cookie: accessToken={{otherAccessToken}}
   });
 %}
 
-### 5.9 Author tries to delete -> expect 403
+### 5.9 Author deletes -> expect 204
 DELETE http://localhost:8082/api/posts/{{postIdToDelete}}
 Cookie: accessToken={{authorAccessToken}}
 > {%
-  client.test("Author cannot delete (403)", function() {
-    client.assert(response.status === 403);
+  client.test("Author can delete (204)", function() {
+    client.assert(response.status === 204);
   });
 %}
 
-### 5.10 Get post still exists -> expect 200
+### 5.10 Get deleted post -> expect 404
 GET http://localhost:8082/api/posts/{{postIdToDelete}}
 Cookie: accessToken={{authorAccessToken}}
 > {%
-  client.test("Post still exists (200)", function() {
-    client.assert(response.status === 200);
+  client.test("Deleted post returns 404", function() {
+    client.assert(response.status === 404);
   });
 %}
 
-### 5.11 List posts -> post still present
+### 5.11 List posts -> deleted post not present
 GET http://localhost:8082/api/posts
 Cookie: accessToken={{authorAccessToken}}
 > {%
-  client.test("Post is in list", function() {
+  client.test("Deleted post not in list", function() {
     client.assert(response.status === 200);
     var deletedId = Number(client.global.get("postIdToDelete"));
     var exists = Array.isArray(response.body) && response.body.some(function(p) { return Number(p.id) === deletedId; });
-    client.assert(exists);
-  });
-%}
-
-
-### ========================
-### 6. POST ATTACHMENTS (UPLOAD + CREATE)
-### ========================
-
-### 6.1 Upload 1 text file -> expect 201 and get paths[0]
-POST http://localhost:8082/api/posts/attachments/upload
-Cookie: accessToken={{authorAccessToken}}
-Content-Type: multipart/form-data; boundary=boundary
-
---boundary
-Content-Disposition: form-data; name="files"; filename="sample.txt"
-Content-Type: text/plain
-
-< ./api-test-files/sample.txt
---boundary--
-> {%
-  client.test("Upload attachment OK", function() {
-    client.assert(response.status === 201);
-    client.assert(Array.isArray(response.body.paths));
-    client.assert(response.body.paths.length === 1);
-    client.assert(typeof response.body.paths[0] === "string");
-  });
-  client.global.set("uploadedAttachmentPath", response.body.paths[0]);
-%}
-
-### 6.2 Create post with attachments -> expect 201 and attachments returned
-POST http://localhost:8082/api/posts
-Content-Type: application/json
-Cookie: accessToken={{authorAccessToken}}
-
-{
-  "subForumId": 1,
-  "authorId": {{authorId}},
-  "title": "Post with attachments",
-  "content": "Attachment should be saved and returned in response",
-  "attachments": [
-    "{{uploadedAttachmentPath}}"
-  ],
-  "status": "APPROVED"
-}
-> {%
-  client.test("Create post with attachments OK", function() {
-    client.assert(response.status === 201);
-    client.assert(Array.isArray(response.body.attachments));
-    client.assert(response.body.attachments.length === 1);
-  });
-%}
-
-### 6.3 Upload invalid extension -> expect 400
-POST http://localhost:8082/api/posts/attachments/upload
-Cookie: accessToken={{authorAccessToken}}
-Content-Type: multipart/form-data; boundary=boundary
-
---boundary
-Content-Disposition: form-data; name="files"; filename="invalid.exe"
-Content-Type: application/octet-stream
-
-< ./api-test-files/invalid.exe
---boundary--
-> {%
-  client.test("Upload invalid type rejected (400)", function() {
-    client.assert(response.status === 400);
+    client.assert(!exists);
   });
 %}
