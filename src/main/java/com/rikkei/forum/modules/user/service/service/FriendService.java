@@ -7,9 +7,9 @@ import com.rikkei.forum.modules.user.dto.response.UserResponse;
 import java.util.List;
 
 public interface FriendService {
-    FriendRequestResponse sendRequest(Long senderId, SendFriendRequestDto request);
-    FriendRequestResponse acceptRequest(Long senderId, Long requestId);
-    FriendRequestResponse rejectRequest(Long senderId, Long requestId);
+    FriendRequestResponse sendRequest(Long senderId, Long receiverId);
+    FriendRequestResponse acceptRequest(Long receiverId, Long requestId);
+    FriendRequestResponse rejectRequest(Long receiverId, Long requestId);
     List<FriendRequestResponse> getPendingRequests(Long userId);
     List<UserResponse> getListOfFriends(Long userId);
 }

@@ -33,7 +33,7 @@ public class FriendController {
 
     @PostMapping("/request")
     public ResponseEntity<FriendRequestResponse> sendRequest(@RequestBody SendFriendRequestDto dto, @AuthenticationPrincipal Long userId) {
-        return ResponseEntity.ok(friendService.sendRequest(userId, dto));
+        return ResponseEntity.ok(friendService.sendRequest(userId, dto.receiverId()));
     }
 
     @PostMapping("/accept/{id}")
