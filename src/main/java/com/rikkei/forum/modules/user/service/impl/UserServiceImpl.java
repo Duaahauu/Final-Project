@@ -1,5 +1,6 @@
 package com.rikkei.forum.modules.user.service.impl;
 
+import com.rikkei.forum.common.mapper.UserMapper;
 import com.rikkei.forum.exception.ApiException;
 import com.rikkei.forum.exception.ErrorCode;
 import com.rikkei.forum.modules.user.dto.response.UserProfileResponse;
@@ -19,6 +20,8 @@ import java.util.List;
 @Service
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
+
+    private final UserMapper userMapper;
 
     @Override
     public UserResponse getProfile(Long userId) {
@@ -43,6 +46,6 @@ public class UserServiceImpl implements UserService {
         }
 
         log.info("Đã lấy thông tin người dùng theo ID: {}", userId);
-        return new UserResponse(user);
+        return userMapper.toResponse(user);
     }
 }

@@ -1,11 +1,13 @@
 package com.rikkei.forum.modules.user.service.impl;
 
 import com.rikkei.forum.common.enums.FriendRequestStatus;
-import com.rikkei.forum.common.mapper.FriendRequestMapper;
+import com.rikkei.forum.common.mapper.FriendMapper;
+import com.rikkei.forum.common.mapper.UserMapper;
 import com.rikkei.forum.exception.ApiException;
 import com.rikkei.forum.exception.ErrorCode;
 import com.rikkei.forum.modules.user.dto.request.SendFriendRequestDto;
 import com.rikkei.forum.modules.user.dto.response.FriendRequestResponse;
+import com.rikkei.forum.modules.user.dto.response.UserResponse;
 import com.rikkei.forum.modules.user.entity.Friend;
 import com.rikkei.forum.modules.user.entity.FriendRequest;
 import com.rikkei.forum.modules.user.entity.User;
@@ -31,7 +33,8 @@ public class FriendServiceImpl implements FriendService {
     private final FriendRequestRepository requestRepository;
     private final UserRepository userRepository;
 
-    private final FriendRequestMapper friendRequestMapper;
+    private final FriendMapper friendMapper;
+    private final UserMapper userMapper;
 
     @Override
     public FriendRequestResponse sendRequest(Long senderId, SendFriendRequestDto request) {
@@ -73,7 +76,7 @@ public class FriendServiceImpl implements FriendService {
                 .status(FriendRequestStatus.PENDING)
                 .build();
 
-        return friendRequestMapper.toResponse(requestRepository.save(friendRequest));
+        return friendMapper.toFRResponse(requestRepository.save(friendRequest));
     }
 
     @Override
@@ -116,7 +119,7 @@ public class FriendServiceImpl implements FriendService {
 
         requestRepository.save(request);
 
-        return friendRequestMapper.toResponse(request);
+        return friendMapper.toFRResponse(request);
     }
 
     @Override
@@ -135,12 +138,12 @@ public class FriendServiceImpl implements FriendService {
             throw new ApiException(ErrorCode.INVALID_REQUEST);
         }
 
-        request.setStatus(FriendRequestStatus.ACCEPTED);
+        request.setStatus(FriendRequestStatus.REJECTED);
         request.setRespondedAt(LocalDateTime.now());
 
         requestRepository.save(request);
 
-        return friendRequestMapper.toResponse(request);
+        return friendMapper.toFRResponse(request);
     }
 
     @Override
@@ -148,7 +151,16 @@ public class FriendServiceImpl implements FriendService {
         return requestRepository
                 .findByReceiverIdAndStatus(userId, FriendRequestStatus.PENDING)
                 .stream()
-                .map(friendRequestMapper::toResponse)
+                .map(friendMapper::toFRResponse)
+                .toList();
+    }
+
+    @Override
+    public List<UserResponse> getListOfFriends(Long userId) {
+        return friendRepository
+                .findFriendsOfUser(userId)
+                .stream()
+                .map(userMapper::toResponse)
                 .toList();
     }
 

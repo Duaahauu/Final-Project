@@ -5,8 +5,8 @@ import com.rikkei.forum.modules.user.entity.FriendRequest;
 import org.springframework.stereotype.Component;
 
 @Component
-public class FriendRequestMapper {
-    public FriendRequestResponse toResponse(FriendRequest request) {
+public class FriendMapper {
+    public FriendRequestResponse toFRResponse(FriendRequest request) {
         return new FriendRequestResponse(
                 request.getId(),
                 request.getSender().getId(),
