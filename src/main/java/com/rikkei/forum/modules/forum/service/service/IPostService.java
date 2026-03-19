@@ -10,5 +10,5 @@ public interface IPostService {
     List<PostResponse> getPostsBySubForumId(Long subForumId);
     PostResponse getPostById(Long id);
     PostResponse createPost(PostRequest request);
-    void deletePost(Long id);
+    void deletePost(Long id, Long requesterId, boolean canDeleteAny);
 }

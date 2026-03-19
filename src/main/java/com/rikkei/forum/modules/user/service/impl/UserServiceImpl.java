@@ -3,6 +3,7 @@ package com.rikkei.forum.modules.user.service.impl;
 import com.rikkei.forum.common.mapper.UserMapper;
 import com.rikkei.forum.exception.ApiException;
 import com.rikkei.forum.exception.ErrorCode;
+import com.rikkei.forum.modules.user.dto.request.UserProfileUpdateRequest;
 import com.rikkei.forum.modules.user.dto.response.UserProfileResponse;
 import com.rikkei.forum.modules.user.dto.response.UserResponse;
 import com.rikkei.forum.modules.user.entity.Role;
@@ -12,6 +13,7 @@ import com.rikkei.forum.modules.user.service.service.UserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -20,6 +22,7 @@ import java.util.List;
 @Service
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
+    private final UserMapper userMapper;
 
     private final UserMapper userMapper;
 
@@ -31,7 +34,7 @@ public class UserServiceImpl implements UserService {
         }
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> {
-                    log.error("Không tìm thấy người dùng theo ID: {}", userId);
+                    log.warn("Không tìm thấy người dùng theo ID: {}", userId);
                     return new ApiException(ErrorCode.USER_NOT_FOUND);
                 });
 
@@ -47,5 +50,26 @@ public class UserServiceImpl implements UserService {
 
         log.info("Đã lấy thông tin người dùng theo ID: {}", userId);
         return userMapper.toResponse(user);
+    }
+
+    @Override
+    @Transactional
+    public UserResponse update(Long userId, UserProfileUpdateRequest request) {
+        log.info("Đang lấy thông tin người dùng theo ID: {}", userId);
+        if (userId == null) {
+            throw new ApiException(ErrorCode.USER_NOT_FOUND);
+        }
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> {
+                    log.warn("Không tìm thấy người dùng theo ID: {}", userId);
+                    return new ApiException(ErrorCode.USER_NOT_FOUND);
+                });
+
+        log.info("Đang cập nhật thông tin của người dùng theo ID: {}", userId);
+        User updated = userMapper.updateUser(user, request);
+
+        UserResponse response = new UserResponse(userRepository.save(updated));
+        log.info("Cập nhật thành công người dùng theo ID: {}", userId);
+        return response;
     }
 }
