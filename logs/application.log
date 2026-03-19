@@ -43,3 +43,6 @@
 2026-03-19 14:23:00 [http-nio-8082-exec-9] [a9ecc44f-1567-4fb0-b05f-4d503b178050] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs/swagger-config status=200 time=37ms
 2026-03-19 14:23:00 [http-nio-8082-exec-1] [aa20fb50-1cbc-402d-8046-49144f180cf5] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs status=200 time=427ms
 
+2026-03-19 16:28:26 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 28480 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
+2026-03-19 16:28:26 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-19 16:28:27 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
