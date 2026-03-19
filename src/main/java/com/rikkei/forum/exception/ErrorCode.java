@@ -131,8 +131,8 @@ public enum ErrorCode {
     ),
 
     // Placeholder Error Code nếu chưa xác định được lỗi.
-    INVALID_REQUEST(HttpStatus.BAD_REQUEST, "Invalid request data"),
-    INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "Unexpected error");
+    INVALID_REQUEST(HttpStatus.BAD_REQUEST, "message.invalid_request"),
+    INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "message.unexpected_error");
 
     private final HttpStatus status;
     private final String message;
