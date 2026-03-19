@@ -1,11 +1,13 @@
 package com.rikkei.forum.modules.user.service.service;
 
-import com.rikkei.forum.modules.user.dto.request.AcceptRejectFriendDto;
 import com.rikkei.forum.modules.user.dto.request.SendFriendRequestDto;
 import com.rikkei.forum.modules.user.dto.response.FriendRequestResponse;
 
+import java.util.List;
+
 public interface FriendService {
-    FriendRequestResponse sendRequest(SendFriendRequestDto request);
-    FriendRequestResponse acceptRequest(AcceptRejectFriendDto acceptRequest);
-    FriendRequestResponse rejectRequest(AcceptRejectFriendDto rejectRequest);
+    FriendRequestResponse sendRequest(Long senderId, SendFriendRequestDto request);
+    FriendRequestResponse acceptRequest(Long senderId, Long requestId);
+    FriendRequestResponse rejectRequest(Long senderId, Long requestId);
+    List<FriendRequestResponse> getPendingRequests(Long userId);
 }

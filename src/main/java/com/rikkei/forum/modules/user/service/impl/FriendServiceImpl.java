@@ -4,9 +4,9 @@ import com.rikkei.forum.common.enums.FriendRequestStatus;
 import com.rikkei.forum.common.mapper.FriendRequestMapper;
 import com.rikkei.forum.exception.ApiException;
 import com.rikkei.forum.exception.ErrorCode;
-import com.rikkei.forum.modules.user.dto.request.AcceptRejectFriendDto;
 import com.rikkei.forum.modules.user.dto.request.SendFriendRequestDto;
 import com.rikkei.forum.modules.user.dto.response.FriendRequestResponse;
+import com.rikkei.forum.modules.user.entity.Friend;
 import com.rikkei.forum.modules.user.entity.FriendRequest;
 import com.rikkei.forum.modules.user.entity.User;
 import com.rikkei.forum.modules.user.repository.FriendRepository;
@@ -14,9 +14,15 @@ import com.rikkei.forum.modules.user.repository.FriendRequestRepository;
 import com.rikkei.forum.modules.user.repository.UserRepository;
 import com.rikkei.forum.modules.user.service.service.FriendService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.util.Pair;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class FriendServiceImpl implements FriendService {
@@ -28,8 +34,7 @@ public class FriendServiceImpl implements FriendService {
     private final FriendRequestMapper friendRequestMapper;
 
     @Override
-    public FriendRequestResponse sendRequest(SendFriendRequestDto request) {
-        Long senderId = request.senderId();
+    public FriendRequestResponse sendRequest(Long senderId, SendFriendRequestDto request) {
         Long receiverId = request.receiverId();
         if (senderId.equals(receiverId)) {
             // cannot add yourself
@@ -72,16 +77,85 @@ public class FriendServiceImpl implements FriendService {
     }
 
     @Override
-    public FriendRequestResponse acceptRequest(AcceptRejectFriendDto acceptRequest) {
-        return null;
+    @Transactional
+    public FriendRequestResponse acceptRequest(Long senderId, Long requestId) {
+        FriendRequest request = requestRepository.findById(requestId)
+                // request not found
+                .orElseThrow(() -> new ApiException(ErrorCode.INVALID_REQUEST));
+
+        if (!request.getReceiver().getId().equals(senderId)) {
+            // no permission
+            throw new ApiException(ErrorCode.INVALID_REQUEST);
+        }
+
+        if (request.getStatus() != FriendRequestStatus.PENDING) {
+            // already processed
+            throw new ApiException(ErrorCode.INVALID_REQUEST);
+        }
+
+        User sender = request.getSender();
+        User receiver = request.getReceiver();
+
+        // normalize
+        Pair<User, User> pair = normalize(sender, receiver);
+
+        if (!friendRepository.existsByUser1IdAndUser2Id(
+                pair.getFirst().getId(),
+                pair.getSecond().getId()
+        )) {
+            Friend friend = Friend.builder()
+                    .user1(pair.getFirst())
+                    .user2(pair.getSecond())
+                    .build();
+
+            friendRepository.save(friend);
+        }
+
+        request.setStatus(FriendRequestStatus.ACCEPTED);
+        request.setRespondedAt(LocalDateTime.now());
+
+        requestRepository.save(request);
+
+        return friendRequestMapper.toResponse(request);
     }
 
     @Override
-    public FriendRequestResponse rejectRequest(AcceptRejectFriendDto rejectRequest) {
-        return null;
+    public FriendRequestResponse rejectRequest(Long senderId, Long requestId) {
+        FriendRequest request = requestRepository.findById(requestId)
+                // request not found
+                .orElseThrow(() -> new ApiException(ErrorCode.INVALID_REQUEST));
+
+        if (!request.getReceiver().getId().equals(senderId)) {
+            // no permission
+            throw new ApiException(ErrorCode.INVALID_REQUEST);
+        }
+
+        if (request.getStatus() != FriendRequestStatus.PENDING) {
+            // already processed
+            throw new ApiException(ErrorCode.INVALID_REQUEST);
+        }
+
+        request.setStatus(FriendRequestStatus.ACCEPTED);
+        request.setRespondedAt(LocalDateTime.now());
+
+        requestRepository.save(request);
+
+        return friendRequestMapper.toResponse(request);
+    }
+
+    @Override
+    public List<FriendRequestResponse> getPendingRequests(Long userId) {
+        return requestRepository
+                .findByReceiverIdAndStatus(userId, FriendRequestStatus.PENDING)
+                .stream()
+                .map(friendRequestMapper::toResponse)
+                .toList();
     }
 
     // helper
+
+    // Chuẩn hóa thứ tự user
+    // Đảm bảo rằng quan hệ bạn bè là duy nhất và không bị trùng theo thứ tự.
     private Pair<User, User> normalize(User u1, User u2) {
         return u1.getId() < u2.getId()
                 ? Pair.of(u1, u2)
