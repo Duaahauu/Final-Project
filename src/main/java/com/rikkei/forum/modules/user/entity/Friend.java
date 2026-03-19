@@ -7,8 +7,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "friends",
-        uniqueConstraints = @UniqueConstraint(columnNames = {"user1_id", "user2_id"}))
+@Table(name = "friends")
 @Getter @Setter @Builder
 @NoArgsConstructor
 @AllArgsConstructor

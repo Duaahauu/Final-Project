@@ -37,6 +37,7 @@ public class FriendServiceImpl implements FriendService {
     private final UserMapper userMapper;
 
     @Override
+    @Transactional
     public FriendRequestResponse sendRequest(Long senderId, SendFriendRequestDto request) {
         Long receiverId = request.receiverId();
         if (senderId.equals(receiverId)) {
@@ -123,6 +124,7 @@ public class FriendServiceImpl implements FriendService {
     }
 
     @Override
+    @Transactional
     public FriendRequestResponse rejectRequest(Long senderId, Long requestId) {
         FriendRequest request = requestRepository.findById(requestId)
                 // request not found
@@ -147,6 +149,7 @@ public class FriendServiceImpl implements FriendService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<FriendRequestResponse> getPendingRequests(Long userId) {
         return requestRepository
                 .findByReceiverIdAndStatus(userId, FriendRequestStatus.PENDING)
@@ -156,10 +159,12 @@ public class FriendServiceImpl implements FriendService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<UserResponse> getListOfFriends(Long userId) {
         return friendRepository
-                .findFriendsOfUser(userId)
+                .findByUser1IdOrUser2Id(userId, userId)
                 .stream()
+                .map(f -> f.getUser1().getId().equals(userId) ? f.getUser2() : f.getUser1())
                 .map(userMapper::toResponse)
                 .toList();
     }
