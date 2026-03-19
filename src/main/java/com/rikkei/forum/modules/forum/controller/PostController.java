@@ -48,7 +48,7 @@ public class PostController {
         boolean canDeleteAny = authentication != null
                 && authentication.getAuthorities() != null
                 && authentication.getAuthorities().stream()
-                .anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()) || "ROLE_MODERATOR".equals(a.getAuthority()));
+                .anyMatch(a -> "ROLE_MODERATOR".equals(a.getAuthority()));
         postService.deletePost(id, userId, canDeleteAny);
         return ResponseEntity.noContent().build();
     }
