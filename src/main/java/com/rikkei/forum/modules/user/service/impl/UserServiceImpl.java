@@ -24,6 +24,8 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
 
+    private final UserMapper userMapper;
+
     @Override
     public UserResponse getProfile(Long userId) {
         log.info("Đang lấy thông tin người dùng theo ID: {}", userId);
@@ -47,7 +49,7 @@ public class UserServiceImpl implements UserService {
         }
 
         log.info("Đã lấy thông tin người dùng theo ID: {}", userId);
-        return new UserResponse(user);
+        return userMapper.toResponse(user);
     }
 
     @Override

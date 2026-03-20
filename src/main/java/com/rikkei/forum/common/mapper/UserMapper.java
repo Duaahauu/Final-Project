@@ -8,6 +8,10 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class UserMapper {
+    public UserResponse toResponse(User user) {
+        return new UserResponse(user);
+    }
+      
     public User updateUser(User existing, UserProfileUpdateRequest request) {
         existing.setEmail(request.email());
         existing.setUsername(request.username());
