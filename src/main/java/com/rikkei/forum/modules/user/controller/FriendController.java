@@ -28,7 +28,7 @@ public class FriendController {
     }
 
     @GetMapping
-    public ResponseEntity<List<FriendResponse>> getMyFriends(@AuthenticationPrincipal Long userId) {
+    public ResponseEntity<List<UserResponse>> getMyFriends(@AuthenticationPrincipal Long userId) {
         return ResponseEntity.ok(friendService.getListOfFriends(userId));
     }
 
