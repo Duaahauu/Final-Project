@@ -6,9 +6,8 @@ import com.rikkei.forum.modules.forum.service.service.IPostService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -22,16 +21,17 @@ public class PostController {
 
     private final IPostService postService;
 
-    @GetMapping
-    public ResponseEntity<Page<PostResponse>> getAllPosts(
-            @PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
+    @GetMapping("/page/{page}")
+    public ResponseEntity<Page<PostResponse>> getAllPosts(@PathVariable int page) {
+        PageRequest pageable = PageRequest.of(page - 1, 10, Sort.by(Sort.Direction.DESC, "createdAt"));
         return ResponseEntity.ok(postService.getAllPosts(pageable));
     }
 
-    @GetMapping("/sub-forum/{subForumId}")
+    @GetMapping("/sub-forum/{subForumId}/page/{page}")
     public ResponseEntity<Page<PostResponse>> getPostsBySubForumId(
             @PathVariable Long subForumId,
-            @PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
+            @PathVariable int page) {
+        PageRequest pageable = PageRequest.of(page - 1, 10, Sort.by(Sort.Direction.DESC, "createdAt"));
         return ResponseEntity.ok(postService.getPostsBySubForumId(subForumId, pageable));
     }
 
