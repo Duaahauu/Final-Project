@@ -3,11 +3,13 @@ package com.rikkei.forum.modules.forum.service.impl;
 import com.rikkei.forum.exception.ApiException;
 import com.rikkei.forum.exception.ErrorCode;
 import com.rikkei.forum.common.enums.PostStatus;
+import com.rikkei.forum.modules.forum.dto.request.PostFilterRequest;
 import com.rikkei.forum.modules.forum.dto.request.PostRequest;
 import com.rikkei.forum.modules.forum.dto.response.PostResponse;
 import com.rikkei.forum.modules.forum.model.entity.Post;
 import com.rikkei.forum.modules.forum.model.entity.SubForum;
 import com.rikkei.forum.modules.forum.repository.PostRepository;
+import com.rikkei.forum.modules.forum.repository.PostSpecification;
 import com.rikkei.forum.modules.forum.repository.SubForumRepository;
 import com.rikkei.forum.modules.forum.service.service.IPostService;
 import lombok.RequiredArgsConstructor;
@@ -41,6 +43,17 @@ public class PostServiceImpl implements IPostService {
         log.info("Đang lấy danh sách bài đăng theo chuyên mục con: subForumId={}, page={}, size={}", subForumId, pageable.getPageNumber(), pageable.getPageSize());
         Page<PostResponse> page = postRepository.findActivePostsBySubForumId(subForumId, pageable).map(this::toResponse);
         log.info("Đã lấy {} bài đăng theo chuyên mục con: subForumId={}", page.getTotalElements(), subForumId);
+        return page;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<PostResponse> filterPosts(PostFilterRequest filter, Pageable pageable) {
+        log.info("Đang filter bài đăng: keyword={}, status={}, authorId={}, subForumId={}",
+                filter.getKeyword(), filter.getStatus(), filter.getAuthorId(), filter.getSubForumId());
+        Page<PostResponse> page = postRepository.findAll(PostSpecification.filter(filter), pageable)
+                .map(this::toResponse);
+        log.info("Filter trả về {} bài đăng (tổng: {})", page.getNumberOfElements(), page.getTotalElements());
         return page;
     }
 

@@ -1,5 +1,6 @@
 package com.rikkei.forum.modules.forum.controller;
 
+import com.rikkei.forum.modules.forum.dto.request.PostFilterRequest;
 import com.rikkei.forum.modules.forum.dto.request.PostRequest;
 import com.rikkei.forum.modules.forum.dto.response.PostResponse;
 import com.rikkei.forum.modules.forum.service.service.IPostService;
@@ -21,18 +22,27 @@ public class PostController {
 
     private final IPostService postService;
 
-    @GetMapping("/page/{page}")
-    public ResponseEntity<Page<PostResponse>> getAllPosts(@PathVariable int page) {
-        PageRequest pageable = PageRequest.of(page - 1, 10, Sort.by(Sort.Direction.DESC, "createdAt"));
+    @GetMapping
+    public ResponseEntity<Page<PostResponse>> getAllPosts(
+            @RequestParam(defaultValue = "1") String page) {
+        PageRequest pageable = PageRequest.of(Integer.parseInt(page) - 1, 10, Sort.by(Sort.Direction.DESC, "createdAt"));
         return ResponseEntity.ok(postService.getAllPosts(pageable));
     }
 
-    @GetMapping("/sub-forum/{subForumId}/page/{page}")
+    @GetMapping("/sub-forum/{subForumId}")
     public ResponseEntity<Page<PostResponse>> getPostsBySubForumId(
             @PathVariable Long subForumId,
-            @PathVariable int page) {
-        PageRequest pageable = PageRequest.of(page - 1, 10, Sort.by(Sort.Direction.DESC, "createdAt"));
+            @RequestParam(defaultValue = "1") String page) {
+        PageRequest pageable = PageRequest.of(Integer.parseInt(page) - 1, 10, Sort.by(Sort.Direction.DESC, "createdAt"));
         return ResponseEntity.ok(postService.getPostsBySubForumId(subForumId, pageable));
+    }
+
+    @GetMapping("/filter")
+    public ResponseEntity<Page<PostResponse>> filterPosts(
+            @RequestParam(defaultValue = "1") String page,
+            @ModelAttribute PostFilterRequest filter) {
+        PageRequest pageable = PageRequest.of(Integer.parseInt(page) - 1, 10, Sort.by(Sort.Direction.DESC, "createdAt"));
+        return ResponseEntity.ok(postService.filterPosts(filter, pageable));
     }
 
     @GetMapping("/{id}")
