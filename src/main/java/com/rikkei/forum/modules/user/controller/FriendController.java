@@ -47,4 +47,10 @@ public class FriendController {
                                                         @AuthenticationPrincipal Long userId) {
         return ResponseEntity.ok(friendService.rejectRequest(userId, id));
     }
+
+    @PostMapping("/unfriend/{canceler}")
+    public ResponseEntity<String> unfriend(@AuthenticationPrincipal Long id, @PathVariable Long canceler) {
+        friendService.cancelFriend(id, canceler);
+        return ResponseEntity.ok("Đã hủy bạn bè");
+    }
 }

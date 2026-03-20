@@ -12,4 +12,5 @@ public interface FriendService {
     FriendRequestResponse rejectRequest(Long receiverId, Long requestId);
     List<FriendRequestResponse> getPendingRequests(Long userId);
     List<UserResponse> getListOfFriends(Long userId);
+    void cancelFriend(Long user1Id, Long user2Id);
 }
