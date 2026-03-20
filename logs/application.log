@@ -1,38 +1,305 @@
-2026-03-20 09:32:31 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 5348 (G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT\build\classes\java\main started by AD in G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT)
-2026-03-20 09:32:31 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
-2026-03-20 09:32:33 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-20 09:32:35 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 4.511 seconds (process running for 4.878)
-2026-03-20 09:33:11 [http-nio-8082-exec-1] [9eac11db-bea7-4d46-b29e-aedf9d78f027] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.html status=200 time=32ms
-2026-03-20 09:33:11 [http-nio-8082-exec-4] [493c68ef-b3cc-4c08-a4e8-c344e95b4ca2] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.css status=200 time=4ms
-2026-03-20 09:33:11 [http-nio-8082-exec-3] [f3080ae9-4fff-4dcd-9591-377612c33873] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui.css status=200 time=8ms
-2026-03-20 09:33:11 [http-nio-8082-exec-6] [8013257f-d3c2-43d7-a076-ada165a3d6a2] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-standalone-preset.js status=200 time=9ms
-2026-03-20 09:33:11 [http-nio-8082-exec-5] [c6ca448c-b3f9-45fa-ba27-8331de070595] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-bundle.js status=200 time=23ms
-2026-03-20 09:33:11 [http-nio-8082-exec-9] [6810a4cc-cff2-4f00-9051-bc056969cc51] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-initializer.js status=200 time=30ms
-2026-03-20 09:33:11 [http-nio-8082-exec-7] [b300da1c-435b-4f80-935d-5930354f0990] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/favicon-32x32.png status=200 time=2ms
-2026-03-20 09:33:11 [http-nio-8082-exec-10] [fdfae1ba-0141-4682-b28e-ba703dc14b37] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs/swagger-config status=200 time=33ms
-2026-03-20 09:33:12 [http-nio-8082-exec-8] [223c60df-dfa4-4a66-8f3e-9d37fb530fa5] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs status=200 time=427ms
-2026-03-20 13:28:37 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 14444 (G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT\build\classes\java\main started by AD in G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT)
-2026-03-20 13:28:37 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
-2026-03-20 13:28:39 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-20 13:28:42 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 6.385 seconds (process running for 6.777)
-2026-03-20 13:29:03 [http-nio-8082-exec-2] [15fdb155-a67c-4e8f-884a-2009defa00c0] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.html status=200 time=41ms
-2026-03-20 13:29:03 [http-nio-8082-exec-3] [1faeaa1b-a505-44f9-8bb0-533ac2c30752] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui.css status=200 time=6ms
-2026-03-20 13:29:03 [http-nio-8082-exec-1] [ca2e22ec-88b7-4531-bcb9-5b1fd77a3dda] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.css status=200 time=6ms
-2026-03-20 13:29:03 [http-nio-8082-exec-8] [8107110a-5a80-4e32-a72a-703d59466ea9] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-standalone-preset.js status=200 time=10ms
-2026-03-20 13:29:03 [http-nio-8082-exec-6] [5d4f89d3-6bc8-4c7f-9eed-86fd94a7f9ba] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-bundle.js status=200 time=28ms
-2026-03-20 13:29:03 [http-nio-8082-exec-7] [9b81e070-bd15-442d-9e38-4024aca40d21] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-initializer.js status=200 time=38ms
-2026-03-20 13:29:03 [http-nio-8082-exec-10] [59dc0fff-46b9-4d06-a33d-24023d70d857] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/favicon-32x32.png status=200 time=4ms
-2026-03-20 13:29:03 [http-nio-8082-exec-9] [c65ee607-4e16-4f3b-8bfa-52133ca195f3] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs/swagger-config status=200 time=46ms
-2026-03-20 13:29:04 [http-nio-8082-exec-4] [033f6c15-4a2b-416d-b57d-9cb5fe6dc597] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs status=200 time=834ms
-2026-03-20 13:29:16 [http-nio-8082-exec-5] [] WARN  com.rikkei.forum.security.service.JwtServiceImpl - [JWT] Token hết hạn: JWT expired 77598670 milliseconds ago at 2026-03-19T08:55:58.000Z. Current time: 2026-03-20T06:29:16.670Z. Allowed clock skew: 0 milliseconds.
-2026-03-20 13:29:41 [http-nio-8082-exec-2] [b18d0a3c-9da8-4570-a75a-3f1ed47bdea1] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng đang đăng nhập: user_test@test.com
-2026-03-20 13:29:41 [http-nio-8082-exec-2] [b18d0a3c-9da8-4570-a75a-3f1ed47bdea1] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang khởi tạo access token và refresh token cho người dùng: user_test@test.com
-2026-03-20 13:29:41 [http-nio-8082-exec-2] [b18d0a3c-9da8-4570-a75a-3f1ed47bdea1] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng: user_test@test.com đã đăng nhập thành công.
-2026-03-20 13:29:41 [http-nio-8082-exec-2] [b18d0a3c-9da8-4570-a75a-3f1ed47bdea1] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/login status=200 time=351ms
-2026-03-20 13:29:47 [http-nio-8082-exec-3] [57fa8439-6c15-4526-bd70-38cb0169b75b] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/friends status=200 time=35ms
-2026-03-20 13:31:09 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 24720 (G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT\build\classes\java\main started by AD in G:\ToiDiCode\Rikkei\FINAL_PROJECT\FORUM_PROJECT)
-2026-03-20 13:31:09 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
-2026-03-20 13:31:10 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-20 13:31:13 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 4.403 seconds (process running for 4.798)
-2026-03-20 13:31:17 [http-nio-8082-exec-1] [fb6c0971-e81a-40d9-b8ba-fb9483661714] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/friends/unfriend/15 status=200 time=120ms
-2026-03-20 13:31:23 [http-nio-8082-exec-2] [45c795e6-a99c-4130-bfb3-86877b33c7e7] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/friends status=200 time=35ms
+2026-03-20 09:33:26 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 6112 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
+2026-03-20 09:33:26 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-20 09:33:28 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-20 09:33:33 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 7.74 seconds (process running for 8.18)
+2026-03-20 09:33:47 [http-nio-8082-exec-1] [01523f40-6030-41b2-8bd1-4d930aaca7bb] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.html status=200 time=30ms
+2026-03-20 09:33:48 [http-nio-8082-exec-2] [fdf42de2-99a4-4267-9b95-f29aa5f24899] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui.css status=200 time=5ms
+2026-03-20 09:33:48 [http-nio-8082-exec-3] [ed573f98-7cf0-4164-872d-64f217af6975] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.css status=200 time=5ms
+2026-03-20 09:33:48 [http-nio-8082-exec-6] [8a27407c-d6ed-457b-bbcc-e313dae617b3] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-bundle.js status=200 time=17ms
+2026-03-20 09:33:48 [http-nio-8082-exec-5] [886d56ee-6669-4bb0-b671-17693194c0f3] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-standalone-preset.js status=200 time=10ms
+2026-03-20 09:33:48 [http-nio-8082-exec-8] [84f2bd56-0442-4e10-97ed-fb3ff6d0fc94] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-initializer.js status=200 time=40ms
+2026-03-20 09:33:48 [http-nio-8082-exec-7] [fc4c31e8-c502-4caa-bc89-b7ce86b829f3] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs/swagger-config status=200 time=51ms
+2026-03-20 09:33:49 [http-nio-8082-exec-4] [0af70286-ab79-4e66-b129-9695ce27e597] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs status=200 time=1110ms
+2026-03-20 09:38:29 [http-nio-8082-exec-3] [da58bfa2-b321-4b71-b36a-2fe3cf4621dd] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy bài đăng theo id=1
+2026-03-20 09:38:29 [http-nio-8082-exec-3] [da58bfa2-b321-4b71-b36a-2fe3cf4621dd] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/1 status=200 time=162ms
+2026-03-20 09:38:36 [http-nio-8082-exec-2] [c1b1015a-600f-46bc-a0d5-a0d06c72fe19] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng. page=0, size=2000
+2026-03-20 09:43:10 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 20624 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
+2026-03-20 09:43:10 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-20 09:43:10 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 14136 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
+2026-03-20 09:43:10 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-20 09:43:12 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-20 09:43:12 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-20 09:43:23 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 25024 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
+2026-03-20 09:43:23 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-20 09:43:24 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-20 09:43:27 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 5.395 seconds (process running for 5.796)
+2026-03-20 09:43:43 [http-nio-8082-exec-2] [2f3998c7-325f-4928-b871-9c9f5bd649d4] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.html status=200 time=34ms
+2026-03-20 09:43:43 [http-nio-8082-exec-6] [cc3b9b79-5d38-4750-b76a-45c01a367f42] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.css status=200 time=5ms
+2026-03-20 09:43:43 [http-nio-8082-exec-1] [e9ddd975-3d0d-4b36-8567-56d1f594e340] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui.css status=200 time=7ms
+2026-03-20 09:43:43 [http-nio-8082-exec-5] [0d547e31-18c1-4230-b39f-725d4934d31b] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-standalone-preset.js status=200 time=9ms
+2026-03-20 09:43:43 [http-nio-8082-exec-9] [446ede20-7c6f-482e-aa26-4e70adfe08ce] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-bundle.js status=200 time=29ms
+2026-03-20 09:43:43 [http-nio-8082-exec-3] [c3c4ee14-2109-4c48-8eb6-c3963fce85fb] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-initializer.js status=200 time=41ms
+2026-03-20 09:43:43 [http-nio-8082-exec-8] [d539c6b8-84eb-496e-a1f6-2584af761389] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/favicon-32x32.png status=200 time=9ms
+2026-03-20 09:43:43 [http-nio-8082-exec-7] [f3a3e990-1119-41de-88f6-f2f60e34fade] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs/swagger-config status=200 time=51ms
+2026-03-20 09:43:44 [http-nio-8082-exec-4] [36d93b0e-1ed0-4935-92b9-45f3f8eff6c8] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs status=200 time=579ms
+2026-03-20 09:43:52 [http-nio-8082-exec-10] [2929068c-7ef9-42ac-8734-66abac36857e] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy bài đăng theo id=1
+2026-03-20 09:43:52 [http-nio-8082-exec-10] [2929068c-7ef9-42ac-8734-66abac36857e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/1 status=200 time=108ms
+2026-03-20 09:43:59 [http-nio-8082-exec-2] [7dc5d00c-3a48-4609-b946-9765e01576b1] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng. page=0, size=10
+2026-03-20 09:43:59 [http-nio-8082-exec-2] [7dc5d00c-3a48-4609-b946-9765e01576b1] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đã truy xuất 10 bài đăng (tổng: 20)
+2026-03-20 09:43:59 [http-nio-8082-exec-2] [7dc5d00c-3a48-4609-b946-9765e01576b1] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/page/1 status=200 time=48ms
+2026-03-20 09:44:34 [http-nio-8082-exec-6] [a9b31a52-ab6e-4641-b717-7aa0e66e2915] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng. page=1, size=10
+2026-03-20 09:44:34 [http-nio-8082-exec-6] [a9b31a52-ab6e-4641-b717-7aa0e66e2915] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đã truy xuất 10 bài đăng (tổng: 20)
+2026-03-20 09:44:34 [http-nio-8082-exec-6] [a9b31a52-ab6e-4641-b717-7aa0e66e2915] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/page/2 status=200 time=19ms
+2026-03-20 09:46:19 [http-nio-8082-exec-4] [47e7e65a-f657-4759-b377-124dbad85942] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.css status=200 time=2ms
+2026-03-20 09:46:19 [http-nio-8082-exec-7] [8051b221-ee48-4fb7-bd4c-629a032cdda7] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui.css status=200 time=5ms
+2026-03-20 09:46:19 [http-nio-8082-exec-2] [75931bbf-ab0f-473b-ba58-fe77bdf1b815] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui.css.map status=200 time=13ms
+2026-03-20 09:46:21 [http-nio-8082-exec-6] [db8193e3-c170-4ac7-acf7-1407c07034ef] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng. page=2, size=10
+2026-03-20 09:46:21 [http-nio-8082-exec-6] [db8193e3-c170-4ac7-acf7-1407c07034ef] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đã truy xuất 0 bài đăng (tổng: 20)
+2026-03-20 09:46:21 [http-nio-8082-exec-6] [db8193e3-c170-4ac7-acf7-1407c07034ef] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/page/3 status=200 time=9ms
+2026-03-20 09:46:36 [http-nio-8082-exec-1] [74dab8e6-9c2c-42f1-9e9b-1be1ccd88e34] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng. page=0, size=10
+2026-03-20 09:46:36 [http-nio-8082-exec-1] [74dab8e6-9c2c-42f1-9e9b-1be1ccd88e34] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đã truy xuất 10 bài đăng (tổng: 20)
+2026-03-20 09:46:36 [http-nio-8082-exec-1] [74dab8e6-9c2c-42f1-9e9b-1be1ccd88e34] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/page/1 status=200 time=18ms
+2026-03-20 09:55:53 [http-nio-8082-exec-9] [bf51a287-dfe1-490a-8f98-a568be03686f] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang lấy dữ liệu của tất cả Bài đăng. page=0, size=10
+2026-03-20 09:55:53 [http-nio-8082-exec-9] [bf51a287-dfe1-490a-8f98-a568be03686f] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đã truy xuất 10 bài đăng (tổng: 20)
+2026-03-20 09:55:53 [http-nio-8082-exec-9] [bf51a287-dfe1-490a-8f98-a568be03686f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/page/1 status=200 time=24ms
+2026-03-20 10:28:37 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 8788 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
+2026-03-20 10:28:37 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-20 10:28:39 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-20 10:28:43 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 7.421 seconds (process running for 7.977)
+2026-03-20 10:28:47 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 10656 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
+2026-03-20 10:28:47 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-20 10:28:49 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-20 10:28:52 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 5.426 seconds (process running for 5.856)
+2026-03-20 10:30:34 [http-nio-8082-exec-1] [8dcada7d-dddc-4b2e-9fd5-7867d0926397] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.html status=200 time=32ms
+2026-03-20 10:30:34 [http-nio-8082-exec-4] [39502c98-55a6-4ff9-be19-813f3a5e9770] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.css status=200 time=6ms
+2026-03-20 10:30:34 [http-nio-8082-exec-2] [4ba8d1fb-a612-4476-85ba-942408318219] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui.css status=200 time=6ms
+2026-03-20 10:30:34 [http-nio-8082-exec-5] [74b9981d-5d30-4c14-b5c1-565223f1957e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-standalone-preset.js status=200 time=10ms
+2026-03-20 10:30:34 [http-nio-8082-exec-3] [9eac567f-320f-47d3-8f68-839168efbc34] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-bundle.js status=200 time=21ms
+2026-03-20 10:30:34 [http-nio-8082-exec-6] [41c7c726-76c4-4db8-b7d3-bfa0139bb178] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-initializer.js status=200 time=36ms
+2026-03-20 10:30:35 [http-nio-8082-exec-10] [877c309c-44fc-4dce-b9ed-53e017ba9cca] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/favicon-32x32.png status=200 time=7ms
+2026-03-20 10:30:35 [http-nio-8082-exec-9] [31b9c30e-1a84-4652-adcf-8fc8f36b5a1b] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs/swagger-config status=200 time=70ms
+2026-03-20 10:30:35 [http-nio-8082-exec-7] [0d7efefb-bafb-4499-b12c-d87b539dc079] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs status=200 time=597ms
+2026-03-20 10:31:19 [http-nio-8082-exec-8] [14cabe17-3ddc-4925-bd6c-bf9aa5816947] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.html status=200 time=4ms
+2026-03-20 10:31:19 [http-nio-8082-exec-2] [abf20d6e-fb59-45e7-8192-1206a8eb1b45] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.css status=200 time=2ms
+2026-03-20 10:31:19 [http-nio-8082-exec-1] [021eaa27-14bc-4b5c-add7-adb73a72b2ff] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui.css status=200 time=5ms
+2026-03-20 10:31:19 [http-nio-8082-exec-4] [b4fa7690-0551-4163-8c39-ec6158d36c2f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-bundle.js status=200 time=16ms
+2026-03-20 10:31:19 [http-nio-8082-exec-3] [7eeb798a-a8ed-4029-ba4a-91f92cefad17] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-initializer.js status=200 time=1ms
+2026-03-20 10:31:19 [http-nio-8082-exec-5] [a884537f-8010-4013-a99d-f48aa30e7271] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-standalone-preset.js status=200 time=4ms
+2026-03-20 10:31:19 [http-nio-8082-exec-6] [42dc9b9c-8a0a-4ea3-a52f-011f82f7172d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs/swagger-config status=200 time=1ms
+2026-03-20 10:31:19 [http-nio-8082-exec-10] [2be9fac3-747b-4020-bfb9-8c2614b88121] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs status=200 time=5ms
+2026-03-20 10:32:36 [http-nio-8082-exec-4] [65231602-5b21-41d6-a917-8213f4073239] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter/page status=404 time=17ms
+2026-03-20 10:33:02 [http-nio-8082-exec-5] [37169b3b-42fa-46f2-a1b1-ddb54596e96d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter/page status=404 time=7ms
+2026-03-20 10:33:40 [http-nio-8082-exec-9] [a9abfa34-475d-4caa-9e2a-64b62a9a468e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=400 time=9ms
+2026-03-20 10:35:34 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 31500 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
+2026-03-20 10:35:34 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-20 10:35:35 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-20 10:35:39 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 6.026 seconds (process running for 6.375)
+2026-03-20 10:35:42 [http-nio-8082-exec-1] [6679fa45-23ca-464f-827f-65a0bf8da81d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=400 time=21ms
+2026-03-20 10:35:46 [http-nio-8082-exec-2] [39b74fa8-d61e-418a-87c7-1d32464b52b7] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=400 time=8ms
+2026-03-20 10:36:45 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 15188 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
+2026-03-20 10:36:45 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-20 10:36:47 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-20 10:36:50 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 5.513 seconds (process running for 5.848)
+2026-03-20 10:39:08 [http-nio-8082-exec-4] [7c2f77e3-72e4-4b02-a2a0-3aac07eb6894] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: keyword=null, status=null, authorId=null, subForumId=null
+2026-03-20 10:39:08 [http-nio-8082-exec-4] [7c2f77e3-72e4-4b02-a2a0-3aac07eb6894] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 10 bài đăng (tổng: 20)
+2026-03-20 10:39:08 [http-nio-8082-exec-4] [7c2f77e3-72e4-4b02-a2a0-3aac07eb6894] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=178ms
+2026-03-20 10:40:09 [http-nio-8082-exec-1] [8c7b623d-ec32-49df-807d-57972be93d1e] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: keyword=null, status=null, authorId=null, subForumId=null
+2026-03-20 10:40:09 [http-nio-8082-exec-1] [8c7b623d-ec32-49df-807d-57972be93d1e] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 10 bài đăng (tổng: 20)
+2026-03-20 10:40:09 [http-nio-8082-exec-1] [8c7b623d-ec32-49df-807d-57972be93d1e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=31ms
+2026-03-20 10:47:12 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 26476 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
+2026-03-20 10:47:12 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-20 10:47:14 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-20 10:47:18 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 6.198 seconds (process running for 6.588)
+2026-03-20 11:09:32 [http-nio-8082-exec-10] [169f9b08-9755-4586-8eae-0c7633fb1878] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: keyword=null, status=APPROVED, authorId=null, subForumId=null
+2026-03-20 11:09:32 [http-nio-8082-exec-10] [169f9b08-9755-4586-8eae-0c7633fb1878] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 0)
+2026-03-20 11:09:32 [http-nio-8082-exec-10] [169f9b08-9755-4586-8eae-0c7633fb1878] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=157ms
+2026-03-20 11:20:03 [http-nio-8082-exec-3] [2347eb34-9b70-48ae-9108-93402fcdaac0] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: keyword=java, status=null, authorId=null, subForumId=null
+2026-03-20 11:20:03 [http-nio-8082-exec-3] [2347eb34-9b70-48ae-9108-93402fcdaac0] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 0)
+2026-03-20 11:20:03 [http-nio-8082-exec-3] [2347eb34-9b70-48ae-9108-93402fcdaac0] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=20ms
+2026-03-20 11:20:04 [http-nio-8082-exec-6] [c17c9248-eab8-48fa-a59e-64f2f6e3947f] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: keyword=java, status=null, authorId=null, subForumId=null
+2026-03-20 11:20:04 [http-nio-8082-exec-6] [c17c9248-eab8-48fa-a59e-64f2f6e3947f] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 0)
+2026-03-20 11:20:04 [http-nio-8082-exec-6] [c17c9248-eab8-48fa-a59e-64f2f6e3947f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=11ms
+2026-03-20 11:20:05 [http-nio-8082-exec-4] [09a48d6e-aafe-4c05-a0c7-5ae2dee997da] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: keyword=java, status=null, authorId=null, subForumId=null
+2026-03-20 11:20:05 [http-nio-8082-exec-4] [09a48d6e-aafe-4c05-a0c7-5ae2dee997da] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 0)
+2026-03-20 11:20:05 [http-nio-8082-exec-4] [09a48d6e-aafe-4c05-a0c7-5ae2dee997da] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=12ms
+2026-03-20 11:20:36 [http-nio-8082-exec-5] [a467407b-1f1e-4715-845c-1e8de05b1629] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: keyword=java, status=null, authorId=null, subForumId=null
+2026-03-20 11:20:36 [http-nio-8082-exec-5] [a467407b-1f1e-4715-845c-1e8de05b1629] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 0)
+2026-03-20 11:20:36 [http-nio-8082-exec-5] [a467407b-1f1e-4715-845c-1e8de05b1629] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=16ms
+2026-03-20 11:21:08 [http-nio-8082-exec-8] [cdbfa4d1-01a6-42be-b0ac-156db76fab9d] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: keyword=null, status=null, authorId=null, subForumId=null
+2026-03-20 11:21:08 [http-nio-8082-exec-8] [cdbfa4d1-01a6-42be-b0ac-156db76fab9d] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 10 bài đăng (tổng: 20)
+2026-03-20 11:21:08 [http-nio-8082-exec-8] [cdbfa4d1-01a6-42be-b0ac-156db76fab9d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=37ms
+2026-03-20 11:21:40 [http-nio-8082-exec-1] [bcae758a-e34c-43e1-92f3-afb0d7920b19] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: keyword=null, status=null, authorId=null, subForumId=null
+2026-03-20 11:21:40 [http-nio-8082-exec-1] [bcae758a-e34c-43e1-92f3-afb0d7920b19] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 10 bài đăng (tổng: 20)
+2026-03-20 11:21:40 [http-nio-8082-exec-1] [bcae758a-e34c-43e1-92f3-afb0d7920b19] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=23ms
+2026-03-20 11:21:46 [http-nio-8082-exec-2] [ed9b1e62-d680-43ac-a4ee-84fd227aa9dd] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: keyword=null, status=null, authorId=null, subForumId=null
+2026-03-20 11:21:46 [http-nio-8082-exec-2] [ed9b1e62-d680-43ac-a4ee-84fd227aa9dd] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 20)
+2026-03-20 11:21:46 [http-nio-8082-exec-2] [ed9b1e62-d680-43ac-a4ee-84fd227aa9dd] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=12ms
+2026-03-20 11:23:08 [http-nio-8082-exec-4] [9c88975e-9f23-4441-92ed-0311335d3790] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: keyword=null, status=null, authorId=null, subForumId=null
+2026-03-20 11:23:08 [http-nio-8082-exec-4] [9c88975e-9f23-4441-92ed-0311335d3790] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 10 bài đăng (tổng: 20)
+2026-03-20 11:23:08 [http-nio-8082-exec-4] [9c88975e-9f23-4441-92ed-0311335d3790] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=17ms
+2026-03-20 14:06:52 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 16180 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
+2026-03-20 14:06:52 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-20 14:06:54 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-20 14:06:58 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 7.02 seconds (process running for 7.434)
+2026-03-20 14:16:44 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 13352 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
+2026-03-20 14:16:44 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-20 14:16:46 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-20 14:16:50 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 5.707 seconds (process running for 6.142)
+2026-03-20 14:17:03 [http-nio-8082-exec-1] [2062ab5d-6db8-46e9-a11d-0d980ca85a1d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.html status=200 time=28ms
+2026-03-20 14:17:03 [http-nio-8082-exec-3] [d39e4e78-5133-4924-ab4b-dead585e1454] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.css status=200 time=5ms
+2026-03-20 14:17:03 [http-nio-8082-exec-2] [c1fe73d9-fb0c-45af-8467-7ec1462e3bc4] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui.css status=200 time=10ms
+2026-03-20 14:17:03 [http-nio-8082-exec-5] [cc417fe4-7ef9-4938-b5eb-97d4599c0460] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-bundle.js status=200 time=24ms
+2026-03-20 14:17:03 [http-nio-8082-exec-4] [b0a3a2fd-66d2-4140-ab3e-441eda283c1a] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-standalone-preset.js status=200 time=10ms
+2026-03-20 14:17:03 [http-nio-8082-exec-7] [c673efda-f397-4512-a874-60a1300aa5b9] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-initializer.js status=200 time=34ms
+2026-03-20 14:17:03 [http-nio-8082-exec-8] [68855d27-425b-425e-b15b-a9bdfc7cb72c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs/swagger-config status=200 time=37ms
+2026-03-20 14:17:04 [http-nio-8082-exec-9] [689aa16e-ca79-43c3-a576-5644615d4d32] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs status=200 time=705ms
+2026-03-20 14:17:21 [http-nio-8082-exec-10] [02e8f660-a775-42d9-a67d-e3cd0dd28d51] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: keyword=java, status=null, authorId=null, subForumId=null
+2026-03-20 14:17:21 [http-nio-8082-exec-10] [02e8f660-a775-42d9-a67d-e3cd0dd28d51] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 0)
+2026-03-20 14:17:21 [http-nio-8082-exec-10] [02e8f660-a775-42d9-a67d-e3cd0dd28d51] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=142ms
+2026-03-20 14:17:30 [http-nio-8082-exec-6] [f9487617-5d51-40d7-9070-277d055c0356] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: keyword=null, status=null, authorId=null, subForumId=null
+2026-03-20 14:17:30 [http-nio-8082-exec-6] [f9487617-5d51-40d7-9070-277d055c0356] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 20)
+2026-03-20 14:17:30 [http-nio-8082-exec-6] [f9487617-5d51-40d7-9070-277d055c0356] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=14ms
+2026-03-20 14:17:40 [http-nio-8082-exec-1] [1d23b9fe-8823-423b-a748-0ba15ec9c440] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: keyword=null, status=null, authorId=null, subForumId=null
+2026-03-20 14:17:40 [http-nio-8082-exec-1] [1d23b9fe-8823-423b-a748-0ba15ec9c440] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 10 bài đăng (tổng: 20)
+2026-03-20 14:17:40 [http-nio-8082-exec-1] [1d23b9fe-8823-423b-a748-0ba15ec9c440] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=32ms
+2026-03-20 14:17:49 [http-nio-8082-exec-3] [caff807a-cbff-44d7-8a29-28acf845558a] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: keyword=java, status=null, authorId=null, subForumId=null
+2026-03-20 14:17:49 [http-nio-8082-exec-3] [caff807a-cbff-44d7-8a29-28acf845558a] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 0)
+2026-03-20 14:17:49 [http-nio-8082-exec-3] [caff807a-cbff-44d7-8a29-28acf845558a] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=11ms
+2026-03-20 14:17:52 [http-nio-8082-exec-2] [dd2db485-937a-47f1-ad4b-7beeeac6f13f] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: keyword=null, status=null, authorId=null, subForumId=null
+2026-03-20 14:17:52 [http-nio-8082-exec-2] [dd2db485-937a-47f1-ad4b-7beeeac6f13f] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 10 bài đăng (tổng: 20)
+2026-03-20 14:17:52 [http-nio-8082-exec-2] [dd2db485-937a-47f1-ad4b-7beeeac6f13f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=22ms
+2026-03-20 14:25:43 [http-nio-8082-exec-8] [9e55ba4a-f638-4684-9b48-898e6403078b] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.html status=200 time=2ms
+2026-03-20 14:25:43 [http-nio-8082-exec-10] [2c0f3d02-1a8e-4e54-b295-06642e4aa79c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.css status=200 time=2ms
+2026-03-20 14:25:43 [http-nio-8082-exec-9] [45a88329-ee61-4200-92d3-f54fb9e31e1f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui.css status=200 time=3ms
+2026-03-20 14:25:43 [http-nio-8082-exec-3] [5582646a-b1a0-4e96-9ed4-89e82c1d5927] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-initializer.js status=200 time=2ms
+2026-03-20 14:25:43 [http-nio-8082-exec-1] [c88544c0-322e-45a4-aba8-7ca957319c09] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-standalone-preset.js status=200 time=3ms
+2026-03-20 14:25:43 [http-nio-8082-exec-6] [8ed114d8-33a0-4a3d-a506-7e09693ef37e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-bundle.js status=200 time=14ms
+2026-03-20 14:25:44 [http-nio-8082-exec-2] [00564ee4-30d7-42ff-ad58-17f213f6a25a] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs/swagger-config status=200 time=3ms
+2026-03-20 14:25:44 [http-nio-8082-exec-5] [ceff66e9-08db-42b8-9cb3-c4a83df184a7] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs status=200 time=6ms
+2026-03-20 14:26:54 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 14136 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
+2026-03-20 14:26:54 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-20 14:26:56 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-20 14:27:00 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 5.687 seconds (process running for 6.05)
+2026-03-20 14:27:26 [http-nio-8082-exec-1] [3e4ecb54-3086-4e53-bde0-0d1b5bd5314b] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.html status=200 time=36ms
+2026-03-20 14:27:26 [http-nio-8082-exec-3] [432907b4-6cc7-4cc7-9ba7-f3c10302abdc] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.css status=200 time=7ms
+2026-03-20 14:27:26 [http-nio-8082-exec-4] [dd10ed62-218a-44f1-935c-1ceb87f5f4c0] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui.css status=200 time=13ms
+2026-03-20 14:27:26 [http-nio-8082-exec-2] [ddd9a224-1cb5-4b4d-be63-bfd72f1ef72e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-bundle.js status=200 time=24ms
+2026-03-20 14:27:26 [http-nio-8082-exec-5] [41c6639c-9040-4ecf-87d7-17b33fdba2de] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-standalone-preset.js status=200 time=7ms
+2026-03-20 14:27:26 [http-nio-8082-exec-6] [a561e409-0b25-4f41-bb1d-c10233460139] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-initializer.js status=200 time=24ms
+2026-03-20 14:27:26 [http-nio-8082-exec-10] [c42505fd-b4fa-4059-9d49-444f75879b9b] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs/swagger-config status=200 time=45ms
+2026-03-20 14:27:27 [http-nio-8082-exec-8] [32f851d2-da52-4847-84e9-364033a870c3] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs status=200 time=670ms
+2026-03-20 14:27:38 [http-nio-8082-exec-9] [1c79fb90-1b62-444d-8df9-4d8d708bd803] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=java, status=null, authorId=null, subForumId=null
+2026-03-20 14:27:38 [http-nio-8082-exec-9] [1c79fb90-1b62-444d-8df9-4d8d708bd803] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 1)
+2026-03-20 14:27:38 [http-nio-8082-exec-9] [1c79fb90-1b62-444d-8df9-4d8d708bd803] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=130ms
+2026-03-20 14:27:42 [http-nio-8082-exec-7] [d6a7f26f-2cb8-4b42-a8ed-ef87781a8024] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=java, status=null, authorId=null, subForumId=null
+2026-03-20 14:27:42 [http-nio-8082-exec-7] [d6a7f26f-2cb8-4b42-a8ed-ef87781a8024] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 1)
+2026-03-20 14:27:42 [http-nio-8082-exec-7] [d6a7f26f-2cb8-4b42-a8ed-ef87781a8024] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=13ms
+2026-03-20 14:27:47 [http-nio-8082-exec-1] [61b6cb3e-d82b-42a8-b95d-519dd9e24338] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=java, status=null, authorId=null, subForumId=null
+2026-03-20 14:27:47 [http-nio-8082-exec-1] [61b6cb3e-d82b-42a8-b95d-519dd9e24338] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 1 bài đăng (tổng: 1)
+2026-03-20 14:27:47 [http-nio-8082-exec-1] [61b6cb3e-d82b-42a8-b95d-519dd9e24338] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=25ms
+2026-03-20 14:27:59 [http-nio-8082-exec-3] [e2f95bf4-6e6e-47bd-8004-5f9d938758e1] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=java, status=null, authorId=null, subForumId=null
+2026-03-20 14:27:59 [http-nio-8082-exec-3] [e2f95bf4-6e6e-47bd-8004-5f9d938758e1] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 1)
+2026-03-20 14:27:59 [http-nio-8082-exec-3] [e2f95bf4-6e6e-47bd-8004-5f9d938758e1] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=14ms
+2026-03-20 14:28:04 [http-nio-8082-exec-4] [b362aa27-5e2d-4005-9d11-90e56d3fe8f8] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=java, status=null, authorId=null, subForumId=null
+2026-03-20 14:28:04 [http-nio-8082-exec-4] [b362aa27-5e2d-4005-9d11-90e56d3fe8f8] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 1 bài đăng (tổng: 1)
+2026-03-20 14:28:04 [http-nio-8082-exec-4] [b362aa27-5e2d-4005-9d11-90e56d3fe8f8] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=13ms
+2026-03-20 14:28:12 [http-nio-8082-exec-2] [d20be274-8512-40b1-b3f6-6beb7d01916e] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=java, status=null, authorId=null, subForumId=null
+2026-03-20 14:28:12 [http-nio-8082-exec-2] [d20be274-8512-40b1-b3f6-6beb7d01916e] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 1 bài đăng (tổng: 1)
+2026-03-20 14:28:12 [http-nio-8082-exec-2] [d20be274-8512-40b1-b3f6-6beb7d01916e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=13ms
+2026-03-20 14:28:24 [http-nio-8082-exec-5] [6568b4e4-7b7e-434a-b59e-aae2f1d83dce] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=java, status=null, authorId=null, subForumId=null
+2026-03-20 14:28:24 [http-nio-8082-exec-5] [6568b4e4-7b7e-434a-b59e-aae2f1d83dce] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 1 bài đăng (tổng: 1)
+2026-03-20 14:28:24 [http-nio-8082-exec-5] [6568b4e4-7b7e-434a-b59e-aae2f1d83dce] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=10ms
+2026-03-20 14:28:32 [http-nio-8082-exec-8] [6b6ff0d7-e835-4f6f-9630-fe50c21aced3] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=java, status=null, authorId=null, subForumId=null
+2026-03-20 14:28:32 [http-nio-8082-exec-8] [6b6ff0d7-e835-4f6f-9630-fe50c21aced3] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 1 bài đăng (tổng: 1)
+2026-03-20 14:28:32 [http-nio-8082-exec-8] [6b6ff0d7-e835-4f6f-9630-fe50c21aced3] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=14ms
+2026-03-20 14:28:38 [http-nio-8082-exec-9] [84ab4c88-7052-4c70-97cc-d97e9b2cf560] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=java, status=null, authorId=null, subForumId=null
+2026-03-20 14:28:38 [http-nio-8082-exec-9] [84ab4c88-7052-4c70-97cc-d97e9b2cf560] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 1 bài đăng (tổng: 1)
+2026-03-20 14:28:38 [http-nio-8082-exec-9] [84ab4c88-7052-4c70-97cc-d97e9b2cf560] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=15ms
+2026-03-20 14:28:59 [http-nio-8082-exec-7] [31666b78-dece-4b90-a93d-873f2618fe27] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=ja, status=null, authorId=null, subForumId=null
+2026-03-20 14:28:59 [http-nio-8082-exec-7] [31666b78-dece-4b90-a93d-873f2618fe27] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 1 bài đăng (tổng: 1)
+2026-03-20 14:28:59 [http-nio-8082-exec-7] [31666b78-dece-4b90-a93d-873f2618fe27] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=16ms
+2026-03-20 14:29:08 [http-nio-8082-exec-1] [bc3935f2-f89d-4ae0-a165-46d54bc34507] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=b, status=null, authorId=null, subForumId=null
+2026-03-20 14:29:08 [http-nio-8082-exec-1] [bc3935f2-f89d-4ae0-a165-46d54bc34507] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 10 bài đăng (tổng: 11)
+2026-03-20 14:29:08 [http-nio-8082-exec-1] [bc3935f2-f89d-4ae0-a165-46d54bc34507] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=20ms
+2026-03-20 14:29:27 [http-nio-8082-exec-3] [5a546a11-47bf-4fae-a703-7aed10bcac30] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=z, status=null, authorId=null, subForumId=null
+2026-03-20 14:29:27 [http-nio-8082-exec-3] [5a546a11-47bf-4fae-a703-7aed10bcac30] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 0)
+2026-03-20 14:29:27 [http-nio-8082-exec-3] [5a546a11-47bf-4fae-a703-7aed10bcac30] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=11ms
+2026-03-20 14:30:40 [http-nio-8082-exec-5] [30fa31d6-d107-491e-aba8-fd7d4148961d] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=h, status=null, authorId=null, subForumId=null
+2026-03-20 14:30:40 [http-nio-8082-exec-5] [30fa31d6-d107-491e-aba8-fd7d4148961d] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 6 bài đăng (tổng: 6)
+2026-03-20 14:30:40 [http-nio-8082-exec-5] [30fa31d6-d107-491e-aba8-fd7d4148961d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=14ms
+2026-03-20 14:30:48 [http-nio-8082-exec-6] [a4df5ba6-7348-4f10-93ea-ea4ff5790601] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=c, status=null, authorId=null, subForumId=null
+2026-03-20 14:30:48 [http-nio-8082-exec-6] [a4df5ba6-7348-4f10-93ea-ea4ff5790601] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 10 bài đăng (tổng: 11)
+2026-03-20 14:30:48 [http-nio-8082-exec-6] [a4df5ba6-7348-4f10-93ea-ea4ff5790601] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=22ms
+2026-03-20 14:31:00 [http-nio-8082-exec-10] [1aa4f5b6-caa3-47e4-bdd1-db1f41163b6f] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=c, status=null, authorId=null, subForumId=null
+2026-03-20 14:31:00 [http-nio-8082-exec-10] [1aa4f5b6-caa3-47e4-bdd1-db1f41163b6f] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 11)
+2026-03-20 14:31:00 [http-nio-8082-exec-10] [1aa4f5b6-caa3-47e4-bdd1-db1f41163b6f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=11ms
+2026-03-20 14:31:02 [http-nio-8082-exec-8] [27cee728-bbff-47ac-bd63-606be7c34650] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=c, status=null, authorId=null, subForumId=null
+2026-03-20 14:31:02 [http-nio-8082-exec-8] [27cee728-bbff-47ac-bd63-606be7c34650] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 1 bài đăng (tổng: 11)
+2026-03-20 14:31:02 [http-nio-8082-exec-8] [27cee728-bbff-47ac-bd63-606be7c34650] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=14ms
+2026-03-20 14:31:09 [http-nio-8082-exec-9] [8bf21dae-9edf-4f9b-bac3-c1d0719bfffc] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=null, status=null, authorId=null, subForumId=null
+2026-03-20 14:31:09 [http-nio-8082-exec-9] [8bf21dae-9edf-4f9b-bac3-c1d0719bfffc] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 10 bài đăng (tổng: 20)
+2026-03-20 14:31:09 [http-nio-8082-exec-9] [8bf21dae-9edf-4f9b-bac3-c1d0719bfffc] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=16ms
+2026-03-20 14:31:18 [http-nio-8082-exec-7] [14134a78-f396-4ceb-9700-aea31d092f0c] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=java, status=null, authorId=null, subForumId=null
+2026-03-20 14:31:18 [http-nio-8082-exec-7] [14134a78-f396-4ceb-9700-aea31d092f0c] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 1)
+2026-03-20 14:31:18 [http-nio-8082-exec-7] [14134a78-f396-4ceb-9700-aea31d092f0c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=12ms
+2026-03-20 14:31:24 [http-nio-8082-exec-1] [b531c303-f71b-4547-81c9-dea74641f9d8] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=java, status=null, authorId=null, subForumId=null
+2026-03-20 14:31:24 [http-nio-8082-exec-1] [b531c303-f71b-4547-81c9-dea74641f9d8] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 1)
+2026-03-20 14:31:24 [http-nio-8082-exec-1] [b531c303-f71b-4547-81c9-dea74641f9d8] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=11ms
+2026-03-20 14:31:25 [http-nio-8082-exec-3] [a3e6ede4-4f27-4f41-b99c-2e2b82d47352] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=j, status=null, authorId=null, subForumId=null
+2026-03-20 14:31:25 [http-nio-8082-exec-3] [a3e6ede4-4f27-4f41-b99c-2e2b82d47352] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 1)
+2026-03-20 14:31:25 [http-nio-8082-exec-3] [a3e6ede4-4f27-4f41-b99c-2e2b82d47352] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=12ms
+2026-03-20 14:31:30 [http-nio-8082-exec-4] [895ca309-74aa-4edb-a77b-ef0dd2db8836] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=j, status=null, authorId=null, subForumId=null
+2026-03-20 14:31:30 [http-nio-8082-exec-4] [895ca309-74aa-4edb-a77b-ef0dd2db8836] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 1 bài đăng (tổng: 1)
+2026-03-20 14:31:30 [http-nio-8082-exec-4] [895ca309-74aa-4edb-a77b-ef0dd2db8836] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=11ms
+2026-03-20 14:31:35 [http-nio-8082-exec-2] [6c05c009-8cd7-4dd5-908a-d758d205d9bf] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=z, status=null, authorId=null, subForumId=null
+2026-03-20 14:31:35 [http-nio-8082-exec-2] [6c05c009-8cd7-4dd5-908a-d758d205d9bf] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 0)
+2026-03-20 14:31:35 [http-nio-8082-exec-2] [6c05c009-8cd7-4dd5-908a-d758d205d9bf] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=9ms
+2026-03-20 14:31:40 [http-nio-8082-exec-6] [cbdde2a3-34ec-48c6-b36c-5c78a074a8c9] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=b, status=null, authorId=null, subForumId=null
+2026-03-20 14:31:40 [http-nio-8082-exec-6] [cbdde2a3-34ec-48c6-b36c-5c78a074a8c9] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 10 bài đăng (tổng: 11)
+2026-03-20 14:31:40 [http-nio-8082-exec-6] [cbdde2a3-34ec-48c6-b36c-5c78a074a8c9] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=15ms
+2026-03-20 14:37:25 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 29800 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
+2026-03-20 14:37:25 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-20 14:37:27 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-20 14:37:30 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 5.349 seconds (process running for 5.677)
+2026-03-20 14:37:57 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 12780 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
+2026-03-20 14:37:57 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-20 14:37:59 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-20 14:38:02 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 5.507 seconds (process running for 5.932)
+2026-03-20 14:39:02 [http-nio-8082-exec-1] [9355ed10-4e54-4919-b9a0-73ec5f6dd8a2] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=b, status=null, authorId=null, subForumId=null
+2026-03-20 14:39:02 [http-nio-8082-exec-1] [9355ed10-4e54-4919-b9a0-73ec5f6dd8a2] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 8 bài đăng (tổng: 8)
+2026-03-20 14:39:02 [http-nio-8082-exec-1] [9355ed10-4e54-4919-b9a0-73ec5f6dd8a2] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=199ms
+2026-03-20 14:43:08 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 17564 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
+2026-03-20 14:43:08 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-20 14:43:10 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-20 14:43:13 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 6.137 seconds (process running for 6.493)
+2026-03-20 14:43:17 [http-nio-8082-exec-1] [accf3fa2-81d6-40ca-8b9f-b65431acb5c1] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=b, status=null, authorId=null, subForumId=null
+2026-03-20 14:43:17 [http-nio-8082-exec-1] [accf3fa2-81d6-40ca-8b9f-b65431acb5c1] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 8 bài đăng (tổng: 8)
+2026-03-20 14:43:17 [http-nio-8082-exec-1] [accf3fa2-81d6-40ca-8b9f-b65431acb5c1] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=201ms
+2026-03-20 14:43:42 [http-nio-8082-exec-2] [daa5992e-3646-4369-ad76-e5b70e4e96b0] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=b, status=null, authorId=null, subForumId=null
+2026-03-20 14:43:42 [http-nio-8082-exec-2] [daa5992e-3646-4369-ad76-e5b70e4e96b0] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 8 bài đăng (tổng: 8)
+2026-03-20 14:43:42 [http-nio-8082-exec-2] [daa5992e-3646-4369-ad76-e5b70e4e96b0] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=20ms
+2026-03-20 14:49:11 [http-nio-8082-exec-5] [5080c989-e3aa-43af-b033-b0a05398d191] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=b, status=null, authorId=null, subForumId=null
+2026-03-20 14:49:11 [http-nio-8082-exec-5] [5080c989-e3aa-43af-b033-b0a05398d191] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 8)
+2026-03-20 14:49:11 [http-nio-8082-exec-5] [5080c989-e3aa-43af-b033-b0a05398d191] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=18ms
+2026-03-20 14:49:16 [http-nio-8082-exec-6] [78009410-87b8-4525-b5a3-0db702c18e3e] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=b, status=null, authorId=null, subForumId=null
+2026-03-20 14:49:16 [http-nio-8082-exec-6] [78009410-87b8-4525-b5a3-0db702c18e3e] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 8)
+2026-03-20 14:49:16 [http-nio-8082-exec-6] [78009410-87b8-4525-b5a3-0db702c18e3e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=12ms
+2026-03-20 14:49:23 [http-nio-8082-exec-7] [f230b27e-03d1-4093-aa5e-1315e24c22d2] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=v, status=null, authorId=null, subForumId=null
+2026-03-20 14:49:23 [http-nio-8082-exec-7] [f230b27e-03d1-4093-aa5e-1315e24c22d2] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 7)
+2026-03-20 14:49:23 [http-nio-8082-exec-7] [f230b27e-03d1-4093-aa5e-1315e24c22d2] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=14ms
+2026-03-20 14:49:33 [http-nio-8082-exec-8] [51be5340-5318-4ea0-a16f-aa29ec4c40e2] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=a, status=null, authorId=null, subForumId=null
+2026-03-20 14:49:33 [http-nio-8082-exec-8] [51be5340-5318-4ea0-a16f-aa29ec4c40e2] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 0 bài đăng (tổng: 9)
+2026-03-20 14:49:33 [http-nio-8082-exec-8] [51be5340-5318-4ea0-a16f-aa29ec4c40e2] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=15ms
+2026-03-20 14:49:40 [http-nio-8082-exec-9] [8d46d30c-8147-4ae5-957b-068f6761183a] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Đang filter bài đăng: content=a, status=null, authorId=null, subForumId=null
+2026-03-20 14:49:40 [http-nio-8082-exec-9] [8d46d30c-8147-4ae5-957b-068f6761183a] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - Filter trả về 9 bài đăng (tổng: 9)
+2026-03-20 14:49:40 [http-nio-8082-exec-9] [8d46d30c-8147-4ae5-957b-068f6761183a] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/posts/filter status=200 time=16ms
+2026-03-20 15:11:41 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.16 with PID 22076 (D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend\build\classes\java\main started by Asus in D:\Coding~~\RikkeiProject\Forum-Project-Rikkei-Backend)
+2026-03-20 15:11:41 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-20 15:11:43 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-20 15:11:47 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 6.086 seconds (process running for 6.451)
+2026-03-20 15:11:47 [http-nio-8082-exec-1] [0afb0bc7-5322-44f3-9a77-fa472c0b445e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.html status=200 time=26ms
+2026-03-20 15:11:47 [http-nio-8082-exec-2] [e9b3d961-7415-41e7-8b5a-e2194e5010aa] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.css status=200 time=4ms
+2026-03-20 15:11:47 [http-nio-8082-exec-3] [41876669-10e1-4705-b68b-3ae4be8c97a2] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui.css status=200 time=9ms
+2026-03-20 15:11:47 [http-nio-8082-exec-5] [d235c4b8-30bb-460a-892f-43256be25d78] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-standalone-preset.js status=200 time=11ms
+2026-03-20 15:11:47 [http-nio-8082-exec-6] [768c5bb1-f38e-49b8-9401-b9a1350a4ce7] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-bundle.js status=200 time=28ms
+2026-03-20 15:11:47 [http-nio-8082-exec-4] [84eed07d-e7bd-41c1-b258-a09566c70564] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-initializer.js status=200 time=42ms
+2026-03-20 15:11:47 [http-nio-8082-exec-8] [6599aef2-0c07-48b5-85cc-3f02cca430fa] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/favicon-32x32.png status=200 time=3ms
+2026-03-20 15:11:47 [http-nio-8082-exec-7] [afede186-671f-4a64-870c-6b2263bc2bb8] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs/swagger-config status=200 time=45ms
+2026-03-20 15:11:48 [http-nio-8082-exec-9] [27adc404-041a-4a75-9c08-ddb4b8e3941f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs status=200 time=668ms
+2026-03-20 15:12:06 [http-nio-8082-exec-10] [9994f217-502f-4b21-a2f7-e36f68c1d906] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng đang đăng nhập: tiidun28@gmail.com
+2026-03-20 15:12:06 [http-nio-8082-exec-10] [9994f217-502f-4b21-a2f7-e36f68c1d906] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Đang khởi tạo access token và refresh token cho người dùng: tiidun28@gmail.com
+2026-03-20 15:12:06 [http-nio-8082-exec-10] [9994f217-502f-4b21-a2f7-e36f68c1d906] INFO  com.rikkei.forum.modules.auth.service.impl.AuthServiceImpl - Người dùng: tiidun28@gmail.com đã đăng nhập thành công.
+2026-03-20 15:12:06 [http-nio-8082-exec-10] [9994f217-502f-4b21-a2f7-e36f68c1d906] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/auth/login status=200 time=397ms
+2026-03-20 15:12:12 [http-nio-8082-exec-1] [7a7fa9d9-30b0-487e-8c69-3b26108933d4] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/survey/status status=200 time=11ms
+2026-03-20 15:12:16 [http-nio-8082-exec-2] [9f237aea-1964-43e0-a877-0001d32382d2] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/survey/my-survey status=200 time=23ms
+2026-03-20 15:12:34 [http-nio-8082-exec-3] [ceebb2b8-236c-4be0-9b4e-e2163eb31b5c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/survey/my-survey status=200 time=9ms

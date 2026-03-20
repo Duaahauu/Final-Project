@@ -34,6 +34,13 @@ public class SurveyController {
     }
 
     @PreAuthorize("hasRole('USER')")
+    @GetMapping("/my-survey")
+    public ResponseEntity<SurveyResponse> getMySurvey(
+            @AuthenticationPrincipal Long userId) {
+        return ResponseEntity.ok(surveyService.getMySurvey(userId));
+    }
+
+    @PreAuthorize("hasRole('USER')")
     @GetMapping("/status")
     public ResponseEntity<StatusResponse> getStatus(
             @AuthenticationPrincipal Long userId) {

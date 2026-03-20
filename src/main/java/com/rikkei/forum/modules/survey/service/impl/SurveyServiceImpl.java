@@ -91,6 +91,22 @@ public class SurveyServiceImpl implements SurveyService {
     }
 
     @Override
+    @Transactional(readOnly = true)
+    public SurveyResponse getMySurvey(Long userId) {
+        UserSurvey survey = userSurveyRepository.findByUserId(userId)
+                .orElseThrow(() -> {
+                    log.warn("Không tìm thấy khảo sát của người dùng ID {}", userId);
+                    return new ApiException(ErrorCode.SURVEY_NOT_FOUND);
+                });
+
+        List<Long> selectedIds = survey.getCategories().stream()
+                .map(Category::getId)
+                .toList();
+
+        return new SurveyResponse(userId, survey.isSkipped(), selectedIds, survey.getCompletedAt());
+    }
+
+    @Override
     public StatusResponse getStatus(Long userId) {
         StatusResponse response = new StatusResponse();
         response.setStatus(userSurveyRepository.existsByUserId(userId));
