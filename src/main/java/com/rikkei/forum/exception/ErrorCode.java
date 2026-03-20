@@ -126,6 +126,32 @@ public enum ErrorCode {
 
     // ===================== USER =======================
     USER_GET_ADMIN_PROFILE(
+            HttpStatus.FORBIDDEN,
+            "user.get_admin_profile"
+    ),
+    USER_FRIEND_REQUEST_NOT_FOUND(
+            HttpStatus.NOT_FOUND,
+            "user.friend.request_not_found"
+    ),
+    USER_FRIEND_SELF_ADDED(
+            HttpStatus.FORBIDDEN,
+            "user.friend.self_added"
+    ),
+    USER_FRIEND_ALREADY_FRIEND(
+            HttpStatus.FORBIDDEN,
+            "user.friend.already_friend"
+    ),
+    USER_FRIEND_ALREADY_PENDING(
+            HttpStatus.FORBIDDEN,
+            "user.friend.already_pending"
+    ),
+    USER_FRIEND_NOT_OWNER_ACTION(
+            HttpStatus.FORBIDDEN,
+            "user.friend.not_owner_action"
+    ),
+    USER_FRIEND_ALREADY_PROCESSED(
+            HttpStatus.FORBIDDEN,
+            "user.friend.already_processed"
         HttpStatus.FORBIDDEN,
         "user.get_admin_profile"),
 
@@ -139,10 +165,14 @@ public enum ErrorCode {
             HttpStatus.NOT_FOUND,
             "survey.not_found"
     ),
+    USER_FRIEND_BLOCKED(
+            HttpStatus.FORBIDDEN,
+            "user.friend.block_request"
+    ),
 
     // Placeholder Error Code nếu chưa xác định được lỗi.
-    INVALID_REQUEST(HttpStatus.BAD_REQUEST, "Invalid request data"),
-    INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "Unexpected error");
+    INVALID_REQUEST(HttpStatus.BAD_REQUEST, "message.invalid_request"),
+    INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "message.unexpected_error");
 
     private final HttpStatus status;
     private final String message;
