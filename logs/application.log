@@ -85,3 +85,16 @@
 2026-03-20 14:12:40 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - The following 1 profile is active: "test"
 2026-03-20 14:12:44 [Test worker] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
 2026-03-20 14:12:45 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Started ForumApplicationTests in 6.167 seconds (process running for 7.7)
+2026-03-20 15:48:51 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Starting ForumApplicationTests using Java 17.0.12 with PID 29396 (started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
+2026-03-20 15:48:51 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - The following 1 profile is active: "test"
+2026-03-20 15:48:56 [Test worker] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-20 15:48:58 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Started ForumApplicationTests in 7.093 seconds (process running for 18.258)
+2026-03-20 15:52:39 [http-nio-8082-exec-3] [36d4814c-28c1-4223-b89e-d54a18998a3d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.html status=200 time=10ms
+2026-03-20 15:52:39 [http-nio-8082-exec-5] [138f7f22-a25d-4480-8a63-dac5fe63ca47] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.css status=200 time=2ms
+2026-03-20 15:52:39 [http-nio-8082-exec-7] [e22d27e8-fb2e-480d-90f4-0a4e8b5b99f0] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui.css status=200 time=3ms
+2026-03-20 15:52:39 [http-nio-8082-exec-4] [e87e2312-2c17-413a-98d3-bbaa32a0a737] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-standalone-preset.js status=200 time=6ms
+2026-03-20 15:52:39 [http-nio-8082-exec-6] [38941b48-fe2a-43d2-b5b7-b9c9ca0fa9cf] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-initializer.js status=200 time=6ms
+2026-03-20 15:52:39 [http-nio-8082-exec-2] [d3e80511-19ef-43f1-b9c7-3fbcdf74d562] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-bundle.js status=200 time=11ms
+2026-03-20 15:52:39 [http-nio-8082-exec-10] [50b2aba1-7267-4126-96c5-38bc858bb28b] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/favicon-32x32.png status=200 time=3ms
+2026-03-20 15:52:39 [http-nio-8082-exec-8] [03e2467b-f5ee-44ce-bd39-02e97fc78fda] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs/swagger-config status=200 time=4ms
+2026-03-20 15:52:39 [http-nio-8082-exec-1] [4d7a1004-1c85-4cbd-a3e2-ca6835aebd61] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs status=200 time=11ms

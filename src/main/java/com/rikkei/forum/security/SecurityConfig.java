@@ -6,7 +6,6 @@ import com.rikkei.forum.security.exception.CustomAccessDeniedHandler;
 import com.rikkei.forum.security.exception.CustomAuthenticationEntryPoint;
 import com.rikkei.forum.security.filter.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -18,8 +17,6 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-
-import java.util.List;
 
 /**
  * Đây là lớp cấu hình bảo mật chung cho toàn hệ thống.
@@ -48,6 +45,9 @@ public class SecurityConfig {
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 // Phân quyền endpoint
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(HttpMethod.GET, "/posts/**").permitAll()
+                        .requestMatchers("/posts/**").authenticated()
+                        .requestMatchers("/uploads/**").authenticated()
                         .requestMatchers(endpointProperties.getPublicEndpoints().toArray(new String[0])).permitAll()
                         .anyRequest().authenticated()
                 )
