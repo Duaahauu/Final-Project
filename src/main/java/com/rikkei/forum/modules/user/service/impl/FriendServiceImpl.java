@@ -5,9 +5,7 @@ import com.rikkei.forum.common.mapper.FriendMapper;
 import com.rikkei.forum.common.mapper.UserMapper;
 import com.rikkei.forum.exception.ApiException;
 import com.rikkei.forum.exception.ErrorCode;
-import com.rikkei.forum.modules.user.dto.request.SendFriendRequestDto;
 import com.rikkei.forum.modules.user.dto.response.FriendRequestResponse;
-import com.rikkei.forum.modules.user.dto.response.FriendResponse;
 import com.rikkei.forum.modules.user.dto.response.UserResponse;
 import com.rikkei.forum.modules.user.entity.Friend;
 import com.rikkei.forum.modules.user.entity.FriendRequest;
@@ -38,18 +36,25 @@ public class FriendServiceImpl implements FriendService {
     private final UserMapper userMapper;
 
     @Override
-    public FriendRequestResponse sendRequest(Long senderId, SendFriendRequestDto request) {
-        Long receiverId = request.receiverId();
+    @Transactional
+    public FriendRequestResponse sendRequest(Long senderId, Long receiverId) {
+        log.info("Người dùng ID: {} đang gửi yêu cầu kết bạn đến người dùng ID: {}", senderId, receiverId);
         if (senderId.equals(receiverId)) {
-            // cannot add yourself
-            throw new ApiException(ErrorCode.INVALID_REQUEST);
+            log.warn("Người dùng ID: {} đang cố gắng kết bạn với bản thân!!!", senderId);
+            throw new ApiException(ErrorCode.USER_FRIEND_SELF_ADDED);
         }
 
         User sender = userRepository.findById(senderId).orElseThrow(
-                () -> new ApiException(ErrorCode.USER_NOT_FOUND)
+                () -> {
+                    log.warn("Không tìm thấy người dùng ID: {}", senderId);
+                    return new ApiException(ErrorCode.USER_NOT_FOUND);
+                }
         );
         User receiver = userRepository.findById(receiverId).orElseThrow(
-                () -> new ApiException(ErrorCode.USER_NOT_FOUND)
+                () -> {
+                    log.warn("Không tìm thấy người dùng ID: {}", receiverId);
+                    return new ApiException(ErrorCode.USER_NOT_FOUND);
+                }
         );
 
         // normalize
@@ -58,8 +63,8 @@ public class FriendServiceImpl implements FriendService {
         Long u2 = pair.getSecond().getId();
 
         if (friendRepository.existsByUser1IdAndUser2Id(u1, u2)) {
-            // already friend
-            throw new ApiException(ErrorCode.INVALID_REQUEST);
+            log.warn("Người dùng ID: {} đã kết bạn với người dùng ID: {}!!!", senderId, receiverId);
+            throw new ApiException(ErrorCode.USER_FRIEND_ALREADY_FRIEND);
         }
 
         boolean pending =
@@ -67,8 +72,8 @@ public class FriendServiceImpl implements FriendService {
                         || requestRepository.existsBySenderIdAndReceiverIdAndStatus(receiverId, senderId, FriendRequestStatus.PENDING);
 
         if (pending) {
-            // already pending
-            throw new ApiException(ErrorCode.INVALID_REQUEST);
+            log.warn("Người dùng ID: {} đã gửi lời mời kết bạn với người dùng ID: {}!!!", senderId, receiverId);
+            throw new ApiException(ErrorCode.USER_FRIEND_ALREADY_PENDING);
         }
 
         FriendRequest friendRequest = FriendRequest.builder()
@@ -77,24 +82,52 @@ public class FriendServiceImpl implements FriendService {
                 .status(FriendRequestStatus.PENDING)
                 .build();
 
-        return friendMapper.toFRResponse(requestRepository.save(friendRequest));
+        FriendRequestResponse response = friendMapper.toFRResponse(requestRepository.save(friendRequest));
+        log.info("Người dùng ID: {} đã gửi lời kết bạn đến Người dùng ID: {} thành công", senderId, receiverId);
+        return response;
     }
 
     @Override
     @Transactional
-    public FriendRequestResponse acceptRequest(Long senderId, Long requestId) {
-        FriendRequest request = requestRepository.findById(requestId)
-                // request not found
-                .orElseThrow(() -> new ApiException(ErrorCode.INVALID_REQUEST));
+    public void cancelFriend(Long user1Id, Long user2Id) {
+        User user1 = userRepository.findById(user1Id).orElseThrow(
+                () -> {
+                    log.warn("Không tìm thấy người dùng ID: {}", user1Id);
+                    return new ApiException(ErrorCode.USER_NOT_FOUND);
+                }
+        );
+        User user2 = userRepository.findById(user2Id).orElseThrow(
+                () -> {
+                    log.warn("Không tìm thấy người dùng ID: {}", user2Id);
+                    return new ApiException(ErrorCode.USER_NOT_FOUND);
+                }
+        );
 
-        if (!request.getReceiver().getId().equals(senderId)) {
-            // no permission
-            throw new ApiException(ErrorCode.INVALID_REQUEST);
+        Pair<User, User> pair = normalize(user1, user2);
+        friendRepository.deleteByUser1IdAndUser2Id(
+                pair.getFirst().getId(),
+                pair.getSecond().getId()
+        );
+    }
+
+    @Override
+    @Transactional
+    public FriendRequestResponse acceptRequest(Long receiverId, Long requestId) {
+        log.info("Người dùng ID {} dang chấp nhận kết bạn", receiverId);
+        FriendRequest request = requestRepository.findById(requestId)
+                .orElseThrow(() -> {
+                    log.warn("Không tìm thấy lời mời kết bạn!!!");
+                    return new ApiException(ErrorCode.USER_FRIEND_REQUEST_NOT_FOUND);
+                });
+
+        if (!request.getReceiver().getId().equals(receiverId)) {
+            log.warn("Người dùng ID {} không có quyền thực hiện thao tác!!!", receiverId);
+            throw new ApiException(ErrorCode.USER_FRIEND_NOT_OWNER_ACTION);
         }
 
         if (request.getStatus() != FriendRequestStatus.PENDING) {
-            // already processed
-            throw new ApiException(ErrorCode.INVALID_REQUEST);
+            log.warn("Người dùng ID {} đã xử lí yêu cầu kết bạn!!!", receiverId);
+            throw new ApiException(ErrorCode.USER_FRIEND_ALREADY_PROCESSED);
         }
 
         User sender = request.getSender();
@@ -120,23 +153,29 @@ public class FriendServiceImpl implements FriendService {
 
         requestRepository.save(request);
 
-        return friendMapper.toFRResponse(request);
+        FriendRequestResponse response = friendMapper.toFRResponse(request);
+        log.info("Người dùng ID {} đã chấp nhận lời mời kết bạn", receiverId);
+        return response;
     }
 
     @Override
-    public FriendRequestResponse rejectRequest(Long senderId, Long requestId) {
+    @Transactional
+    public FriendRequestResponse rejectRequest(Long receiverId, Long requestId) {
+        log.info("Người dùng ID {} đang từ chối lời mời kết bạn!!!", receiverId);
         FriendRequest request = requestRepository.findById(requestId)
-                // request not found
-                .orElseThrow(() -> new ApiException(ErrorCode.INVALID_REQUEST));
+                .orElseThrow(() -> {
+                    log.warn("Không tìm thấy lời mời kết bạn");
+                    return new ApiException(ErrorCode.USER_FRIEND_REQUEST_NOT_FOUND);
+                });
 
-        if (!request.getReceiver().getId().equals(senderId)) {
-            // no permission
-            throw new ApiException(ErrorCode.INVALID_REQUEST);
+        if (!request.getReceiver().getId().equals(receiverId)) {
+            log.warn("Người dùng ID {} không có quyền thực hiện thao tác!!!", receiverId);
+            throw new ApiException(ErrorCode.USER_FRIEND_NOT_OWNER_ACTION);
         }
 
         if (request.getStatus() != FriendRequestStatus.PENDING) {
-            // already processed
-            throw new ApiException(ErrorCode.INVALID_REQUEST);
+            log.warn("Người dùng ID {} đã xử lí yêu cầu kết bạn!!!", receiverId);
+            throw new ApiException(ErrorCode.USER_FRIEND_ALREADY_PROCESSED);
         }
 
         request.setStatus(FriendRequestStatus.REJECTED);
@@ -144,10 +183,13 @@ public class FriendServiceImpl implements FriendService {
 
         requestRepository.save(request);
 
-        return friendMapper.toFRResponse(request);
+        FriendRequestResponse response = friendMapper.toFRResponse(request);
+        log.info("Người dùng ID {} đã từ chối lời mời kết bạn", receiverId);
+        return response;
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<FriendRequestResponse> getPendingRequests(Long userId) {
         return requestRepository
                 .findByReceiverIdAndStatus(userId, FriendRequestStatus.PENDING)
@@ -158,12 +200,12 @@ public class FriendServiceImpl implements FriendService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<FriendResponse> getListOfFriends(Long userId) {
+    public List<UserResponse> getListOfFriends(Long userId) {
         return friendRepository
                 .findByUser1IdOrUser2Id(userId, userId)
                 .stream()
                 .map(f -> f.getUser1().getId().equals(userId) ? f.getUser2() : f.getUser1())
-                .map(userMapper::toFriendResponse)
+                .map(userMapper::toResponse)
                 .toList();
     }
 

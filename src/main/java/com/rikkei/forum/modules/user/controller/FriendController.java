@@ -34,7 +34,7 @@ public class FriendController {
 
     @PostMapping("/request")
     public ResponseEntity<FriendRequestResponse> sendRequest(@RequestBody SendFriendRequestDto dto, @AuthenticationPrincipal Long userId) {
-        return ResponseEntity.ok(friendService.sendRequest(userId, dto));
+        return ResponseEntity.ok(friendService.sendRequest(userId, dto.receiverId()));
     }
 
     @PostMapping("/accept/{id}")
@@ -47,5 +47,11 @@ public class FriendController {
     public ResponseEntity<FriendRequestResponse> reject(@PathVariable Long id,
                                                         @AuthenticationPrincipal Long userId) {
         return ResponseEntity.ok(friendService.rejectRequest(userId, id));
+    }
+
+    @PostMapping("/unfriend/{canceler}")
+    public ResponseEntity<String> unfriend(@AuthenticationPrincipal Long id, @PathVariable Long canceler) {
+        friendService.cancelFriend(id, canceler);
+        return ResponseEntity.ok("Đã hủy bạn bè");
     }
 }
