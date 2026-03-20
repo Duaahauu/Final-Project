@@ -10,6 +10,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
@@ -80,5 +81,24 @@ public class GlobalExceptionHandler {
         );
 
         return ResponseEntity.badRequest().body(error);
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<ErrorResponse> handleMaxUploadSize(MaxUploadSizeExceededException ex, HttpServletRequest request) {
+        String message = messageSource.getMessage(
+                ErrorCode.FORUM_UPLOAD_FILE_TOO_LARGE.getMessage(),
+                null,
+                null
+        );
+
+        ErrorResponse error = new ErrorResponse(
+                LocalDateTime.now().toString(),
+                ErrorCode.FORUM_UPLOAD_FILE_TOO_LARGE.getStatus().value(),
+                message,
+                request.getRequestURI(),
+                null
+        );
+
+        return ResponseEntity.status(ErrorCode.FORUM_UPLOAD_FILE_TOO_LARGE.getStatus()).body(error);
     }
 }

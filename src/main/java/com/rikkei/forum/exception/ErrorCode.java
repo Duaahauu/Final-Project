@@ -123,6 +123,30 @@ public enum ErrorCode {
             HttpStatus.NOT_FOUND,
             "forum.post_deleted"
     ),
+    FORUM_UPLOAD_FILE_REQUIRED(
+            HttpStatus.BAD_REQUEST,
+            "forum.upload.file_required"
+    ),
+    FORUM_UPLOAD_FILE_TOO_LARGE(
+            HttpStatus.BAD_REQUEST,
+            "forum.upload.file_too_large"
+    ),
+    FORUM_UPLOAD_FILE_TYPE_NOT_ALLOWED(
+            HttpStatus.BAD_REQUEST,
+            "forum.upload.file_type_not_allowed"
+    ),
+    FORUM_UPLOAD_NOT_FOUND(
+            HttpStatus.NOT_FOUND,
+            "forum.upload.not_found"
+    ),
+    FORUM_POST_ATTACHMENTS_EXCEEDED(
+            HttpStatus.BAD_REQUEST,
+            "forum.post.attachments_exceeded"
+    ),
+    FORUM_CLOUDINARY_NOT_CONFIGURED(
+            HttpStatus.INTERNAL_SERVER_ERROR,
+            "forum.cloudinary.not_configured"
+    ),
 
     // ===================== USER =======================
     USER_GET_ADMIN_PROFILE(

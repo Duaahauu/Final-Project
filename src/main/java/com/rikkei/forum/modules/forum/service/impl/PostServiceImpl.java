@@ -7,8 +7,10 @@ import com.rikkei.forum.modules.forum.dto.request.PostRequest;
 import com.rikkei.forum.modules.forum.dto.response.PostResponse;
 import com.rikkei.forum.modules.forum.model.entity.Post;
 import com.rikkei.forum.modules.forum.model.entity.SubForum;
+import com.rikkei.forum.modules.forum.model.entity.UploadedFile;
 import com.rikkei.forum.modules.forum.repository.PostRepository;
 import com.rikkei.forum.modules.forum.repository.SubForumRepository;
+import com.rikkei.forum.modules.forum.repository.UploadedFileRepository;
 import com.rikkei.forum.modules.forum.service.service.IPostService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -26,6 +28,7 @@ public class PostServiceImpl implements IPostService {
 
     private final PostRepository postRepository;
     private final SubForumRepository subForumRepository;
+    private final UploadedFileRepository uploadedFileRepository;
 
     @Override
     @Transactional(readOnly = true)
@@ -101,6 +104,8 @@ public class PostServiceImpl implements IPostService {
         post = postRepository.save(post);
         log.info("Đã tạo bài đăng thành công: id={}", post.getId());
 
+        attachUploadsToPost(post.getId(), request.getAuthorId(), request.getUploadIds());
+
         return toResponse(post);
     }
 
@@ -123,6 +128,11 @@ public class PostServiceImpl implements IPostService {
     }
 
     private PostResponse toResponse(Post post) {
+        List<String> attachmentUrls = uploadedFileRepository.findByPostIdOrderByCreatedAtDesc(post.getId())
+                .stream()
+                .map(UploadedFile::getUrl)
+                .toList();
+
         return PostResponse.builder()
                 .id(post.getId())
                 .subForumId(post.getSubForum().getId())
@@ -134,8 +144,25 @@ public class PostServiceImpl implements IPostService {
                 .viewCount(post.getViewCount())
                 .commentCount(post.getCommentCount())
                 .shareCount(post.getShareCount())
+                .attachmentUrls(attachmentUrls)
                 .createdAt(post.getCreatedAt())
                 .updatedAt(post.getUpdatedAt())
                 .build();
+    }
+
+    private void attachUploadsToPost(Long postId, Long authorId, List<Long> uploadIds) {
+        if (uploadIds == null || uploadIds.isEmpty()) {
+            return;
+        }
+        List<Long> distinctIds = uploadIds.stream().distinct().toList();
+        if (distinctIds.size() > 5) {
+            throw new ApiException(ErrorCode.FORUM_POST_ATTACHMENTS_EXCEEDED);
+        }
+        List<UploadedFile> uploadedFiles = uploadedFileRepository.findByIdInAndUploaderIdAndPostIdIsNull(distinctIds, authorId);
+        if (uploadedFiles.size() != distinctIds.size()) {
+            throw new ApiException(ErrorCode.FORUM_UPLOAD_NOT_FOUND);
+        }
+        uploadedFiles.forEach(f -> f.setPostId(postId));
+        uploadedFileRepository.saveAll(uploadedFiles);
     }
 }
