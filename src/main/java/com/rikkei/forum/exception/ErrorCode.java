@@ -153,6 +153,10 @@ public enum ErrorCode {
             HttpStatus.FORBIDDEN,
             "user.friend.already_processed"
     ),
+    USER_FRIEND_BLOCKED(
+            HttpStatus.FORBIDDEN,
+            "user.friend.block_request"
+    ),
 
     // Placeholder Error Code nếu chưa xác định được lỗi.
     INVALID_REQUEST(HttpStatus.BAD_REQUEST, "message.invalid_request"),

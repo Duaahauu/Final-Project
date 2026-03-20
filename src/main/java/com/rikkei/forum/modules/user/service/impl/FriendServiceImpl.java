@@ -89,6 +89,29 @@ public class FriendServiceImpl implements FriendService {
 
     @Override
     @Transactional
+    public void cancelFriend(Long user1Id, Long user2Id) {
+        User user1 = userRepository.findById(user1Id).orElseThrow(
+                () -> {
+                    log.warn("Không tìm thấy người dùng ID: {}", user1Id);
+                    return new ApiException(ErrorCode.USER_NOT_FOUND);
+                }
+        );
+        User user2 = userRepository.findById(user2Id).orElseThrow(
+                () -> {
+                    log.warn("Không tìm thấy người dùng ID: {}", user2Id);
+                    return new ApiException(ErrorCode.USER_NOT_FOUND);
+                }
+        );
+
+        Pair<User, User> pair = normalize(user1, user2);
+        friendRepository.deleteByUser1IdAndUser2Id(
+                pair.getFirst().getId(),
+                pair.getSecond().getId()
+        );
+    }
+
+    @Override
+    @Transactional
     public FriendRequestResponse acceptRequest(Long receiverId, Long requestId) {
         log.info("Người dùng ID {} dang chấp nhận kết bạn", receiverId);
         FriendRequest request = requestRepository.findById(requestId)
