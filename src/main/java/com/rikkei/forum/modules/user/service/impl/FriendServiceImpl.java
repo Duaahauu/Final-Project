@@ -111,6 +111,8 @@ public class FriendServiceImpl implements FriendService {
                 pair.getFirst().getId(),
                 pair.getSecond().getId()
         );
+
+        requestRepository.deleteBySenderIdAndReceiverIdAndStatus(pair.getFirst().getId(), pair.getFirst().getId(), FriendRequestStatus.ACCEPTED);
     }
 
     @Override
