@@ -49,8 +49,8 @@ public class PostServiceImpl implements IPostService {
     @Override
     @Transactional(readOnly = true)
     public Page<PostResponse> filterPosts(PostFilterRequest filter, Pageable pageable) {
-        log.info("Đang filter bài đăng: keyword={}, status={}, authorId={}, subForumId={}",
-                filter.getKeyword(), filter.getStatus(), filter.getAuthorId(), filter.getSubForumId());
+        log.info("Đang filter bài đăng: content={}, status={}, authorId={}, subForumId={}",
+                filter.getContent(), filter.getStatus(), filter.getAuthorId(), filter.getSubForumId());
         Page<PostResponse> page = postRepository.findAll(PostSpecification.filter(filter), pageable)
                 .map(this::toResponse);
         log.info("Filter trả về {} bài đăng (tổng: {})", page.getNumberOfElements(), page.getTotalElements());

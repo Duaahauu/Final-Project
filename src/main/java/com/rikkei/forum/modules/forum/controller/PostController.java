@@ -7,7 +7,8 @@ import com.rikkei.forum.modules.forum.service.service.IPostService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,24 +25,25 @@ public class PostController {
 
     @GetMapping
     public ResponseEntity<Page<PostResponse>> getAllPosts(
-            @RequestParam(defaultValue = "1") String page) {
-        PageRequest pageable = PageRequest.of(Integer.parseInt(page) - 1, 10, Sort.by(Sort.Direction.DESC, "createdAt"));
+            @PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
         return ResponseEntity.ok(postService.getAllPosts(pageable));
     }
 
     @GetMapping("/sub-forum/{subForumId}")
     public ResponseEntity<Page<PostResponse>> getPostsBySubForumId(
             @PathVariable Long subForumId,
-            @RequestParam(defaultValue = "1") String page) {
-        PageRequest pageable = PageRequest.of(Integer.parseInt(page) - 1, 10, Sort.by(Sort.Direction.DESC, "createdAt"));
+            @PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
         return ResponseEntity.ok(postService.getPostsBySubForumId(subForumId, pageable));
     }
 
     @GetMapping("/filter")
     public ResponseEntity<Page<PostResponse>> filterPosts(
-            @RequestParam(defaultValue = "1") String page,
-            @ModelAttribute PostFilterRequest filter) {
-        PageRequest pageable = PageRequest.of(Integer.parseInt(page) - 1, 10, Sort.by(Sort.Direction.DESC, "createdAt"));
+            @PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable,
+            @RequestParam(required = false) String content,
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) Long authorId,
+            @RequestParam(required = false) Long subForumId) {
+        PostFilterRequest filter = new PostFilterRequest(content, status, authorId, subForumId);
         return ResponseEntity.ok(postService.filterPosts(filter, pageable));
     }
 

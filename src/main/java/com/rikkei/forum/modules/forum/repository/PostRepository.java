@@ -17,7 +17,6 @@ import java.util.Optional;
 @Repository
 public interface PostRepository extends JpaRepository<Post, Long>, JpaSpecificationExecutor<Post> {
 
-    @EntityGraph(attributePaths = {"subForum", "subForum.category"})
     Page<Post> findAll(Specification<Post> spec, Pageable pageable);
 
     @Query("SELECT p FROM Post p JOIN FETCH p.subForum sf JOIN FETCH sf.category " +
