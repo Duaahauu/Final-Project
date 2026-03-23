@@ -7,9 +7,11 @@ import com.rikkei.forum.exception.ApiException;
 import com.rikkei.forum.exception.ErrorCode;
 import com.rikkei.forum.modules.user.dto.response.FriendRequestResponse;
 import com.rikkei.forum.modules.user.dto.response.UserResponse;
+import com.rikkei.forum.modules.user.entity.Follow;
 import com.rikkei.forum.modules.user.entity.Friend;
 import com.rikkei.forum.modules.user.entity.FriendRequest;
 import com.rikkei.forum.modules.user.entity.User;
+import com.rikkei.forum.modules.user.repository.FollowRepository;
 import com.rikkei.forum.modules.user.repository.FriendRepository;
 import com.rikkei.forum.modules.user.repository.FriendRequestRepository;
 import com.rikkei.forum.modules.user.repository.UserRepository;
@@ -34,6 +36,7 @@ public class FriendServiceImpl implements FriendService {
     private final FriendRepository friendRepository;
     private final FriendRequestRepository requestRepository;
     private final UserRepository userRepository;
+    private final FollowRepository followRepository;
 
     private final FriendMapper friendMapper;
     private final UserMapper userMapper;
@@ -111,6 +114,8 @@ public class FriendServiceImpl implements FriendService {
                 pair.getFirst().getId(),
                 pair.getSecond().getId()
         );
+
+        requestRepository.deleteBySenderIdAndReceiverIdAndStatus(pair.getFirst().getId(), pair.getFirst().getId(), FriendRequestStatus.ACCEPTED);
     }
 
     @Override
@@ -153,6 +158,9 @@ public class FriendServiceImpl implements FriendService {
 
         request.setStatus(FriendRequestStatus.ACCEPTED);
         request.setRespondedAt(LocalDateTime.now());
+
+        followIfNotExists(pair.getFirst().getId(), pair.getSecond().getId());
+        followIfNotExists(pair.getSecond().getId(), pair.getFirst().getId());
 
         requestRepository.save(request);
 
@@ -218,5 +226,17 @@ public class FriendServiceImpl implements FriendService {
         return u1.getId() < u2.getId()
                 ? Pair.of(u1, u2)
                 : Pair.of(u2, u1);
+    }
+
+    // follow ng dùng đó khi accept friend
+    private void followIfNotExists(Long followerId, Long followingId) {
+        if (!followRepository.existsByFollowerIdAndFollowingId(followerId, followingId)) {
+            Follow follow = Follow.builder()
+                    .followerId(followerId)
+                    .followingId(followingId)
+                    .build();
+
+            followRepository.save(follow);
+        }
     }
 }
