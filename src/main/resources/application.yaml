@@ -10,14 +10,19 @@ spring:
     basename: messages
     encoding: UTF-8
 
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 250MB
+
   datasource:
-    url: jdbc:mysql://localhost:3306/forum_db # mọi người đặt tên db là forum_db để thống nhất luôn nhé
+    url: jdbc:mysql://localhost:3306/forum_db_dev?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
     username: root
     password: 123456
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: create-drop
     show-sql: true
     # Quy định Hibernate Session (Persistence Context) có được giữ mở trong suốt HTTP request hay không. Luôn tắt để tối ưu performance
     # Có thể xảy ra: LazyInitializationException. Phải tự handle exception này cho tất cả API
@@ -58,3 +63,9 @@ jwt:
   # Refresh Token: 30 ngày (ms)
   refresh-token-expiration: 2592000000
   issuer: forum-viet
+
+cloudinary:
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+  api-key: ${CLOUDINARY_API_KEY:}
+  api-secret: ${CLOUDINARY_API_SECRET:}
+  folder: forum/tmp

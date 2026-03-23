@@ -3,6 +3,7 @@ package com.rikkei.forum.modules.forum.dto.response;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Getter
 @Setter
@@ -20,6 +21,7 @@ public class PostResponse {
     private Integer viewCount;
     private Integer commentCount;
     private Integer shareCount;
+    private List<String> attachmentUrls;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

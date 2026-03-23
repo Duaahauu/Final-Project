@@ -5,6 +5,8 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.*;
 
+import java.util.List;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -26,4 +28,7 @@ public class PostRequest {
     private String content;
 
     private String status;
+
+    @Size(max = 5, message = "Tối đa 5 tệp đính kèm")
+    private List<Long> uploadIds;
 }
