@@ -1,100 +1,14 @@
-2026-03-20 10:05:12 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Starting ForumApplicationTests using Java 17.0.12 with PID 18412 (started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
-2026-03-20 10:05:12 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - No active profile set, falling back to 1 default profile: "default"
-2026-03-20 10:06:02 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Starting ForumApplicationTests using Java 17.0.12 with PID 5364 (started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
-2026-03-20 10:06:02 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - No active profile set, falling back to 1 default profile: "default"
-2026-03-20 10:42:21 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Starting ForumApplicationTests using Java 17.0.12 with PID 2976 (started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
-2026-03-20 10:42:21 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - No active profile set, falling back to 1 default profile: "default"
-2026-03-20 10:43:53 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Starting ForumApplicationTests using Java 17.0.12 with PID 19088 (started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
-2026-03-20 10:43:53 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - The following 1 profile is active: "test"
-2026-03-20 10:43:57 [Test worker] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-20 10:43:59 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Started ForumApplicationTests in 7.042 seconds (process running for 8.349)
-2026-03-20 10:49:53 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Starting ForumApplicationTests using Java 17.0.12 with PID 27604 (started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
-2026-03-20 10:49:53 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - The following 1 profile is active: "test"
-2026-03-20 10:49:57 [Test worker] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-20 10:49:59 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Started ForumApplicationTests in 6.476 seconds (process running for 17.539)
-2026-03-20 13:41:58 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 31452 (C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend\build\classes\java\main started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
-2026-03-20 13:41:58 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
-2026-03-20 13:42:00 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-20 13:52:26 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 30444 (C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend\build\classes\java\main started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
-2026-03-20 13:52:26 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
-2026-03-20 13:52:27 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-20 13:52:30 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 4.959 seconds (process running for 5.271)
-2026-03-20 13:55:08 [http-nio-8082-exec-1] [1e21198b-d870-42d2-9a8f-bcbecdee8a45] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.html status=200 time=28ms
-2026-03-20 13:55:08 [http-nio-8082-exec-3] [4138d3c7-5673-4a7d-bd57-90dca5e3a83b] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.css status=200 time=3ms
-2026-03-20 13:55:08 [http-nio-8082-exec-2] [6ed7a2ac-a05f-42e4-b735-fdbcf848a87e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui.css status=200 time=4ms
-2026-03-20 13:55:08 [http-nio-8082-exec-5] [46a574db-68d0-4805-9315-bfb44dd74ec8] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-standalone-preset.js status=200 time=6ms
-2026-03-20 13:55:08 [http-nio-8082-exec-4] [eb90f6c2-8454-495c-9173-f33d6019ebe7] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-bundle.js status=200 time=15ms
-2026-03-20 13:55:08 [http-nio-8082-exec-6] [e33c31ee-3b8f-489a-a69b-8be2a8ea44a7] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-initializer.js status=200 time=27ms
-2026-03-20 13:55:08 [http-nio-8082-exec-8] [04ab4ed7-ad52-4607-92c7-8032abb088f4] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/favicon-32x32.png status=200 time=3ms
-2026-03-20 13:55:08 [http-nio-8082-exec-10] [52ea3aae-7be6-46c5-8933-b372e5213951] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs/swagger-config status=200 time=37ms
-2026-03-20 13:55:09 [http-nio-8082-exec-9] [b4321971-6a22-4e41-ab7a-4dc9605deb5f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs status=200 time=471ms
-2026-03-20 13:57:53 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 20652 (C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend\build\classes\java\main started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
-2026-03-20 13:57:53 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
-2026-03-20 13:57:54 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-20 13:58:47 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 8316 (C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend\build\classes\java\main started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
-2026-03-20 13:58:47 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
-2026-03-20 13:58:48 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-20 13:59:22 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 9268 (C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend\build\classes\java\main started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
-2026-03-20 13:59:22 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
-2026-03-20 13:59:24 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-20 14:00:40 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 16352 (C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend\build\classes\java\main started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
-2026-03-20 14:00:40 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
-2026-03-20 14:00:41 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-20 14:02:20 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 27176 (C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend\build\classes\java\main started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
-2026-03-20 14:02:20 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
-2026-03-20 14:02:21 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-20 14:04:14 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 28928 (C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend\build\classes\java\main started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
-2026-03-20 14:04:14 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
-2026-03-20 14:04:15 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-20 14:06:02 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 28336 (C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend\build\classes\java\main started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
-2026-03-20 14:06:02 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
-2026-03-20 14:06:04 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-20 14:06:29 [http-nio-8082-exec-4] [431f8b14-75d0-483d-b3be-2de1a85edcca] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - ƒêang t·∫°o b√†i ƒëƒÉng: subForumId=9007199254740991, authorId=9007199254740991, title=string
-2026-03-20 14:07:29 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 26952 (C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend\build\classes\java\main started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
-2026-03-20 14:07:29 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
-2026-03-20 14:07:30 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-20 14:08:31 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 31740 (C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend\build\classes\java\main started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
-2026-03-20 14:08:31 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
-2026-03-20 14:08:33 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-20 14:08:42 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 11.363 seconds (process running for 11.702)
-2026-03-20 14:09:16 [http-nio-8082-exec-8] [3d9363f5-9598-484c-a32d-7ba21ab91838] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.html status=200 time=2ms
-2026-03-20 14:09:17 [http-nio-8082-exec-10] [146fc9a1-c172-4baa-936a-a90c61d53c14] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui.css status=200 time=3ms
-2026-03-20 14:09:17 [http-nio-8082-exec-1] [23df94b6-0559-47cd-9753-606e4f30c8cf] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-initializer.js status=200 time=3ms
-2026-03-20 14:09:17 [http-nio-8082-exec-9] [8d0897ae-a2ad-4494-bf17-dd40f0062a44] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.css status=200 time=3ms
-2026-03-20 14:09:17 [http-nio-8082-exec-3] [7a0e8101-23de-4d54-a0b0-67a425185eb3] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-standalone-preset.js status=200 time=4ms
-2026-03-20 14:09:17 [http-nio-8082-exec-7] [fe15874e-0225-4f1c-bca8-5ad07e690db5] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-bundle.js status=200 time=12ms
-2026-03-20 14:09:17 [http-nio-8082-exec-5] [5c65df60-2057-46a9-9da5-0b29c07e95d5] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs/swagger-config status=200 time=1ms
-2026-03-20 14:09:17 [http-nio-8082-exec-4] [5b778498-e2c1-4af1-9363-ebd8608c1e49] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs status=200 time=4ms
-2026-03-20 14:09:17 [http-nio-8083-exec-1] [7345b26f-58f6-490f-b278-d16cfdec2db2] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.html status=200 time=28ms
-2026-03-20 14:09:17 [http-nio-8083-exec-3] [bea67662-364f-4917-9447-0e84ff800ad8] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.css status=200 time=3ms
-2026-03-20 14:09:17 [http-nio-8083-exec-2] [b27ef5f2-490a-4f14-9737-f6399b694565] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui.css status=200 time=4ms
-2026-03-20 14:09:17 [http-nio-8083-exec-8] [d114e999-f66e-411e-b93c-b92da2a7f1f4] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-standalone-preset.js status=200 time=6ms
-2026-03-20 14:09:17 [http-nio-8083-exec-4] [4ae10551-4b2c-427a-97c6-a91e926c4df5] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-bundle.js status=200 time=17ms
-2026-03-20 14:09:17 [http-nio-8083-exec-6] [d3bf015d-5468-4f75-b321-978223e181d1] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-initializer.js status=200 time=30ms
-2026-03-20 14:09:17 [http-nio-8083-exec-7] [7ed709d8-0443-4510-bb57-c1fcf0044e0f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs/swagger-config status=200 time=33ms
-2026-03-20 14:09:18 [http-nio-8083-exec-9] [fc1b8019-6238-4a42-9535-8df4f992593c] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs status=200 time=673ms
-2026-03-20 14:09:37 [http-nio-8083-exec-10] [bc71b98b-a8f0-4249-88a1-5792b8ac3210] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/uploads status=400 time=99ms
-2026-03-20 14:09:51 [http-nio-8083-exec-1] [e48f7f3e-ba1c-4c55-8637-d1646f493283] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/uploads status=500 time=40ms
-2026-03-20 14:11:11 [main] [] INFO  com.rikkei.forum.ForumApplication - Starting ForumApplication using Java 17.0.12 with PID 25296 (C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend\build\classes\java\main started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
-2026-03-20 14:11:11 [main] [] INFO  com.rikkei.forum.ForumApplication - No active profile set, falling back to 1 default profile: "default"
-2026-03-20 14:11:13 [main] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-20 14:11:22 [main] [] INFO  com.rikkei.forum.ForumApplication - Started ForumApplication in 11.317 seconds (process running for 11.648)
-2026-03-20 14:11:53 [http-nio-8083-exec-1] [7d57a26d-6a23-40ed-bfba-8b463daee988] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/uploads status=201 time=2300ms
-2026-03-20 14:12:05 [http-nio-8083-exec-2] [0ecc807a-4c5a-434b-a43a-0646eb23cd63] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP POST /api/uploads status=400 time=44ms
-2026-03-20 14:12:40 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Starting ForumApplicationTests using Java 17.0.12 with PID 24920 (started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
-2026-03-20 14:12:40 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - The following 1 profile is active: "test"
-2026-03-20 14:12:44 [Test worker] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-20 14:12:45 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Started ForumApplicationTests in 6.167 seconds (process running for 7.7)
-2026-03-20 15:48:51 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Starting ForumApplicationTests using Java 17.0.12 with PID 29396 (started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
-2026-03-20 15:48:51 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - The following 1 profile is active: "test"
-2026-03-20 15:48:56 [Test worker] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
-2026-03-20 15:48:58 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Started ForumApplicationTests in 7.093 seconds (process running for 18.258)
-2026-03-20 15:52:39 [http-nio-8082-exec-3] [36d4814c-28c1-4223-b89e-d54a18998a3d] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.html status=200 time=10ms
-2026-03-20 15:52:39 [http-nio-8082-exec-5] [138f7f22-a25d-4480-8a63-dac5fe63ca47] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/index.css status=200 time=2ms
-2026-03-20 15:52:39 [http-nio-8082-exec-7] [e22d27e8-fb2e-480d-90f4-0a4e8b5b99f0] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui.css status=200 time=3ms
-2026-03-20 15:52:39 [http-nio-8082-exec-4] [e87e2312-2c17-413a-98d3-bbaa32a0a737] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-standalone-preset.js status=200 time=6ms
-2026-03-20 15:52:39 [http-nio-8082-exec-6] [38941b48-fe2a-43d2-b5b7-b9c9ca0fa9cf] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-initializer.js status=200 time=6ms
-2026-03-20 15:52:39 [http-nio-8082-exec-2] [d3e80511-19ef-43f1-b9c7-3fbcdf74d562] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/swagger-ui-bundle.js status=200 time=11ms
-2026-03-20 15:52:39 [http-nio-8082-exec-10] [50b2aba1-7267-4126-96c5-38bc858bb28b] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/swagger-ui/favicon-32x32.png status=200 time=3ms
-2026-03-20 15:52:39 [http-nio-8082-exec-8] [03e2467b-f5ee-44ce-bd39-02e97fc78fda] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs/swagger-config status=200 time=4ms
-2026-03-20 15:52:39 [http-nio-8082-exec-1] [4d7a1004-1c85-4cbd-a3e2-ca6835aebd61] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP GET /api/v3/api-docs status=200 time=11ms
+2026-03-23 10:25:45 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Starting ForumApplicationTests using Java 17.0.12 with PID 4768 (started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
+2026-03-23 10:25:45 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - The following 1 profile is active: "test"
+2026-03-23 10:25:51 [Test worker] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-23 10:25:54 [Test worker] [] INFO  com.rikkei.forum.ForumApplicationTests - Started ForumApplicationTests in 9.316 seconds (process running for 20.622)
+2026-03-23 10:25:54 [Test worker] [] INFO  com.rikkei.forum.modules.forum.PostEditTests - Starting PostEditTests using Java 17.0.12 with PID 4768 (started by Admin in C:\Users\Admin\Learn\demo1\Forrum_project\Forum-Project-Rikkei-Backend)
+2026-03-23 10:25:54 [Test worker] [] INFO  com.rikkei.forum.modules.forum.PostEditTests - No active profile set, falling back to 1 default profile: "default"
+2026-03-23 10:25:56 [Test worker] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
+2026-03-23 10:25:57 [Test worker] [] INFO  com.rikkei.forum.modules.forum.PostEditTests - Started PostEditTests in 2.055 seconds (process running for 23.269)
+2026-03-23 10:25:57 [Test worker] [24b2a9b1-5126-4ebf-be03-6cb7bb66310f] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - ?ang c?p nh?t b‡i ??ng: id=1, requesterId=1, canEditAny=false
+2026-03-23 10:25:57 [Test worker] [24b2a9b1-5126-4ebf-be03-6cb7bb66310f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP PUT /posts/1 status=200 time=171ms
+2026-03-23 10:25:57 [Test worker] [93bc1970-77b0-4e9c-bbce-de71a494b7fa] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP PUT /posts/2 status=400 time=27ms
+2026-03-23 10:25:57 [Test worker] [57cd161d-bcb7-48bc-a060-e870c546a49e] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - ?ang c?p nh?t b‡i ??ng: id=3, requesterId=2, canEditAny=false
+2026-03-23 10:25:57 [Test worker] [57cd161d-bcb7-48bc-a060-e870c546a49e] WARN  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - T? ch?i c?p nh?t b‡i ??ng do khÙng ?? quy?n: postId=3, requesterId=2
+2026-03-23 10:25:57 [Test worker] [57cd161d-bcb7-48bc-a060-e870c546a49e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP PUT /posts/3 status=403 time=14ms

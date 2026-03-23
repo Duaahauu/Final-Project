@@ -176,8 +176,7 @@ public enum ErrorCode {
     USER_FRIEND_ALREADY_PROCESSED(
             HttpStatus.FORBIDDEN,
             "user.friend.already_processed"
-        HttpStatus.FORBIDDEN,
-        "user.get_admin_profile"),
+    ),
 
     // ===================== SURVEY =======================
     SURVEY_ALREADY_SUBMITTED(

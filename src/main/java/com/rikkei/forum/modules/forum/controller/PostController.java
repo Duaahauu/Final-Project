@@ -1,6 +1,7 @@
 package com.rikkei.forum.modules.forum.controller;
 
 import com.rikkei.forum.modules.forum.dto.request.PostRequest;
+import com.rikkei.forum.modules.forum.dto.request.PostUpdateRequest;
 import com.rikkei.forum.modules.forum.dto.response.PostResponse;
 import com.rikkei.forum.modules.forum.service.service.IPostService;
 import jakarta.validation.Valid;
@@ -38,6 +39,20 @@ public class PostController {
     @PostMapping
     public ResponseEntity<PostResponse> createPost(@Valid @RequestBody PostRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(postService.createPost(request));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<PostResponse> updatePost(
+            @PathVariable Long id,
+            @AuthenticationPrincipal Long userId,
+            Authentication authentication,
+            @Valid @RequestBody PostUpdateRequest request
+    ) {
+        boolean canEditAny = authentication != null
+                && authentication.getAuthorities() != null
+                && authentication.getAuthorities().stream()
+                .anyMatch(a -> "ROLE_MODERATOR".equals(a.getAuthority()));
+        return ResponseEntity.ok(postService.updatePost(id, userId, canEditAny, request));
     }
 
     @DeleteMapping("/{id}")

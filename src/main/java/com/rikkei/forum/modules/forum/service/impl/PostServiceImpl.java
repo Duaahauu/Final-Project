@@ -4,6 +4,7 @@ import com.rikkei.forum.exception.ApiException;
 import com.rikkei.forum.exception.ErrorCode;
 import com.rikkei.forum.common.enums.PostStatus;
 import com.rikkei.forum.modules.forum.dto.request.PostRequest;
+import com.rikkei.forum.modules.forum.dto.request.PostUpdateRequest;
 import com.rikkei.forum.modules.forum.dto.response.PostResponse;
 import com.rikkei.forum.modules.forum.model.entity.Post;
 import com.rikkei.forum.modules.forum.model.entity.SubForum;
@@ -111,6 +112,35 @@ public class PostServiceImpl implements IPostService {
 
     @Override
     @Transactional
+    public PostResponse updatePost(Long id, Long requesterId, boolean canEditAny, PostUpdateRequest request) {
+        log.info("Đang cập nhật bài đăng: id={}, requesterId={}, canEditAny={}", id, requesterId, canEditAny);
+        Post post = postRepository.findByIdWithSubForum(id).orElseThrow(() -> {
+            log.warn("Cập nhật bài đăng thất bại do không tìm thấy: id={}", id);
+            return new ApiException(ErrorCode.FORUM_POST_NOT_FOUND);
+        });
+        if (post.getStatus() == PostStatus.HIDDEN || post.getDeletedAt() != null) {
+            log.warn("Bài đăng đã bị ẩn: id={}, status={}, deletedAt={}", id, post.getStatus(), post.getDeletedAt());
+            throw new ApiException(ErrorCode.FORUM_POST_DELETED);
+        }
+
+        boolean hasEditPermission = (requesterId != null && requesterId.equals(post.getAuthorId())) || canEditAny;
+        if (!hasEditPermission) {
+            log.warn("Từ chối cập nhật bài đăng do không đủ quyền: postId={}, requesterId={}", id, requesterId);
+            throw new AccessDeniedException("FORBIDDEN");
+        }
+
+        post.setTitle(request.getTitle());
+        post.setContent(request.getContent());
+        post.setTags(request.getTags());
+        postRepository.save(post);
+
+        syncUploadsForPost(post.getId(), post.getAuthorId(), request.getUploadIds());
+
+        return toResponse(post);
+    }
+
+    @Override
+    @Transactional
     public void deletePost(Long id, Long requesterId, boolean canDeleteAny) {
         log.info("Đang xóa bài đăng: id={}, requesterId={}, canDeleteAny={}", id, requesterId, canDeleteAny);
         Post post = postRepository.findById(id).orElseThrow(() -> {
@@ -140,6 +170,7 @@ public class PostServiceImpl implements IPostService {
                 .authorId(post.getAuthorId())
                 .title(post.getTitle())
                 .content(post.getContent())
+                .tags(post.getTags())
                 .status(post.getStatus().name())
                 .viewCount(post.getViewCount())
                 .commentCount(post.getCommentCount())
@@ -164,5 +195,35 @@ public class PostServiceImpl implements IPostService {
         }
         uploadedFiles.forEach(f -> f.setPostId(postId));
         uploadedFileRepository.saveAll(uploadedFiles);
+    }
+
+    private void syncUploadsForPost(Long postId, Long authorId, List<Long> uploadIds) {
+        if (uploadIds == null) {
+            return;
+        }
+        List<Long> distinctIds = uploadIds.stream().distinct().toList();
+        if (distinctIds.size() > 5) {
+            throw new ApiException(ErrorCode.FORUM_POST_ATTACHMENTS_EXCEEDED);
+        }
+
+        List<UploadedFile> existing = uploadedFileRepository.findByPostIdOrderByCreatedAtDesc(postId);
+        List<Long> existingIds = existing.stream().map(UploadedFile::getId).toList();
+
+        existing.stream()
+                .filter(f -> !distinctIds.contains(f.getId()))
+                .forEach(f -> f.setPostId(null));
+
+        List<Long> toAddIds = distinctIds.stream()
+                .filter(id -> !existingIds.contains(id))
+                .toList();
+        if (!toAddIds.isEmpty()) {
+            List<UploadedFile> toAdd = uploadedFileRepository.findByIdInAndUploaderIdAndPostIdIsNull(toAddIds, authorId);
+            if (toAdd.size() != toAddIds.size()) {
+                throw new ApiException(ErrorCode.FORUM_UPLOAD_NOT_FOUND);
+            }
+            toAdd.forEach(f -> f.setPostId(postId));
+            uploadedFileRepository.saveAll(toAdd);
+        }
+        uploadedFileRepository.saveAll(existing);
     }
 }

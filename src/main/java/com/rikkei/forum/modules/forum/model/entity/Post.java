@@ -34,6 +34,9 @@ public class Post {
     @Column(columnDefinition = "LONGTEXT")
     private String content;
 
+    @Column(name = "tags", columnDefinition = "TEXT")
+    private String tags;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, columnDefinition = "VARCHAR(20) DEFAULT 'PENDING'")
     @Builder.Default
