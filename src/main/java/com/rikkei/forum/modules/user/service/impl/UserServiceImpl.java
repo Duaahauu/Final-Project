@@ -4,7 +4,6 @@ import com.rikkei.forum.common.mapper.UserMapper;
 import com.rikkei.forum.exception.ApiException;
 import com.rikkei.forum.exception.ErrorCode;
 import com.rikkei.forum.modules.user.dto.request.UserProfileUpdateRequest;
-import com.rikkei.forum.modules.user.dto.response.UserProfileResponse;
 import com.rikkei.forum.modules.user.dto.response.UserResponse;
 import com.rikkei.forum.modules.user.entity.Role;
 import com.rikkei.forum.modules.user.entity.User;

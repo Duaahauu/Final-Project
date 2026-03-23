@@ -6,9 +6,9 @@
 2026-03-23 10:25:54 [Test worker] [] INFO  com.rikkei.forum.modules.forum.PostEditTests - No active profile set, falling back to 1 default profile: "default"
 2026-03-23 10:25:56 [Test worker] [] INFO  com.rikkei.forum.security.service.JwtServiceImpl - JWT signing key initialized (algorithm: HmacSHA256)
 2026-03-23 10:25:57 [Test worker] [] INFO  com.rikkei.forum.modules.forum.PostEditTests - Started PostEditTests in 2.055 seconds (process running for 23.269)
-2026-03-23 10:25:57 [Test worker] [24b2a9b1-5126-4ebf-be03-6cb7bb66310f] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - ?ang c?p nh?t bài ??ng: id=1, requesterId=1, canEditAny=false
+2026-03-23 10:25:57 [Test worker] [24b2a9b1-5126-4ebf-be03-6cb7bb66310f] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - ?ang c?p nh?t bï¿½i ??ng: id=1, requesterId=1, canEditAny=false
 2026-03-23 10:25:57 [Test worker] [24b2a9b1-5126-4ebf-be03-6cb7bb66310f] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP PUT /posts/1 status=200 time=171ms
 2026-03-23 10:25:57 [Test worker] [93bc1970-77b0-4e9c-bbce-de71a494b7fa] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP PUT /posts/2 status=400 time=27ms
-2026-03-23 10:25:57 [Test worker] [57cd161d-bcb7-48bc-a060-e870c546a49e] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - ?ang c?p nh?t bài ??ng: id=3, requesterId=2, canEditAny=false
-2026-03-23 10:25:57 [Test worker] [57cd161d-bcb7-48bc-a060-e870c546a49e] WARN  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - T? ch?i c?p nh?t bài ??ng do không ?? quy?n: postId=3, requesterId=2
+2026-03-23 10:25:57 [Test worker] [57cd161d-bcb7-48bc-a060-e870c546a49e] INFO  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - ?ang c?p nh?t bï¿½i ??ng: id=3, requesterId=2, canEditAny=false
+2026-03-23 10:25:57 [Test worker] [57cd161d-bcb7-48bc-a060-e870c546a49e] WARN  com.rikkei.forum.modules.forum.service.impl.PostServiceImpl - T? ch?i c?p nh?t bï¿½i ??ng do khï¿½ng ?? quy?n: postId=3, requesterId=2
 2026-03-23 10:25:57 [Test worker] [57cd161d-bcb7-48bc-a060-e870c546a49e] INFO  com.rikkei.forum.logging.RequestLoggingFilter - HTTP PUT /posts/3 status=403 time=14ms
