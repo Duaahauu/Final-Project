@@ -3,21 +3,24 @@ package com.rikkei.forum.modules.forum.service.impl;
 import com.rikkei.forum.exception.ApiException;
 import com.rikkei.forum.exception.ErrorCode;
 import com.rikkei.forum.common.enums.PostStatus;
+import com.rikkei.forum.modules.forum.dto.request.PostFilterRequest;
 import com.rikkei.forum.modules.forum.dto.request.PostRequest;
 import com.rikkei.forum.modules.forum.dto.response.PostResponse;
 import com.rikkei.forum.modules.forum.model.entity.Post;
 import com.rikkei.forum.modules.forum.model.entity.SubForum;
+import com.rikkei.forum.modules.forum.model.entity.UploadedFile;
 import com.rikkei.forum.modules.forum.repository.PostRepository;
+import com.rikkei.forum.modules.forum.repository.PostSpecification;
 import com.rikkei.forum.modules.forum.repository.SubForumRepository;
+import com.rikkei.forum.modules.forum.repository.UploadedFileRepository;
 import com.rikkei.forum.modules.forum.service.service.IPostService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
-import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -26,28 +29,35 @@ public class PostServiceImpl implements IPostService {
 
     private final PostRepository postRepository;
     private final SubForumRepository subForumRepository;
+    private final UploadedFileRepository uploadedFileRepository;
 
     @Override
     @Transactional(readOnly = true)
-    public List<PostResponse> getAllPosts() {
-        log.info("Đang lấy dữ liệu của tất cả Bài đăng.");
-        List<Post> posts = postRepository.findAllActivePosts();
-        log.info("Đã truy xuất {} bài đăng", posts.size());
-        return posts.stream()
-                .map(this::toResponse)
-                .collect(Collectors.toList());
+    public Page<PostResponse> getAllPosts(Pageable pageable) {
+        log.info("Đang lấy dữ liệu của tất cả Bài đăng. page={}, size={}", pageable.getPageNumber(), pageable.getPageSize());
+        Page<PostResponse> page = postRepository.findAllActivePosts(pageable).map(this::toResponse);
+        log.info("Đã truy xuất {} bài đăng (tổng: {})", page.getNumberOfElements(), page.getTotalElements());
+        return page;
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<PostResponse> getPostsBySubForumId(Long subForumId) {
-        log.info("Đang lấy danh sách bài đăng theo chuyên mục con: subForumId={}", subForumId);
-        List<PostResponse> responses = postRepository.findActivePostsBySubForumId(subForumId)
-                .stream()
-                .map(this::toResponse)
-                .toList();
-        log.info("Đã lấy {} bài đăng theo chuyên mục con: subForumId={}", responses.size(), subForumId);
-        return responses;
+    public Page<PostResponse> getPostsBySubForumId(Long subForumId, Pageable pageable) {
+        log.info("Đang lấy danh sách bài đăng theo chuyên mục con: subForumId={}, page={}, size={}", subForumId, pageable.getPageNumber(), pageable.getPageSize());
+        Page<PostResponse> page = postRepository.findActivePostsBySubForumId(subForumId, pageable).map(this::toResponse);
+        log.info("Đã lấy {} bài đăng theo chuyên mục con: subForumId={}", page.getTotalElements(), subForumId);
+        return page;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<PostResponse> filterPosts(PostFilterRequest filter, Pageable pageable) {
+        log.info("Đang filter bài đăng: content={}, status={}, authorId={}, subForumId={}",
+                filter.getContent(), filter.getStatus(), filter.getAuthorId(), filter.getSubForumId());
+        Page<PostResponse> page = postRepository.findAll(PostSpecification.filter(filter), pageable)
+                .map(this::toResponse);
+        log.info("Filter trả về {} bài đăng (tổng: {})", page.getNumberOfElements(), page.getTotalElements());
+        return page;
     }
 
     @Override
@@ -101,6 +111,8 @@ public class PostServiceImpl implements IPostService {
         post = postRepository.save(post);
         log.info("Đã tạo bài đăng thành công: id={}", post.getId());
 
+        attachUploadsToPost(post.getId(), request.getAuthorId(), request.getUploadIds());
+
         return toResponse(post);
     }
 
@@ -123,6 +135,11 @@ public class PostServiceImpl implements IPostService {
     }
 
     private PostResponse toResponse(Post post) {
+        List<String> attachmentUrls = uploadedFileRepository.findByPostIdOrderByCreatedAtDesc(post.getId())
+                .stream()
+                .map(UploadedFile::getUrl)
+                .toList();
+
         return PostResponse.builder()
                 .id(post.getId())
                 .subForumId(post.getSubForum().getId())
@@ -134,8 +151,25 @@ public class PostServiceImpl implements IPostService {
                 .viewCount(post.getViewCount())
                 .commentCount(post.getCommentCount())
                 .shareCount(post.getShareCount())
+                .attachmentUrls(attachmentUrls)
                 .createdAt(post.getCreatedAt())
                 .updatedAt(post.getUpdatedAt())
                 .build();
+    }
+
+    private void attachUploadsToPost(Long postId, Long authorId, List<Long> uploadIds) {
+        if (uploadIds == null || uploadIds.isEmpty()) {
+            return;
+        }
+        List<Long> distinctIds = uploadIds.stream().distinct().toList();
+        if (distinctIds.size() > 5) {
+            throw new ApiException(ErrorCode.FORUM_POST_ATTACHMENTS_EXCEEDED);
+        }
+        List<UploadedFile> uploadedFiles = uploadedFileRepository.findByIdInAndUploaderIdAndPostIdIsNull(distinctIds, authorId);
+        if (uploadedFiles.size() != distinctIds.size()) {
+            throw new ApiException(ErrorCode.FORUM_UPLOAD_NOT_FOUND);
+        }
+        uploadedFiles.forEach(f -> f.setPostId(postId));
+        uploadedFileRepository.saveAll(uploadedFiles);
     }
 }

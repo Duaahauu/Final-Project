@@ -7,6 +7,10 @@ import com.rikkei.forum.modules.user.dto.response.UserResponse;
 import com.rikkei.forum.modules.user.service.service.FriendService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -28,8 +32,10 @@ public class FriendController {
     }
 
     @GetMapping
-    public ResponseEntity<List<UserResponse>> getMyFriends(@AuthenticationPrincipal Long userId) {
-        return ResponseEntity.ok(friendService.getListOfFriends(userId));
+    public ResponseEntity<Page<UserResponse>> getMyFriends(
+            @AuthenticationPrincipal Long userId,
+            @PageableDefault(sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
+        return ResponseEntity.ok(friendService.getListOfFriends(userId, pageable));
     }
 
     @PostMapping("/request")

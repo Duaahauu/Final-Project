@@ -22,6 +22,9 @@ import org.springframework.data.util.Pair;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -208,13 +211,11 @@ public class FriendServiceImpl implements FriendService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<UserResponse> getListOfFriends(Long userId) {
+    public Page<UserResponse> getListOfFriends(Long userId, Pageable pageable) {
         return friendRepository
-                .findByUser1IdOrUser2Id(userId, userId)
-                .stream()
+                .findFriendsByUserId(userId, pageable)
                 .map(f -> f.getUser1().getId().equals(userId) ? f.getUser2() : f.getUser1())
-                .map(userMapper::toResponse)
-                .toList();
+                .map(userMapper::toResponse);
     }
 
     // helper
